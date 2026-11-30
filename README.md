@@ -4,6 +4,8 @@
 
 SentinelOps is a local research system for investigating synthetic software and security incidents. It studies whether adaptive diagnostic tool use and independent verification improve incident triage, and whether guarded recovery can stay within a reviewed simulation plan. The Streamlit dashboard exposes the evidence, decisions, and limitations of that workflow across eight pages.
 
+The public app serves recorded synthetic investigations and frozen results. [Open the live Streamlit demonstration](https://sentinelops1.streamlit.app)
+
 ![SentinelOps Command Center showing the synthetic service map and incident health](docs/screenshots/01-command-center.png)
 
 ## What it implements
@@ -67,10 +69,12 @@ uv run --locked ruff format --check .
 uv pip check
 ```
 
-The checkout includes synthetic fixtures, archived demonstrations, and frozen dashboard aggregates. Restoring the full Task 07 archive is necessary for the original 820-file verification and offline figure regeneration. The future Community Cloud entry point provides recorded-only synthetic demonstrations and requires no model service or operator credential. [Reproduction guide](docs/reproduction.md) · [Deployment preparation](docs/deployment_preparation.md) · [Final audit](reports/task_09_final_audit.md)
+The checkout includes synthetic fixtures, archived demonstrations, and frozen dashboard aggregates. Restoring the full Task 07 archive is necessary for the original 820-file verification and offline figure regeneration. The Community Cloud entry point provides recorded-only synthetic demonstrations and requires no model service or operator credential. [Reproduction guide](docs/reproduction.md) · [Deployment preparation](docs/deployment_preparation.md) · [Final audit](reports/task_09_final_audit.md)
 
 ## Documentation and contribution
 
+- Final academic project report [PDF](reports/SentinelOps_Final_Report.pdf) · [Editable DOCX](reports/SentinelOps_Final_Report.docx)
+- [Cloud acceptance and hosted screenshots](reports/task_12_cloud_acceptance.md)
 - [Architecture](docs/multi_agent_workflow.md) and [dashboard integration](docs/dashboard_architecture.md)
 - [Dataset card](docs/dataset_card.md) and [tool API](docs/diagnostic_tools.md)
 - [Human approval](docs/human_approval.md), [recovery safety](docs/recovery_execution_safety.md), and [session isolation](docs/dashboard_security.md)
