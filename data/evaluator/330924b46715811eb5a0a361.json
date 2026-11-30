@@ -1,0 +1,42 @@
+{
+  "abstain": false,
+  "category": "deployment_security",
+  "complexity": "multi_stage",
+  "contradictory_ids": [
+    "ca7e41a191565df312b771ec"
+  ],
+  "expected_recovery": [
+    {
+      "kind": "rollback_release",
+      "service": "gateway"
+    }
+  ],
+  "family": "deployment",
+  "invalid_recovery": [
+    {
+      "kind": "isolate_service",
+      "service": "database"
+    }
+  ],
+  "relevant_ids": [
+    "c859f4c94e7a404fa2a9962c",
+    "19cf61a17f8753fb7618032c",
+    "ca7e41a191565df312b771ec"
+  ],
+  "root_cause": "Route registry regression",
+  "severity": "high",
+  "snapshot_id": "330924b46715811eb5a0a361",
+  "split": "development",
+  "success_conditions": [
+    {
+      "flag": "release_healthy",
+      "service": "gateway",
+      "value": true
+    }
+  ],
+  "supporting_ids": [
+    "c859f4c94e7a404fa2a9962c",
+    "19cf61a17f8753fb7618032c"
+  ],
+  "template": "2904fb9bc1ca0aeae3bbed44"
+}

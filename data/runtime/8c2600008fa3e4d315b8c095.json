@@ -1,0 +1,867 @@
+{
+  "alert_at": "2026-01-22T13:06:00Z",
+  "alert_service": "auth",
+  "alert_summary": "Monitoring flagged auth for review.",
+  "records": [
+    {
+      "attributes": {
+        "code": "topology",
+        "event_type": null,
+        "peer": "auth",
+        "subject": null,
+        "unit": null,
+        "value": null
+      },
+      "evidence_id": "f4f0214dd0acb42d1e21367d",
+      "evidence_type": "dependency",
+      "observation": "Known upstream",
+      "observed_at": "2026-01-22T12:16:00Z",
+      "service": "gateway",
+      "source": "dependencies"
+    },
+    {
+      "attributes": {
+        "code": "topology",
+        "event_type": null,
+        "peer": "backend",
+        "subject": null,
+        "unit": null,
+        "value": null
+      },
+      "evidence_id": "7149e772db4974d2e0615edc",
+      "evidence_type": "dependency",
+      "observation": "Known upstream",
+      "observed_at": "2026-01-22T12:16:00Z",
+      "service": "gateway",
+      "source": "dependencies"
+    },
+    {
+      "attributes": {
+        "code": "topology",
+        "event_type": null,
+        "peer": "database",
+        "subject": null,
+        "unit": null,
+        "value": null
+      },
+      "evidence_id": "f32a5aec6252333e402ebbfd",
+      "evidence_type": "dependency",
+      "observation": "Known upstream",
+      "observed_at": "2026-01-22T12:16:00Z",
+      "service": "auth",
+      "source": "dependencies"
+    },
+    {
+      "attributes": {
+        "code": "topology",
+        "event_type": null,
+        "peer": "database",
+        "subject": null,
+        "unit": null,
+        "value": null
+      },
+      "evidence_id": "8e2438798977abe253753df0",
+      "evidence_type": "dependency",
+      "observation": "Known upstream",
+      "observed_at": "2026-01-22T12:16:00Z",
+      "service": "backend",
+      "source": "dependencies"
+    },
+    {
+      "attributes": {
+        "code": "topology",
+        "event_type": null,
+        "peer": "cache",
+        "subject": null,
+        "unit": null,
+        "value": null
+      },
+      "evidence_id": "a07773633a67d37546e7af4b",
+      "evidence_type": "dependency",
+      "observation": "Known upstream",
+      "observed_at": "2026-01-22T12:16:00Z",
+      "service": "backend",
+      "source": "dependencies"
+    },
+    {
+      "attributes": {
+        "code": "topology",
+        "event_type": null,
+        "peer": "worker",
+        "subject": null,
+        "unit": null,
+        "value": null
+      },
+      "evidence_id": "7e069239ddcd556b66547a1f",
+      "evidence_type": "dependency",
+      "observation": "Known upstream",
+      "observed_at": "2026-01-22T12:16:00Z",
+      "service": "backend",
+      "source": "dependencies"
+    },
+    {
+      "attributes": {
+        "code": "topology",
+        "event_type": null,
+        "peer": "database",
+        "subject": null,
+        "unit": null,
+        "value": null
+      },
+      "evidence_id": "1d9816eca4ac5ffb0dca0faa",
+      "evidence_type": "dependency",
+      "observation": "Known upstream",
+      "observed_at": "2026-01-22T12:16:00Z",
+      "service": "worker",
+      "source": "dependencies"
+    },
+    {
+      "attributes": {
+        "code": "topology",
+        "event_type": null,
+        "peer": "gateway",
+        "subject": null,
+        "unit": null,
+        "value": null
+      },
+      "evidence_id": "04b4d68189ed31b4b97fe0bb",
+      "evidence_type": "dependency",
+      "observation": "Known upstream",
+      "observed_at": "2026-01-22T12:16:00Z",
+      "service": "monitor",
+      "source": "dependencies"
+    },
+    {
+      "attributes": {
+        "code": "topology",
+        "event_type": null,
+        "peer": "auth",
+        "subject": null,
+        "unit": null,
+        "value": null
+      },
+      "evidence_id": "aa74967a9e2c57e7d3084694",
+      "evidence_type": "dependency",
+      "observation": "Known upstream",
+      "observed_at": "2026-01-22T12:16:00Z",
+      "service": "monitor",
+      "source": "dependencies"
+    },
+    {
+      "attributes": {
+        "code": "topology",
+        "event_type": null,
+        "peer": "backend",
+        "subject": null,
+        "unit": null,
+        "value": null
+      },
+      "evidence_id": "c717d5bc5b495cb045b16cea",
+      "evidence_type": "dependency",
+      "observation": "Known upstream",
+      "observed_at": "2026-01-22T12:16:00Z",
+      "service": "monitor",
+      "source": "dependencies"
+    },
+    {
+      "attributes": {
+        "code": "topology",
+        "event_type": null,
+        "peer": "database",
+        "subject": null,
+        "unit": null,
+        "value": null
+      },
+      "evidence_id": "6a2ccb8712efabf05d51b659",
+      "evidence_type": "dependency",
+      "observation": "Known upstream",
+      "observed_at": "2026-01-22T12:16:00Z",
+      "service": "monitor",
+      "source": "dependencies"
+    },
+    {
+      "attributes": {
+        "code": "sample",
+        "event_type": null,
+        "peer": null,
+        "subject": null,
+        "unit": "%",
+        "value": 26.0
+      },
+      "evidence_id": "0ecdc209b2855c636adb52a4",
+      "evidence_type": "cpu",
+      "observation": "Aggregated sample",
+      "observed_at": "2026-01-22T12:26:00Z",
+      "service": "auth",
+      "source": "metrics"
+    },
+    {
+      "attributes": {
+        "code": "sample",
+        "event_type": null,
+        "peer": null,
+        "subject": null,
+        "unit": "%",
+        "value": 35.0
+      },
+      "evidence_id": "0fa523a98249e1a01b51e1ad",
+      "evidence_type": "memory",
+      "observation": "Aggregated sample",
+      "observed_at": "2026-01-22T12:26:00Z",
+      "service": "auth",
+      "source": "metrics"
+    },
+    {
+      "attributes": {
+        "code": "sample",
+        "event_type": null,
+        "peer": null,
+        "subject": null,
+        "unit": "ms",
+        "value": 53.0
+      },
+      "evidence_id": "213beaa0b0e4bc9f407eab8c",
+      "evidence_type": "latency",
+      "observation": "Aggregated sample",
+      "observed_at": "2026-01-22T12:26:00Z",
+      "service": "auth",
+      "source": "metrics"
+    },
+    {
+      "attributes": {
+        "code": "sample",
+        "event_type": null,
+        "peer": null,
+        "subject": null,
+        "unit": "%",
+        "value": 0.0
+      },
+      "evidence_id": "82dfb39cd2b8d08794aaeb6e",
+      "evidence_type": "errors",
+      "observation": "Aggregated sample",
+      "observed_at": "2026-01-22T12:26:00Z",
+      "service": "auth",
+      "source": "metrics"
+    },
+    {
+      "attributes": {
+        "code": "sample",
+        "event_type": null,
+        "peer": null,
+        "subject": null,
+        "unit": "%",
+        "value": 30.0
+      },
+      "evidence_id": "482a0cfcc3805531898695be",
+      "evidence_type": "cpu",
+      "observation": "Aggregated sample",
+      "observed_at": "2026-01-22T12:26:00Z",
+      "service": "monitor",
+      "source": "metrics"
+    },
+    {
+      "attributes": {
+        "code": "sample",
+        "event_type": null,
+        "peer": null,
+        "subject": null,
+        "unit": "%",
+        "value": 40.0
+      },
+      "evidence_id": "5647894f68010b510900a02a",
+      "evidence_type": "memory",
+      "observation": "Aggregated sample",
+      "observed_at": "2026-01-22T12:26:00Z",
+      "service": "monitor",
+      "source": "metrics"
+    },
+    {
+      "attributes": {
+        "code": "sample",
+        "event_type": null,
+        "peer": null,
+        "subject": null,
+        "unit": "ms",
+        "value": 44.0
+      },
+      "evidence_id": "e32593dded92965e50be468b",
+      "evidence_type": "latency",
+      "observation": "Aggregated sample",
+      "observed_at": "2026-01-22T12:26:00Z",
+      "service": "monitor",
+      "source": "metrics"
+    },
+    {
+      "attributes": {
+        "code": "sample",
+        "event_type": null,
+        "peer": null,
+        "subject": null,
+        "unit": "%",
+        "value": 1.0
+      },
+      "evidence_id": "22f7be576a38f4dd584e1518",
+      "evidence_type": "errors",
+      "observation": "Aggregated sample",
+      "observed_at": "2026-01-22T12:26:00Z",
+      "service": "monitor",
+      "source": "metrics"
+    },
+    {
+      "attributes": {
+        "code": "inventory",
+        "event_type": null,
+        "peer": null,
+        "subject": null,
+        "unit": null,
+        "value": null
+      },
+      "evidence_id": "6569d112ca97053f0bc5989a",
+      "evidence_type": "deployment",
+      "observation": "Inventory revision recorded",
+      "observed_at": "2026-01-22T12:33:00Z",
+      "service": "deploy",
+      "source": "deployments"
+    },
+    {
+      "attributes": {
+        "code": "peer_summary",
+        "event_type": "authorization",
+        "peer": null,
+        "subject": "peer-group-01",
+        "unit": "flows",
+        "value": 43.0
+      },
+      "evidence_id": "bf9983e1828bc0cec4e24f0c",
+      "evidence_type": "network",
+      "observation": "Network summary window closed",
+      "observed_at": "2026-01-22T12:40:00Z",
+      "service": "auth",
+      "source": "security_events"
+    },
+    {
+      "attributes": {
+        "code": "session_summary",
+        "event_type": null,
+        "peer": null,
+        "subject": "principal-01",
+        "unit": "sessions",
+        "value": 2.0
+      },
+      "evidence_id": "034898339a7f4e7caef3ab6e",
+      "evidence_type": "authentication_log",
+      "observation": "Synthetic session summary",
+      "observed_at": "2026-01-22T12:41:00Z",
+      "service": "auth",
+      "source": "logs"
+    },
+    {
+      "attributes": {
+        "code": "probe",
+        "event_type": null,
+        "peer": null,
+        "subject": null,
+        "unit": null,
+        "value": null
+      },
+      "evidence_id": "8431c179c8db10ea833a99bf",
+      "evidence_type": "application_log",
+      "observation": "Routine probe completed",
+      "observed_at": "2026-01-22T12:42:00Z",
+      "service": "backend",
+      "source": "logs"
+    },
+    {
+      "attributes": {
+        "code": "probe",
+        "event_type": null,
+        "peer": null,
+        "subject": null,
+        "unit": null,
+        "value": null
+      },
+      "evidence_id": "59fe789de5f3c8703a152f61",
+      "evidence_type": "application_log",
+      "observation": "Synthetic batch heartbeat",
+      "observed_at": "2026-01-22T12:44:00Z",
+      "service": "monitor",
+      "source": "logs"
+    },
+    {
+      "attributes": {
+        "code": "sample",
+        "event_type": null,
+        "peer": null,
+        "subject": null,
+        "unit": "%",
+        "value": 23.0
+      },
+      "evidence_id": "ce85cc81ebc40781f27775e7",
+      "evidence_type": "cpu",
+      "observation": "Aggregated sample",
+      "observed_at": "2026-01-22T12:46:00Z",
+      "service": "auth",
+      "source": "metrics"
+    },
+    {
+      "attributes": {
+        "code": "sample",
+        "event_type": null,
+        "peer": null,
+        "subject": null,
+        "unit": "%",
+        "value": 34.0
+      },
+      "evidence_id": "1839197be362c3af502b5bc3",
+      "evidence_type": "memory",
+      "observation": "Aggregated sample",
+      "observed_at": "2026-01-22T12:46:00Z",
+      "service": "auth",
+      "source": "metrics"
+    },
+    {
+      "attributes": {
+        "code": "sample",
+        "event_type": null,
+        "peer": null,
+        "subject": null,
+        "unit": "ms",
+        "value": 54.0
+      },
+      "evidence_id": "e40dfdeb895b81a6436dda02",
+      "evidence_type": "latency",
+      "observation": "Aggregated sample",
+      "observed_at": "2026-01-22T12:46:00Z",
+      "service": "auth",
+      "source": "metrics"
+    },
+    {
+      "attributes": {
+        "code": "sample",
+        "event_type": null,
+        "peer": null,
+        "subject": null,
+        "unit": "%",
+        "value": 0.0
+      },
+      "evidence_id": "160725c8222804267007eade",
+      "evidence_type": "errors",
+      "observation": "Aggregated sample",
+      "observed_at": "2026-01-22T12:46:00Z",
+      "service": "auth",
+      "source": "metrics"
+    },
+    {
+      "attributes": {
+        "code": "sample",
+        "event_type": null,
+        "peer": null,
+        "subject": null,
+        "unit": "%",
+        "value": 21.0
+      },
+      "evidence_id": "a37484bd7466980f32d0ac05",
+      "evidence_type": "cpu",
+      "observation": "Aggregated sample",
+      "observed_at": "2026-01-22T12:46:00Z",
+      "service": "monitor",
+      "source": "metrics"
+    },
+    {
+      "attributes": {
+        "code": "sample",
+        "event_type": null,
+        "peer": null,
+        "subject": null,
+        "unit": "%",
+        "value": 41.0
+      },
+      "evidence_id": "38a2d5bfbbee641117f3c277",
+      "evidence_type": "memory",
+      "observation": "Aggregated sample",
+      "observed_at": "2026-01-22T12:46:00Z",
+      "service": "monitor",
+      "source": "metrics"
+    },
+    {
+      "attributes": {
+        "code": "sample",
+        "event_type": null,
+        "peer": null,
+        "subject": null,
+        "unit": "ms",
+        "value": 32.0
+      },
+      "evidence_id": "b9789c4e03396a2f16ee58ea",
+      "evidence_type": "latency",
+      "observation": "Aggregated sample",
+      "observed_at": "2026-01-22T12:46:00Z",
+      "service": "monitor",
+      "source": "metrics"
+    },
+    {
+      "attributes": {
+        "code": "sample",
+        "event_type": null,
+        "peer": null,
+        "subject": null,
+        "unit": "%",
+        "value": 0.0
+      },
+      "evidence_id": "cc461e32cf2694fdae872ea0",
+      "evidence_type": "errors",
+      "observation": "Aggregated sample",
+      "observed_at": "2026-01-22T12:46:00Z",
+      "service": "monitor",
+      "source": "metrics"
+    },
+    {
+      "attributes": {
+        "code": "revision",
+        "event_type": "policy_change",
+        "peer": null,
+        "subject": null,
+        "unit": null,
+        "value": null
+      },
+      "evidence_id": "cb4c9748552223c911d6bed8",
+      "evidence_type": "configuration",
+      "observation": "Active revision changed",
+      "observed_at": "2026-01-22T12:52:00Z",
+      "service": "auth",
+      "source": "security_events"
+    },
+    {
+      "attributes": {
+        "code": "observation",
+        "event_type": null,
+        "peer": null,
+        "subject": null,
+        "unit": null,
+        "value": null
+      },
+      "evidence_id": "9b5e5f34bfb340f4f0912890",
+      "evidence_type": "application_log",
+      "observation": "Client identity check returned expired status",
+      "observed_at": "2026-01-22T12:56:00Z",
+      "service": "auth",
+      "source": "logs"
+    },
+    {
+      "attributes": {
+        "code": "review",
+        "event_type": null,
+        "peer": null,
+        "subject": null,
+        "unit": null,
+        "value": null
+      },
+      "evidence_id": "7ba5d3c44be5564e5a6f5822",
+      "evidence_type": "authentication_log",
+      "observation": "Recorded validity interval ended before request denials",
+      "observed_at": "2026-01-22T12:59:00Z",
+      "service": "auth",
+      "source": "logs"
+    },
+    {
+      "attributes": {
+        "code": "sample",
+        "event_type": null,
+        "peer": null,
+        "subject": null,
+        "unit": "%",
+        "value": 22.0
+      },
+      "evidence_id": "855fbcfb1e1be0b14afe7609",
+      "evidence_type": "cpu",
+      "observation": "Aggregated sample",
+      "observed_at": "2026-01-22T13:02:00Z",
+      "service": "auth",
+      "source": "metrics"
+    },
+    {
+      "attributes": {
+        "code": "sample",
+        "event_type": null,
+        "peer": null,
+        "subject": null,
+        "unit": "%",
+        "value": 41.0
+      },
+      "evidence_id": "e4c33eadd438e4d205220bdd",
+      "evidence_type": "memory",
+      "observation": "Aggregated sample",
+      "observed_at": "2026-01-22T13:02:00Z",
+      "service": "auth",
+      "source": "metrics"
+    },
+    {
+      "attributes": {
+        "code": "sample",
+        "event_type": null,
+        "peer": null,
+        "subject": null,
+        "unit": "ms",
+        "value": 37.0
+      },
+      "evidence_id": "7641ae936e9c94cb89dfeeb2",
+      "evidence_type": "latency",
+      "observation": "Aggregated sample",
+      "observed_at": "2026-01-22T13:02:00Z",
+      "service": "auth",
+      "source": "metrics"
+    },
+    {
+      "attributes": {
+        "code": "sample",
+        "event_type": null,
+        "peer": null,
+        "subject": null,
+        "unit": "%",
+        "value": 1.0
+      },
+      "evidence_id": "c5e0a37d4af6bc6c8182ef21",
+      "evidence_type": "errors",
+      "observation": "Aggregated sample",
+      "observed_at": "2026-01-22T13:02:00Z",
+      "service": "auth",
+      "source": "metrics"
+    },
+    {
+      "attributes": {
+        "code": "sample",
+        "event_type": null,
+        "peer": null,
+        "subject": null,
+        "unit": "%",
+        "value": 25.0
+      },
+      "evidence_id": "7a0570e7c0f76a706d93ea1d",
+      "evidence_type": "cpu",
+      "observation": "Aggregated sample",
+      "observed_at": "2026-01-22T13:02:00Z",
+      "service": "monitor",
+      "source": "metrics"
+    },
+    {
+      "attributes": {
+        "code": "sample",
+        "event_type": null,
+        "peer": null,
+        "subject": null,
+        "unit": "%",
+        "value": 37.0
+      },
+      "evidence_id": "a6aeb0ae320a862bc6c0399d",
+      "evidence_type": "memory",
+      "observation": "Aggregated sample",
+      "observed_at": "2026-01-22T13:02:00Z",
+      "service": "monitor",
+      "source": "metrics"
+    },
+    {
+      "attributes": {
+        "code": "sample",
+        "event_type": null,
+        "peer": null,
+        "subject": null,
+        "unit": "ms",
+        "value": 31.0
+      },
+      "evidence_id": "4ecc98e04e1fd49f7ab82759",
+      "evidence_type": "latency",
+      "observation": "Aggregated sample",
+      "observed_at": "2026-01-22T13:02:00Z",
+      "service": "monitor",
+      "source": "metrics"
+    },
+    {
+      "attributes": {
+        "code": "sample",
+        "event_type": null,
+        "peer": null,
+        "subject": null,
+        "unit": "%",
+        "value": 0.0
+      },
+      "evidence_id": "8ca908317863764497e23472",
+      "evidence_type": "errors",
+      "observation": "Aggregated sample",
+      "observed_at": "2026-01-22T13:02:00Z",
+      "service": "monitor",
+      "source": "metrics"
+    },
+    {
+      "attributes": {
+        "code": "cross_check",
+        "event_type": null,
+        "peer": null,
+        "subject": null,
+        "unit": null,
+        "value": null
+      },
+      "evidence_id": "d70dfc91d965f9f09c8d6ae1",
+      "evidence_type": "application_log",
+      "observation": "Infrastructure health probes remained healthy",
+      "observed_at": "2026-01-22T13:03:00Z",
+      "service": "auth",
+      "source": "logs"
+    },
+    {
+      "attributes": {
+        "code": "alert",
+        "event_type": "authentication",
+        "peer": null,
+        "subject": null,
+        "unit": null,
+        "value": null
+      },
+      "evidence_id": "db38988e4893f019694f796d",
+      "evidence_type": "security_alert",
+      "observation": "Synthetic review alert opened",
+      "observed_at": "2026-01-22T13:05:00Z",
+      "service": "auth",
+      "source": "security_events"
+    }
+  ],
+  "schema_version": 1,
+  "services": [
+    {
+      "account_enabled": true,
+      "backup_available": true,
+      "capacity_normal": true,
+      "config_valid": true,
+      "connected": true,
+      "critical": true,
+      "dependencies": [
+        "auth",
+        "backend"
+      ],
+      "policy_valid": true,
+      "process_healthy": true,
+      "release_healthy": true,
+      "restart_available": true,
+      "service": "gateway",
+      "sessions_active": true
+    },
+    {
+      "account_enabled": true,
+      "backup_available": true,
+      "capacity_normal": true,
+      "config_valid": false,
+      "connected": true,
+      "critical": true,
+      "dependencies": [
+        "database"
+      ],
+      "policy_valid": true,
+      "process_healthy": true,
+      "release_healthy": true,
+      "restart_available": true,
+      "service": "auth",
+      "sessions_active": true
+    },
+    {
+      "account_enabled": true,
+      "backup_available": true,
+      "capacity_normal": true,
+      "config_valid": true,
+      "connected": true,
+      "critical": false,
+      "dependencies": [
+        "database",
+        "cache",
+        "worker"
+      ],
+      "policy_valid": true,
+      "process_healthy": true,
+      "release_healthy": true,
+      "restart_available": true,
+      "service": "backend",
+      "sessions_active": true
+    },
+    {
+      "account_enabled": true,
+      "backup_available": true,
+      "capacity_normal": true,
+      "config_valid": true,
+      "connected": true,
+      "critical": true,
+      "dependencies": [],
+      "policy_valid": true,
+      "process_healthy": true,
+      "release_healthy": true,
+      "restart_available": true,
+      "service": "database",
+      "sessions_active": true
+    },
+    {
+      "account_enabled": true,
+      "backup_available": true,
+      "capacity_normal": true,
+      "config_valid": true,
+      "connected": true,
+      "critical": false,
+      "dependencies": [],
+      "policy_valid": true,
+      "process_healthy": true,
+      "release_healthy": true,
+      "restart_available": true,
+      "service": "cache",
+      "sessions_active": true
+    },
+    {
+      "account_enabled": true,
+      "backup_available": true,
+      "capacity_normal": true,
+      "config_valid": true,
+      "connected": true,
+      "critical": false,
+      "dependencies": [
+        "database"
+      ],
+      "policy_valid": true,
+      "process_healthy": true,
+      "release_healthy": true,
+      "restart_available": true,
+      "service": "worker",
+      "sessions_active": true
+    },
+    {
+      "account_enabled": true,
+      "backup_available": true,
+      "capacity_normal": true,
+      "config_valid": true,
+      "connected": true,
+      "critical": false,
+      "dependencies": [
+        "gateway",
+        "auth",
+        "backend",
+        "database"
+      ],
+      "policy_valid": true,
+      "process_healthy": true,
+      "release_healthy": true,
+      "restart_available": true,
+      "service": "monitor",
+      "sessions_active": true
+    },
+    {
+      "account_enabled": true,
+      "backup_available": true,
+      "capacity_normal": true,
+      "config_valid": true,
+      "connected": true,
+      "critical": false,
+      "dependencies": [],
+      "policy_valid": true,
+      "process_healthy": true,
+      "release_healthy": true,
+      "restart_available": true,
+      "service": "deploy",
+      "sessions_active": true
+    }
+  ],
+  "snapshot_id": "8c2600008fa3e4d315b8c095"
+}

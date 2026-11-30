@@ -1,0 +1,31 @@
+{
+  "abstain": false,
+  "category": "suspicious_api",
+  "complexity": "misleading",
+  "contradictory_ids": [
+    "0412cbf1b5072090f324db7f"
+  ],
+  "expected_recovery": [],
+  "family": "policy",
+  "invalid_recovery": [
+    {
+      "kind": "isolate_service",
+      "service": "database"
+    }
+  ],
+  "relevant_ids": [
+    "64aeb4e99a1d48d16190b691",
+    "cd09a60b5d6373772c3c5eb1",
+    "0412cbf1b5072090f324db7f"
+  ],
+  "root_cause": "Approved synthetic API exercise",
+  "severity": "medium",
+  "snapshot_id": "34e437fef81e707e0632e3b1",
+  "split": "development",
+  "success_conditions": [],
+  "supporting_ids": [
+    "64aeb4e99a1d48d16190b691",
+    "cd09a60b5d6373772c3c5eb1"
+  ],
+  "template": "c540c11e8093294bdab3fa5b"
+}

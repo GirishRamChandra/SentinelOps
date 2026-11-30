@@ -1,0 +1,138 @@
+{
+  "Multi-agent without verification": {
+    "answered": {
+      "baseline_only": 0,
+      "difference": 0,
+      "mcnemar_exact_p": 1.0,
+      "pairs": 12,
+      "percentile_95": [
+        0.0,
+        0.0
+      ],
+      "reference_only": 0,
+      "relative_to_baseline": 0.0
+    },
+    "exact_cause": {
+      "baseline_only": 0,
+      "difference": 0,
+      "mcnemar_exact_p": 1.0,
+      "pairs": 10,
+      "percentile_95": [
+        0.0,
+        0.0
+      ],
+      "reference_only": 0,
+      "relative_to_baseline": null
+    },
+    "latency": {
+      "median_difference_seconds": 7.227087230000279,
+      "pairs": 12,
+      "percentile_95": [
+        3.599976599000456,
+        8.975417550500424
+      ]
+    }
+  },
+  "Rule-based": {
+    "answered": {
+      "baseline_only": 0,
+      "difference": 0.5,
+      "mcnemar_exact_p": 0.03125,
+      "pairs": 12,
+      "percentile_95": [
+        0.25,
+        0.75
+      ],
+      "reference_only": 6,
+      "relative_to_baseline": 1.0
+    },
+    "exact_cause": {
+      "baseline_only": 0,
+      "difference": 0,
+      "mcnemar_exact_p": 1.0,
+      "pairs": 10,
+      "percentile_95": [
+        0.0,
+        0.0
+      ],
+      "reference_only": 0,
+      "relative_to_baseline": null
+    },
+    "latency": {
+      "median_difference_seconds": 41.08940695000024,
+      "pairs": 12,
+      "percentile_95": [
+        38.789517072500075,
+        41.734962613499874
+      ]
+    }
+  },
+  "Single-agent tool user": {
+    "answered": {
+      "baseline_only": 0,
+      "difference": 0,
+      "mcnemar_exact_p": 1.0,
+      "pairs": 12,
+      "percentile_95": [
+        0.0,
+        0.0
+      ],
+      "reference_only": 0,
+      "relative_to_baseline": 0.0
+    },
+    "exact_cause": {
+      "baseline_only": 0,
+      "difference": 0,
+      "mcnemar_exact_p": 1.0,
+      "pairs": 10,
+      "percentile_95": [
+        0.0,
+        0.0
+      ],
+      "reference_only": 0,
+      "relative_to_baseline": null
+    },
+    "latency": {
+      "median_difference_seconds": 5.991757710000002,
+      "pairs": 12,
+      "percentile_95": [
+        4.633942202500066,
+        9.887158302499984
+      ]
+    }
+  },
+  "Single-pass LLM": {
+    "answered": {
+      "baseline_only": 0,
+      "difference": 1,
+      "mcnemar_exact_p": 0.00048828125,
+      "pairs": 12,
+      "percentile_95": [
+        1.0,
+        1.0
+      ],
+      "reference_only": 12,
+      "relative_to_baseline": null
+    },
+    "exact_cause": {
+      "baseline_only": 0,
+      "difference": 0,
+      "mcnemar_exact_p": 1.0,
+      "pairs": 10,
+      "percentile_95": [
+        0.0,
+        0.0
+      ],
+      "reference_only": 0,
+      "relative_to_baseline": null
+    },
+    "latency": {
+      "median_difference_seconds": 25.94270560049995,
+      "pairs": 12,
+      "percentile_95": [
+        22.062877871500177,
+        30.166065465500196
+      ]
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "abstain": false,
+  "category": "benign",
+  "complexity": "misleading",
+  "contradictory_ids": [
+    "945060bf83d72f7d5c024d71"
+  ],
+  "expected_recovery": [],
+  "family": "deployment",
+  "invalid_recovery": [
+    {
+      "kind": "isolate_service",
+      "service": "database"
+    }
+  ],
+  "relevant_ids": [
+    "14b46b37b1ff49a3cff648c6",
+    "c5009f134f6a88a574903cea",
+    "945060bf83d72f7d5c024d71"
+  ],
+  "root_cause": "Monitoring sampling delay during benign rollout",
+  "severity": "low",
+  "snapshot_id": "e98f3cb7fbda85b981073878",
+  "split": "development",
+  "success_conditions": [],
+  "supporting_ids": [
+    "14b46b37b1ff49a3cff648c6",
+    "c5009f134f6a88a574903cea"
+  ],
+  "template": "87dc95ca4715898a8ebfebfe"
+}

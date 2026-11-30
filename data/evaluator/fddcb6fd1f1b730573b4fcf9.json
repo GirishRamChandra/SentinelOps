@@ -1,0 +1,42 @@
+{
+  "abstain": false,
+  "category": "privilege_change",
+  "complexity": "multi_stage",
+  "contradictory_ids": [
+    "94bf1a67bcc4dcc8a88fd9e2"
+  ],
+  "expected_recovery": [
+    {
+      "kind": "correct_access_policy",
+      "service": "auth"
+    }
+  ],
+  "family": "policy",
+  "invalid_recovery": [
+    {
+      "kind": "isolate_service",
+      "service": "database"
+    }
+  ],
+  "relevant_ids": [
+    "ee84595ff1b7978ca9f38398",
+    "5da742d64570f5781c081be1",
+    "94bf1a67bcc4dcc8a88fd9e2"
+  ],
+  "root_cause": "Unapproved directory entitlement expansion",
+  "severity": "critical",
+  "snapshot_id": "fddcb6fd1f1b730573b4fcf9",
+  "split": "development",
+  "success_conditions": [
+    {
+      "flag": "policy_valid",
+      "service": "auth",
+      "value": true
+    }
+  ],
+  "supporting_ids": [
+    "ee84595ff1b7978ca9f38398",
+    "5da742d64570f5781c081be1"
+  ],
+  "template": "60fe520d0e43f8be9b81c45e"
+}

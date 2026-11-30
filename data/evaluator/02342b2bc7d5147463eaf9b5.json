@@ -1,0 +1,42 @@
+{
+  "abstain": false,
+  "category": "availability",
+  "complexity": "multi_stage",
+  "contradictory_ids": [
+    "47fb605bfb1024ec2d503e9c"
+  ],
+  "expected_recovery": [
+    {
+      "kind": "restore_service_capacity",
+      "service": "gateway"
+    }
+  ],
+  "family": "resources",
+  "invalid_recovery": [
+    {
+      "kind": "isolate_service",
+      "service": "database"
+    }
+  ],
+  "relevant_ids": [
+    "07068f78dc7c36a880b36efd",
+    "111a48dcd947ea5ad392c0a2",
+    "47fb605bfb1024ec2d503e9c"
+  ],
+  "root_cause": "Gateway compute saturation during workload burst",
+  "severity": "high",
+  "snapshot_id": "02342b2bc7d5147463eaf9b5",
+  "split": "held_out",
+  "success_conditions": [
+    {
+      "flag": "capacity_normal",
+      "service": "gateway",
+      "value": true
+    }
+  ],
+  "supporting_ids": [
+    "07068f78dc7c36a880b36efd",
+    "111a48dcd947ea5ad392c0a2"
+  ],
+  "template": "db457feac98d03f0f5aa5aed"
+}

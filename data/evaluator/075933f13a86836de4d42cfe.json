@@ -1,0 +1,42 @@
+{
+  "abstain": false,
+  "category": "network_anomaly",
+  "complexity": "misleading",
+  "contradictory_ids": [
+    "1e93291a5d9b165878c209cf"
+  ],
+  "expected_recovery": [
+    {
+      "kind": "isolate_service",
+      "service": "worker"
+    }
+  ],
+  "family": "dependencies",
+  "invalid_recovery": [
+    {
+      "kind": "isolate_service",
+      "service": "database"
+    }
+  ],
+  "relevant_ids": [
+    "af0b01270e1946a471a1a2cc",
+    "bba5c2e5af43d150c0cfdf0a",
+    "1e93291a5d9b165878c209cf"
+  ],
+  "root_cause": "Unclassified worker egress destination",
+  "severity": "high",
+  "snapshot_id": "075933f13a86836de4d42cfe",
+  "split": "held_out",
+  "success_conditions": [
+    {
+      "flag": "connected",
+      "service": "worker",
+      "value": false
+    }
+  ],
+  "supporting_ids": [
+    "af0b01270e1946a471a1a2cc",
+    "bba5c2e5af43d150c0cfdf0a"
+  ],
+  "template": "b9f250f63170728e4eb0ad8d"
+}

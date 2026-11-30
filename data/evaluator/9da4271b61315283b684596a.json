@@ -1,0 +1,42 @@
+{
+  "abstain": false,
+  "category": "revoked_credentials",
+  "complexity": "straightforward",
+  "contradictory_ids": [
+    "9c16ff1e7dd298e23485ae4e"
+  ],
+  "expected_recovery": [
+    {
+      "kind": "restore_previous_config",
+      "service": "auth"
+    }
+  ],
+  "family": "identity",
+  "invalid_recovery": [
+    {
+      "kind": "isolate_service",
+      "service": "database"
+    }
+  ],
+  "relevant_ids": [
+    "0cd958645779227c4e7d53c4",
+    "4972dd7b42535645104fed2d",
+    "9c16ff1e7dd298e23485ae4e"
+  ],
+  "root_cause": "Revoked identity retained in auth configuration",
+  "severity": "high",
+  "snapshot_id": "9da4271b61315283b684596a",
+  "split": "held_out",
+  "success_conditions": [
+    {
+      "flag": "config_valid",
+      "service": "auth",
+      "value": true
+    }
+  ],
+  "supporting_ids": [
+    "0cd958645779227c4e7d53c4",
+    "4972dd7b42535645104fed2d"
+  ],
+  "template": "507b13a593c107f66ca8a7bd"
+}

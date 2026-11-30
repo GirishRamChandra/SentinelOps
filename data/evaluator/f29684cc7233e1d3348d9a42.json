@@ -1,0 +1,42 @@
+{
+  "abstain": false,
+  "category": "configuration",
+  "complexity": "straightforward",
+  "contradictory_ids": [
+    "b2f58e0e939a931d489a7d12"
+  ],
+  "expected_recovery": [
+    {
+      "kind": "restore_previous_config",
+      "service": "backend"
+    }
+  ],
+  "family": "deployment",
+  "invalid_recovery": [
+    {
+      "kind": "isolate_service",
+      "service": "database"
+    }
+  ],
+  "relevant_ids": [
+    "c0712dd5b52bcb378556da92",
+    "a0c284b66b6f253a0a2e6241",
+    "b2f58e0e939a931d489a7d12"
+  ],
+  "root_cause": "Request-limit configuration loss",
+  "severity": "medium",
+  "snapshot_id": "f29684cc7233e1d3348d9a42",
+  "split": "development",
+  "success_conditions": [
+    {
+      "flag": "config_valid",
+      "service": "backend",
+      "value": true
+    }
+  ],
+  "supporting_ids": [
+    "c0712dd5b52bcb378556da92",
+    "a0c284b66b6f253a0a2e6241"
+  ],
+  "template": "23eea647d292cbab33b7ce2f"
+}

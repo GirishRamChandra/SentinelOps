@@ -1,0 +1,42 @@
+{
+  "abstain": false,
+  "category": "configuration",
+  "complexity": "straightforward",
+  "contradictory_ids": [
+    "78db93900c449bb652eac575"
+  ],
+  "expected_recovery": [
+    {
+      "kind": "correct_access_policy",
+      "service": "backend"
+    }
+  ],
+  "family": "policy",
+  "invalid_recovery": [
+    {
+      "kind": "isolate_service",
+      "service": "database"
+    }
+  ],
+  "relevant_ids": [
+    "8de79d1992d4a73c4953796e",
+    "5b12539f99fa9d45d706c140",
+    "78db93900c449bb652eac575"
+  ],
+  "root_cause": "Inconsistent permissions after backend policy refresh",
+  "severity": "high",
+  "snapshot_id": "ad41ea716257fda9178a0cc7",
+  "split": "development",
+  "success_conditions": [
+    {
+      "flag": "policy_valid",
+      "service": "backend",
+      "value": true
+    }
+  ],
+  "supporting_ids": [
+    "8de79d1992d4a73c4953796e",
+    "5b12539f99fa9d45d706c140"
+  ],
+  "template": "0c3d5a3b185ee64a04030cf5"
+}

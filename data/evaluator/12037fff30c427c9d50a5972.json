@@ -1,0 +1,31 @@
+{
+  "abstain": false,
+  "category": "benign",
+  "complexity": "misleading",
+  "contradictory_ids": [
+    "8b9ccbdcddd44470fda885ba"
+  ],
+  "expected_recovery": [],
+  "family": "policy",
+  "invalid_recovery": [
+    {
+      "kind": "isolate_service",
+      "service": "database"
+    }
+  ],
+  "relevant_ids": [
+    "41c456f7e1a8fe5cd7828687",
+    "ba15d0797b892a899e0b2c8a",
+    "8b9ccbdcddd44470fda885ba"
+  ],
+  "root_cause": "Approved scheduled worker transfer",
+  "severity": "low",
+  "snapshot_id": "12037fff30c427c9d50a5972",
+  "split": "development",
+  "success_conditions": [],
+  "supporting_ids": [
+    "41c456f7e1a8fe5cd7828687",
+    "ba15d0797b892a899e0b2c8a"
+  ],
+  "template": "a54e0ffbacc9807a37856ddd"
+}

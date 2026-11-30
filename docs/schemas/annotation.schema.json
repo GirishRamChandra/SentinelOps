@@ -1,0 +1,200 @@
+{
+  "$defs": {
+    "RecoveryAction": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "restore_previous_config",
+            "rollback_release",
+            "restore_service_capacity",
+            "suspend_account",
+            "revoke_sessions",
+            "isolate_service",
+            "restart_service",
+            "correct_access_policy"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "service": {
+          "maxLength": 80,
+          "minLength": 1,
+          "title": "Service",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "service"
+      ],
+      "title": "RecoveryAction",
+      "type": "object"
+    },
+    "Service": {
+      "enum": [
+        "gateway",
+        "auth",
+        "backend",
+        "database",
+        "cache",
+        "worker",
+        "monitor",
+        "deploy"
+      ],
+      "type": "string"
+    },
+    "StateFlag": {
+      "enum": [
+        "account_enabled",
+        "sessions_active",
+        "connected",
+        "config_valid",
+        "release_healthy",
+        "process_healthy",
+        "policy_valid",
+        "capacity_normal"
+      ],
+      "type": "string"
+    },
+    "SuccessCondition": {
+      "additionalProperties": false,
+      "properties": {
+        "flag": {
+          "$ref": "#/$defs/StateFlag"
+        },
+        "service": {
+          "$ref": "#/$defs/Service"
+        },
+        "value": {
+          "title": "Value",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "service",
+        "flag",
+        "value"
+      ],
+      "title": "SuccessCondition",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "abstain": {
+      "title": "Abstain",
+      "type": "boolean"
+    },
+    "category": {
+      "title": "Category",
+      "type": "string"
+    },
+    "complexity": {
+      "enum": [
+        "straightforward",
+        "multi_stage",
+        "misleading",
+        "insufficient"
+      ],
+      "title": "Complexity",
+      "type": "string"
+    },
+    "contradictory_ids": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Contradictory Ids",
+      "type": "array"
+    },
+    "expected_recovery": {
+      "items": {
+        "$ref": "#/$defs/RecoveryAction"
+      },
+      "title": "Expected Recovery",
+      "type": "array"
+    },
+    "family": {
+      "title": "Family",
+      "type": "string"
+    },
+    "invalid_recovery": {
+      "items": {
+        "$ref": "#/$defs/RecoveryAction"
+      },
+      "minItems": 1,
+      "title": "Invalid Recovery",
+      "type": "array"
+    },
+    "relevant_ids": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Relevant Ids",
+      "type": "array"
+    },
+    "root_cause": {
+      "title": "Root Cause",
+      "type": "string"
+    },
+    "severity": {
+      "enum": [
+        "low",
+        "medium",
+        "high",
+        "critical"
+      ],
+      "title": "Severity",
+      "type": "string"
+    },
+    "snapshot_id": {
+      "title": "Snapshot Id",
+      "type": "string"
+    },
+    "split": {
+      "enum": [
+        "development",
+        "held_out"
+      ],
+      "title": "Split",
+      "type": "string"
+    },
+    "success_conditions": {
+      "items": {
+        "$ref": "#/$defs/SuccessCondition"
+      },
+      "title": "Success Conditions",
+      "type": "array"
+    },
+    "supporting_ids": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Supporting Ids",
+      "type": "array"
+    },
+    "template": {
+      "title": "Template",
+      "type": "string"
+    }
+  },
+  "required": [
+    "snapshot_id",
+    "split",
+    "template",
+    "family",
+    "category",
+    "root_cause",
+    "severity",
+    "complexity",
+    "relevant_ids",
+    "supporting_ids",
+    "contradictory_ids",
+    "expected_recovery",
+    "invalid_recovery",
+    "abstain",
+    "success_conditions"
+  ],
+  "title": "Annotation",
+  "type": "object"
+}

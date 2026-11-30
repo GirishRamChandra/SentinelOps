@@ -1,0 +1,31 @@
+{
+  "abstain": false,
+  "category": "unauthorized_access",
+  "complexity": "straightforward",
+  "contradictory_ids": [
+    "dc487c70df4a3abe31cfa0e0"
+  ],
+  "expected_recovery": [],
+  "family": "identity",
+  "invalid_recovery": [
+    {
+      "kind": "isolate_service",
+      "service": "database"
+    }
+  ],
+  "relevant_ids": [
+    "6c5dababf25b9949a94f3614",
+    "774b269d38c804f1f078cecb",
+    "dc487c70df4a3abe31cfa0e0"
+  ],
+  "root_cause": "Policy-blocked restricted route requests",
+  "severity": "medium",
+  "snapshot_id": "add1f5db9db4ccb19a8deabf",
+  "split": "development",
+  "success_conditions": [],
+  "supporting_ids": [
+    "6c5dababf25b9949a94f3614",
+    "774b269d38c804f1f078cecb"
+  ],
+  "template": "22db3fe6f33a8e0558d3a3ae"
+}

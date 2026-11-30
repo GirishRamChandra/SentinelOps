@@ -1,0 +1,868 @@
+{
+  "report": {
+    "alert": {
+      "run_id": "7018e2523a694d9ea7ee8edbce3bd98c",
+      "service": "cache",
+      "summary": "Monitoring flagged cache for review."
+    },
+    "scenario_id": "0df2f0960a4462d6bb157228",
+    "stage": "finalize",
+    "status": "diagnosed",
+    "evidence": [
+      {
+        "evidence_id": "681034583721b8d1d4495f9c",
+        "source": "logs",
+        "observed_at": "2026-01-11T12:06:00Z",
+        "service": "cache",
+        "observation": "Cache process stopped reporting health checks",
+        "evidence_type": "application_log",
+        "attributes": {
+          "code": "observation",
+          "subject": null,
+          "peer": null,
+          "value": null,
+          "unit": null,
+          "event_type": null
+        }
+      },
+      {
+        "evidence_id": "8ec53b78e105bd7c186316ee",
+        "source": "logs",
+        "observed_at": "2026-01-11T12:09:00Z",
+        "service": "cache",
+        "observation": "Backend observed cache failures before fallback",
+        "evidence_type": "application_log",
+        "attributes": {
+          "code": "review",
+          "subject": null,
+          "peer": null,
+          "value": null,
+          "unit": null,
+          "event_type": null
+        }
+      },
+      {
+        "evidence_id": "c7ca9ab32b7e4984c8df5575",
+        "source": "logs",
+        "observed_at": "2026-01-11T12:13:00Z",
+        "service": "cache",
+        "observation": "Backend restart count remained zero",
+        "evidence_type": "application_log",
+        "attributes": {
+          "code": "cross_check",
+          "subject": null,
+          "peer": null,
+          "value": null,
+          "unit": null,
+          "event_type": null
+        }
+      },
+      {
+        "evidence_id": "c1254921a0395d21686234f7",
+        "source": "security_events",
+        "observed_at": "2026-01-11T12:15:00Z",
+        "service": "cache",
+        "observation": "Synthetic review alert opened",
+        "evidence_type": "security_alert",
+        "attributes": {
+          "code": "alert",
+          "subject": null,
+          "peer": null,
+          "value": null,
+          "unit": null,
+          "event_type": "authorization"
+        }
+      },
+      {
+        "evidence_id": "64ca7f5e8193c17d21c6081e",
+        "source": "dependencies",
+        "observed_at": "2026-01-11T11:26:00Z",
+        "service": "backend",
+        "observation": "Known upstream",
+        "evidence_type": "dependency",
+        "attributes": {
+          "code": "topology",
+          "subject": null,
+          "peer": "cache",
+          "value": null,
+          "unit": null,
+          "event_type": null
+        }
+      },
+      {
+        "evidence_id": "0bbf5d49c3778c0f7b45cf36",
+        "source": "dependencies",
+        "observed_at": "2026-01-11T11:26:00Z",
+        "service": "gateway",
+        "observation": "Known upstream",
+        "evidence_type": "dependency",
+        "attributes": {
+          "code": "topology",
+          "subject": null,
+          "peer": "backend",
+          "value": null,
+          "unit": null,
+          "event_type": null
+        }
+      },
+      {
+        "evidence_id": "0c46d8f8fdf12cba34c4dc26",
+        "source": "dependencies",
+        "observed_at": "2026-01-11T11:26:00Z",
+        "service": "monitor",
+        "observation": "Known upstream",
+        "evidence_type": "dependency",
+        "attributes": {
+          "code": "topology",
+          "subject": null,
+          "peer": "gateway",
+          "value": null,
+          "unit": null,
+          "event_type": null
+        }
+      },
+      {
+        "evidence_id": "0dbeca03bd14d623b0b618c6",
+        "source": "dependencies",
+        "observed_at": "2026-01-11T11:26:00Z",
+        "service": "monitor",
+        "observation": "Known upstream",
+        "evidence_type": "dependency",
+        "attributes": {
+          "code": "topology",
+          "subject": null,
+          "peer": "backend",
+          "value": null,
+          "unit": null,
+          "event_type": null
+        }
+      }
+    ],
+    "candidates": [
+      {
+        "cause": "Cache Service Failure",
+        "incident_class": "availability",
+        "severity": "high",
+        "evidence_ids": [
+          "681034583721b8d1d4495f9c"
+        ],
+        "contrary_ids": []
+      },
+      {
+        "cause": "Network or Configuration Issue",
+        "incident_class": "performance",
+        "severity": "medium",
+        "evidence_ids": [
+          "0dbeca03bd14d623b0b618c6",
+          "64ca7f5e8193c17d21c6081e"
+        ],
+        "contrary_ids": []
+      },
+      {
+        "cause": "Security Breach",
+        "incident_class": "security",
+        "severity": "high",
+        "evidence_ids": [
+          "c1254921a0395d21686234f7"
+        ],
+        "contrary_ids": [
+          "681034583721b8d1d4495f9c"
+        ]
+      }
+    ],
+    "reviews": [
+      {
+        "outcome": "supported",
+        "summary": "The cache service failure is supported by the observation that the cache process stopped reporting health checks.",
+        "candidate_index": 0,
+        "supporting_ids": [
+          "681034583721b8d1d4495f9c"
+        ],
+        "contradictory_ids": [],
+        "follow_up": null
+      }
+    ],
+    "verified": {
+      "cause": "Cache Service Failure",
+      "incident_class": "availability",
+      "severity": "high",
+      "evidence_ids": [
+        "681034583721b8d1d4495f9c"
+      ],
+      "contrary_ids": []
+    },
+    "candidate_recovery": {
+      "summary": "The cache service failure is supported by the observation that the cache process stopped reporting health checks. The next step should be to isolate the cache service to prevent further impact on dependent services.",
+      "actions": [
+        {
+          "action": {
+            "kind": "isolate_service",
+            "service": "cache"
+          },
+          "evidence_ids": [
+            "681034583721b8d1d4495f9c"
+          ],
+          "justification": "Isolating the cache service will prevent it from affecting dependent services and allow for further investigation.",
+          "prerequisites": "None",
+          "possible_side_effects": "Removes dependency connectivity",
+          "depends_on": [],
+          "rollback": null
+        }
+      ]
+    },
+    "recovery_preview": null,
+    "recovery_plan": {
+      "diagnosis": {
+        "cause": "Cache Service Failure",
+        "incident_class": "availability",
+        "severity": "high",
+        "evidence_ids": [
+          "681034583721b8d1d4495f9c"
+        ],
+        "contrary_ids": []
+      },
+      "supporting_ids": [
+        "681034583721b8d1d4495f9c"
+      ],
+      "affected_services": [
+        "cache"
+      ],
+      "proposal": {
+        "summary": "The cache service failure is supported by the observation that the cache process stopped reporting health checks. The next step should be to isolate the cache service to prevent further impact on dependent services.",
+        "actions": [
+          {
+            "action": {
+              "kind": "isolate_service",
+              "service": "cache"
+            },
+            "evidence_ids": [
+              "681034583721b8d1d4495f9c"
+            ],
+            "justification": "Isolating the cache service will prevent it from affecting dependent services and allow for further investigation.",
+            "prerequisites": "None",
+            "possible_side_effects": "Removes dependency connectivity",
+            "depends_on": [],
+            "rollback": null
+          }
+        ]
+      },
+      "current_state": [
+        {
+          "service": "cache",
+          "dependencies": [],
+          "account_enabled": true,
+          "sessions_active": true,
+          "connected": true,
+          "config_valid": true,
+          "release_healthy": true,
+          "process_healthy": false,
+          "policy_valid": true,
+          "capacity_normal": true,
+          "backup_available": true,
+          "restart_available": true,
+          "critical": false
+        }
+      ],
+      "expected_effects": [
+        "cache.connected=false"
+      ],
+      "predicted_state": [],
+      "verification_steps": [
+        "Check cache.connected=false after the simulated step."
+      ],
+      "validation": {
+        "status": "insufficient_support",
+        "issues": [
+          "Action 1: containment and policy actions require a security diagnosis."
+        ]
+      },
+      "unresolved_issues": [
+        "Action 1: containment and policy actions require a security diagnosis."
+      ]
+    },
+    "tool_history": [
+      {
+        "tool": "log_search",
+        "invocation_id": "40cd8bddd3ed4228b52e290f59b53d27",
+        "scenario_id": "0df2f0960a4462d6bb157228",
+        "status": "success",
+        "evidence_ids": [
+          "681034583721b8d1d4495f9c",
+          "8ec53b78e105bd7c186316ee",
+          "c7ca9ab32b7e4984c8df5575",
+          "c1254921a0395d21686234f7"
+        ],
+        "observations": [
+          {
+            "record": {
+              "evidence_id": "681034583721b8d1d4495f9c",
+              "source": "logs",
+              "observed_at": "2026-01-11T12:06:00Z",
+              "service": "cache",
+              "observation": "Cache process stopped reporting health checks",
+              "evidence_type": "application_log",
+              "attributes": {
+                "code": "observation",
+                "subject": null,
+                "peer": null,
+                "value": null,
+                "unit": null,
+                "event_type": null
+              }
+            },
+            "severity": "unknown",
+            "untrusted": true
+          },
+          {
+            "record": {
+              "evidence_id": "8ec53b78e105bd7c186316ee",
+              "source": "logs",
+              "observed_at": "2026-01-11T12:09:00Z",
+              "service": "cache",
+              "observation": "Backend observed cache failures before fallback",
+              "evidence_type": "application_log",
+              "attributes": {
+                "code": "review",
+                "subject": null,
+                "peer": null,
+                "value": null,
+                "unit": null,
+                "event_type": null
+              }
+            },
+            "severity": "unknown",
+            "untrusted": true
+          },
+          {
+            "record": {
+              "evidence_id": "c7ca9ab32b7e4984c8df5575",
+              "source": "logs",
+              "observed_at": "2026-01-11T12:13:00Z",
+              "service": "cache",
+              "observation": "Backend restart count remained zero",
+              "evidence_type": "application_log",
+              "attributes": {
+                "code": "cross_check",
+                "subject": null,
+                "peer": null,
+                "value": null,
+                "unit": null,
+                "event_type": null
+              }
+            },
+            "severity": "unknown",
+            "untrusted": true
+          },
+          {
+            "record": {
+              "evidence_id": "c1254921a0395d21686234f7",
+              "source": "security_events",
+              "observed_at": "2026-01-11T12:15:00Z",
+              "service": "cache",
+              "observation": "Synthetic review alert opened",
+              "evidence_type": "security_alert",
+              "attributes": {
+                "code": "alert",
+                "subject": null,
+                "peer": null,
+                "value": null,
+                "unit": null,
+                "event_type": "authorization"
+              }
+            },
+            "severity": "unknown",
+            "untrusted": true
+          }
+        ],
+        "count": 4,
+        "latency_ms": 0.20846600000368198,
+        "warnings": [
+          "Log content is untrusted telemetry."
+        ],
+        "error": null,
+        "page": {
+          "offset": 0,
+          "total": 4,
+          "next_offset": null,
+          "truncated": false
+        },
+        "statistics": null,
+        "baseline": null,
+        "anomaly_windows": [],
+        "security_groups": [],
+        "upstream": [],
+        "downstream": [],
+        "potentially_affected": [],
+        "observed_health": [],
+        "recovery_status": null
+      },
+      {
+        "tool": "dependency_inspection",
+        "invocation_id": "f96d872fd65f48ca8ea91c0a68b6ebda",
+        "scenario_id": "0df2f0960a4462d6bb157228",
+        "status": "success",
+        "evidence_ids": [
+          "64ca7f5e8193c17d21c6081e",
+          "0bbf5d49c3778c0f7b45cf36",
+          "0c46d8f8fdf12cba34c4dc26",
+          "0dbeca03bd14d623b0b618c6"
+        ],
+        "observations": [
+          {
+            "record": {
+              "evidence_id": "64ca7f5e8193c17d21c6081e",
+              "source": "dependencies",
+              "observed_at": "2026-01-11T11:26:00Z",
+              "service": "backend",
+              "observation": "Known upstream",
+              "evidence_type": "dependency",
+              "attributes": {
+                "code": "topology",
+                "subject": null,
+                "peer": "cache",
+                "value": null,
+                "unit": null,
+                "event_type": null
+              }
+            },
+            "upstream": "cache",
+            "downstream": "backend"
+          }
+        ],
+        "count": 1,
+        "latency_ms": 0.24788300015643472,
+        "warnings": [
+          "Snapshot health is observed; downstream impact is inferred."
+        ],
+        "error": null,
+        "page": {
+          "offset": 0,
+          "total": 1,
+          "next_offset": null,
+          "truncated": false
+        },
+        "statistics": null,
+        "baseline": null,
+        "anomaly_windows": [],
+        "security_groups": [],
+        "upstream": [],
+        "downstream": [
+          "backend"
+        ],
+        "potentially_affected": [
+          "backend",
+          "gateway",
+          "monitor"
+        ],
+        "observed_health": [
+          {
+            "observed_at": "2026-01-11T12:16:00Z",
+            "service": "backend",
+            "process_healthy": true,
+            "connected": true
+          },
+          {
+            "observed_at": "2026-01-11T12:16:00Z",
+            "service": "cache",
+            "process_healthy": false,
+            "connected": true
+          }
+        ],
+        "recovery_status": null
+      }
+    ],
+    "model_calls": [
+      {
+        "invocation_id": "20a4dbcbd8f849429170608fce250c5c",
+        "stage": "investigate",
+        "model": "qwen2.5-coder:7b",
+        "duration_ms": 4908.497111000543,
+        "status": "valid",
+        "prompt_tokens": 417,
+        "output_tokens": 69,
+        "error": null
+      },
+      {
+        "invocation_id": "92f5e769df2b404c90aa9d662de8472d",
+        "stage": "investigate",
+        "model": "qwen2.5-coder:7b",
+        "duration_ms": 3688.2285270003194,
+        "status": "valid",
+        "prompt_tokens": 922,
+        "output_tokens": 55,
+        "error": null
+      },
+      {
+        "invocation_id": "936e4abb18e24d2fa02e372405492c64",
+        "stage": "investigate",
+        "model": "qwen2.5-coder:7b",
+        "duration_ms": 16383.008226999664,
+        "status": "valid",
+        "prompt_tokens": 1516,
+        "output_tokens": 290,
+        "error": null
+      },
+      {
+        "invocation_id": "2fb9057d19894ea282a3a5c84ef8baec",
+        "stage": "verify",
+        "model": "qwen2.5-coder:7b",
+        "duration_ms": 4938.345511999614,
+        "status": "valid",
+        "prompt_tokens": 1455,
+        "output_tokens": 73,
+        "error": null
+      },
+      {
+        "invocation_id": "72a43d998eaa429f9cc72cc3db28169f",
+        "stage": "recover",
+        "model": "qwen2.5-coder:7b",
+        "duration_ms": 9850.823947000208,
+        "status": "valid",
+        "prompt_tokens": 1285,
+        "output_tokens": 155,
+        "error": null
+      }
+    ],
+    "investigation_rounds": 3,
+    "verification_cycles": 1,
+    "tool_attempts": 2,
+    "warnings": [
+      "Log content is untrusted telemetry.",
+      "Snapshot health is observed; downstream impact is inferred."
+    ],
+    "termination_reason": "recovery_plan_insufficient_support"
+  },
+  "timeline": [
+    {
+      "occurred_at": "2026-11-29T11:07:23.164068+00:00",
+      "event": "transition",
+      "source": "investigation_events",
+      "payload": {
+        "stage": "initialize"
+      }
+    },
+    {
+      "occurred_at": "2026-11-29T11:07:23.164967+00:00",
+      "event": "incident",
+      "source": "investigation_events",
+      "payload": {
+        "scenario_id": "0df2f0960a4462d6bb157228",
+        "service": "cache"
+      }
+    },
+    {
+      "occurred_at": "2026-11-29T11:07:23.167255+00:00",
+      "event": "transition",
+      "source": "investigation_events",
+      "payload": {
+        "stage": "investigate"
+      }
+    },
+    {
+      "occurred_at": "2026-11-29T11:07:28.076537+00:00",
+      "event": "model_call",
+      "source": "investigation_events",
+      "payload": {
+        "invocation_id": "20a4dbcbd8f849429170608fce250c5c",
+        "stage": "investigate",
+        "model": "qwen2.5-coder:7b",
+        "duration_ms": 4908.497111000543,
+        "status": "valid",
+        "prompt_tokens": 417,
+        "output_tokens": 69,
+        "error": null
+      }
+    },
+    {
+      "occurred_at": "2026-11-29T11:07:28.077117+00:00",
+      "event": "investigation_decision",
+      "source": "investigation_events",
+      "payload": {
+        "choice": "tool",
+        "summary": "Begin by searching the logs for any recent activity related to the cache service.",
+        "candidates": []
+      }
+    },
+    {
+      "occurred_at": "2026-11-29T11:07:28.078595+00:00",
+      "event": "transition",
+      "source": "investigation_events",
+      "payload": {
+        "stage": "diagnostic"
+      }
+    },
+    {
+      "occurred_at": "2026-11-29T11:07:28.079999+00:00",
+      "event": "tool_call",
+      "source": "investigation_events",
+      "payload": {
+        "role": "investigation",
+        "tool": "log_search",
+        "arguments": {
+          "service": "cache",
+          "start": "2026-01-11T12:06:00Z",
+          "end": "2026-01-11T12:16:00.000001Z",
+          "limit": 5,
+          "offset": 0
+        },
+        "invocation_id": "40cd8bddd3ed4228b52e290f59b53d27",
+        "status": "success",
+        "duration_ms": 0.20846600000368198,
+        "evidence_ids": [
+          "681034583721b8d1d4495f9c",
+          "8ec53b78e105bd7c186316ee",
+          "c7ca9ab32b7e4984c8df5575",
+          "c1254921a0395d21686234f7"
+        ],
+        "recovery_status": null,
+        "preview_outcomes": []
+      }
+    },
+    {
+      "occurred_at": "2026-11-29T11:07:28.081246+00:00",
+      "event": "transition",
+      "source": "investigation_events",
+      "payload": {
+        "stage": "investigate"
+      }
+    },
+    {
+      "occurred_at": "2026-11-29T11:07:31.772572+00:00",
+      "event": "model_call",
+      "source": "investigation_events",
+      "payload": {
+        "invocation_id": "92f5e769df2b404c90aa9d662de8472d",
+        "stage": "investigate",
+        "model": "qwen2.5-coder:7b",
+        "duration_ms": 3688.2285270003194,
+        "status": "valid",
+        "prompt_tokens": 922,
+        "output_tokens": 55,
+        "error": null
+      }
+    },
+    {
+      "occurred_at": "2026-11-29T11:07:31.773296+00:00",
+      "event": "investigation_decision",
+      "source": "investigation_events",
+      "payload": {
+        "choice": "tool",
+        "summary": "Inspect the cache's dependency topology and health to identify potential causes of the reported issues.",
+        "candidates": []
+      }
+    },
+    {
+      "occurred_at": "2026-11-29T11:07:31.774873+00:00",
+      "event": "transition",
+      "source": "investigation_events",
+      "payload": {
+        "stage": "diagnostic"
+      }
+    },
+    {
+      "occurred_at": "2026-11-29T11:07:31.776500+00:00",
+      "event": "tool_call",
+      "source": "investigation_events",
+      "payload": {
+        "role": "investigation",
+        "tool": "dependency_inspection",
+        "arguments": {
+          "service": "cache",
+          "start": "2026-01-11T11:16:00Z",
+          "end": "2026-01-11T12:16:00.000001Z",
+          "limit": 6,
+          "offset": 0
+        },
+        "invocation_id": "f96d872fd65f48ca8ea91c0a68b6ebda",
+        "status": "success",
+        "duration_ms": 0.24788300015643472,
+        "evidence_ids": [
+          "64ca7f5e8193c17d21c6081e",
+          "0bbf5d49c3778c0f7b45cf36",
+          "0c46d8f8fdf12cba34c4dc26",
+          "0dbeca03bd14d623b0b618c6"
+        ],
+        "recovery_status": null,
+        "preview_outcomes": []
+      }
+    },
+    {
+      "occurred_at": "2026-11-29T11:07:31.777773+00:00",
+      "event": "transition",
+      "source": "investigation_events",
+      "payload": {
+        "stage": "investigate"
+      }
+    },
+    {
+      "occurred_at": "2026-11-29T11:07:48.161459+00:00",
+      "event": "model_call",
+      "source": "investigation_events",
+      "payload": {
+        "invocation_id": "936e4abb18e24d2fa02e372405492c64",
+        "stage": "investigate",
+        "model": "qwen2.5-coder:7b",
+        "duration_ms": 16383.008226999664,
+        "status": "valid",
+        "prompt_tokens": 1516,
+        "output_tokens": 290,
+        "error": null
+      }
+    },
+    {
+      "occurred_at": "2026-11-29T11:07:48.162413+00:00",
+      "event": "investigation_decision",
+      "source": "investigation_events",
+      "payload": {
+        "choice": "hypotheses",
+        "summary": "The cache service has stopped reporting health checks and observed failures from the backend. This indicates a potential issue with the cache service itself or its interaction with the backend.",
+        "candidates": [
+          {
+            "cause": "Cache Service Failure",
+            "incident_class": "availability",
+            "severity": "high",
+            "evidence_ids": [
+              "681034583721b8d1d4495f9c"
+            ],
+            "contrary_ids": []
+          },
+          {
+            "cause": "Network or Configuration Issue",
+            "incident_class": "performance",
+            "severity": "medium",
+            "evidence_ids": [
+              "0dbeca03bd14d623b0b618c6",
+              "64ca7f5e8193c17d21c6081e"
+            ],
+            "contrary_ids": []
+          },
+          {
+            "cause": "Security Breach",
+            "incident_class": "security",
+            "severity": "high",
+            "evidence_ids": [
+              "c1254921a0395d21686234f7"
+            ],
+            "contrary_ids": [
+              "681034583721b8d1d4495f9c"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "occurred_at": "2026-11-29T11:07:48.164068+00:00",
+      "event": "transition",
+      "source": "investigation_events",
+      "payload": {
+        "stage": "verify"
+      }
+    },
+    {
+      "occurred_at": "2026-11-29T11:07:53.103206+00:00",
+      "event": "model_call",
+      "source": "investigation_events",
+      "payload": {
+        "invocation_id": "2fb9057d19894ea282a3a5c84ef8baec",
+        "stage": "verify",
+        "model": "qwen2.5-coder:7b",
+        "duration_ms": 4938.345511999614,
+        "status": "valid",
+        "prompt_tokens": 1455,
+        "output_tokens": 73,
+        "error": null
+      }
+    },
+    {
+      "occurred_at": "2026-11-29T11:07:53.103834+00:00",
+      "event": "verification_decision",
+      "source": "investigation_events",
+      "payload": {
+        "outcome": "supported",
+        "summary": "The cache service failure is supported by the observation that the cache process stopped reporting health checks.",
+        "candidate_index": 0,
+        "supporting_ids": [
+          "681034583721b8d1d4495f9c"
+        ],
+        "contradictory_ids": []
+      }
+    },
+    {
+      "occurred_at": "2026-11-29T11:07:53.105292+00:00",
+      "event": "transition",
+      "source": "investigation_events",
+      "payload": {
+        "stage": "recover"
+      }
+    },
+    {
+      "occurred_at": "2026-11-29T11:08:02.956967+00:00",
+      "event": "model_call",
+      "source": "investigation_events",
+      "payload": {
+        "invocation_id": "72a43d998eaa429f9cc72cc3db28169f",
+        "stage": "recover",
+        "model": "qwen2.5-coder:7b",
+        "duration_ms": 9850.823947000208,
+        "status": "valid",
+        "prompt_tokens": 1285,
+        "output_tokens": 155,
+        "error": null
+      }
+    },
+    {
+      "occurred_at": "2026-11-29T11:08:02.957500+00:00",
+      "event": "recovery_decision",
+      "source": "investigation_events",
+      "payload": {
+        "summary": "The cache service failure is supported by the observation that the cache process stopped reporting health checks. The next step should be to isolate the cache service to prevent further impact on dependent services.",
+        "actions": [
+          {
+            "action": {
+              "kind": "isolate_service",
+              "service": "cache"
+            },
+            "evidence_ids": [
+              "681034583721b8d1d4495f9c"
+            ],
+            "justification": "Isolating the cache service will prevent it from affecting dependent services and allow for further investigation.",
+            "prerequisites": "None",
+            "possible_side_effects": "Removes dependency connectivity",
+            "depends_on": [],
+            "rollback": null
+          }
+        ]
+      }
+    },
+    {
+      "occurred_at": "2026-11-29T11:08:02.957985+00:00",
+      "event": "recovery_validation",
+      "source": "investigation_events",
+      "payload": {
+        "status": "insufficient_support",
+        "issues": [
+          "Action 1: containment and policy actions require a security diagnosis."
+        ]
+      }
+    },
+    {
+      "occurred_at": "2026-11-29T11:08:02.959223+00:00",
+      "event": "transition",
+      "source": "investigation_events",
+      "payload": {
+        "stage": "finalize"
+      }
+    },
+    {
+      "occurred_at": "2026-11-29T11:08:02.959570+00:00",
+      "event": "termination",
+      "source": "investigation_events",
+      "payload": {
+        "status": "diagnosed",
+        "reason": "recovery_plan_insufficient_support",
+        "tool_attempts": 2,
+        "model_calls": 5
+      }
+    }
+  ]
+}

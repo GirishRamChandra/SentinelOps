@@ -1,0 +1,292 @@
+{
+  "$defs": {
+    "Attributes": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "maxLength": 80,
+          "title": "Code",
+          "type": "string"
+        },
+        "event_type": {
+          "anyOf": [
+            {
+              "enum": [
+                "authentication",
+                "authorization",
+                "policy_change"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Event Type"
+        },
+        "peer": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Service"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "subject": {
+          "anyOf": [
+            {
+              "maxLength": 80,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Subject"
+        },
+        "unit": {
+          "anyOf": [
+            {
+              "maxLength": 24,
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Unit"
+        },
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Value"
+        }
+      },
+      "required": [
+        "code"
+      ],
+      "title": "Attributes",
+      "type": "object"
+    },
+    "Record": {
+      "additionalProperties": false,
+      "properties": {
+        "attributes": {
+          "$ref": "#/$defs/Attributes"
+        },
+        "evidence_id": {
+          "minLength": 1,
+          "title": "Evidence Id",
+          "type": "string"
+        },
+        "evidence_type": {
+          "enum": [
+            "application_log",
+            "authentication_log",
+            "security_alert",
+            "cpu",
+            "memory",
+            "latency",
+            "errors",
+            "queue",
+            "request_volume",
+            "deployment",
+            "dependency",
+            "configuration",
+            "network"
+          ],
+          "title": "Evidence Type",
+          "type": "string"
+        },
+        "observation": {
+          "maxLength": 1500,
+          "title": "Observation",
+          "type": "string"
+        },
+        "observed_at": {
+          "format": "date-time",
+          "title": "Observed At",
+          "type": "string"
+        },
+        "service": {
+          "$ref": "#/$defs/Service"
+        },
+        "source": {
+          "enum": [
+            "logs",
+            "metrics",
+            "deployments",
+            "dependencies",
+            "security_events"
+          ],
+          "title": "Source",
+          "type": "string"
+        }
+      },
+      "required": [
+        "evidence_id",
+        "source",
+        "observed_at",
+        "service",
+        "observation",
+        "evidence_type",
+        "attributes"
+      ],
+      "title": "Record",
+      "type": "object"
+    },
+    "Service": {
+      "enum": [
+        "gateway",
+        "auth",
+        "backend",
+        "database",
+        "cache",
+        "worker",
+        "monitor",
+        "deploy"
+      ],
+      "type": "string"
+    },
+    "ServiceState": {
+      "additionalProperties": false,
+      "properties": {
+        "account_enabled": {
+          "default": true,
+          "title": "Account Enabled",
+          "type": "boolean"
+        },
+        "backup_available": {
+          "default": true,
+          "title": "Backup Available",
+          "type": "boolean"
+        },
+        "capacity_normal": {
+          "default": true,
+          "title": "Capacity Normal",
+          "type": "boolean"
+        },
+        "config_valid": {
+          "default": true,
+          "title": "Config Valid",
+          "type": "boolean"
+        },
+        "connected": {
+          "default": true,
+          "title": "Connected",
+          "type": "boolean"
+        },
+        "critical": {
+          "default": false,
+          "title": "Critical",
+          "type": "boolean"
+        },
+        "dependencies": {
+          "items": {
+            "$ref": "#/$defs/Service"
+          },
+          "title": "Dependencies",
+          "type": "array"
+        },
+        "policy_valid": {
+          "default": true,
+          "title": "Policy Valid",
+          "type": "boolean"
+        },
+        "process_healthy": {
+          "default": true,
+          "title": "Process Healthy",
+          "type": "boolean"
+        },
+        "release_healthy": {
+          "default": true,
+          "title": "Release Healthy",
+          "type": "boolean"
+        },
+        "restart_available": {
+          "default": true,
+          "title": "Restart Available",
+          "type": "boolean"
+        },
+        "service": {
+          "$ref": "#/$defs/Service"
+        },
+        "sessions_active": {
+          "default": true,
+          "title": "Sessions Active",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "service",
+        "dependencies"
+      ],
+      "title": "ServiceState",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "alert_at": {
+      "format": "date-time",
+      "title": "Alert At",
+      "type": "string"
+    },
+    "alert_service": {
+      "$ref": "#/$defs/Service"
+    },
+    "alert_summary": {
+      "title": "Alert Summary",
+      "type": "string"
+    },
+    "records": {
+      "items": {
+        "$ref": "#/$defs/Record"
+      },
+      "minItems": 1,
+      "title": "Records",
+      "type": "array"
+    },
+    "schema_version": {
+      "const": 1,
+      "default": 1,
+      "title": "Schema Version",
+      "type": "integer"
+    },
+    "services": {
+      "items": {
+        "$ref": "#/$defs/ServiceState"
+      },
+      "title": "Services",
+      "type": "array"
+    },
+    "snapshot_id": {
+      "pattern": "^[0-9a-f]{24}$",
+      "title": "Snapshot Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "snapshot_id",
+    "alert_at",
+    "alert_service",
+    "alert_summary",
+    "services",
+    "records"
+  ],
+  "title": "Snapshot",
+  "type": "object"
+}

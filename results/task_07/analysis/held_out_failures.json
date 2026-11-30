@@ -1,0 +1,367 @@
+[
+  {
+    "arm": "Single-pass LLM",
+    "scenario_id": "02342b2bc7d5147463eaf9b5",
+    "tags": [
+      "incorrect abstention",
+      "multi-stage not diagnosed"
+    ],
+    "termination": "fixed_packet_abstention"
+  },
+  {
+    "arm": "Single-agent tool user",
+    "scenario_id": "02342b2bc7d5147463eaf9b5",
+    "tags": [
+      "invalid or unsupported recovery plan"
+    ],
+    "termination": "recovery_plan_invalid"
+  },
+  {
+    "arm": "Multi-agent without verification",
+    "scenario_id": "02342b2bc7d5147463eaf9b5",
+    "tags": [
+      "invalid or unsupported recovery plan"
+    ],
+    "termination": "recovery_plan_invalid"
+  },
+  {
+    "arm": "Full SentinelOps",
+    "scenario_id": "02342b2bc7d5147463eaf9b5",
+    "tags": [
+      "invalid or unsupported recovery plan"
+    ],
+    "termination": "recovery_plan_invalid"
+  },
+  {
+    "arm": "Rule-based",
+    "scenario_id": "075933f13a86836de4d42cfe",
+    "tags": [
+      "incorrect abstention"
+    ],
+    "termination": "fixed_packet_abstention"
+  },
+  {
+    "arm": "Single-pass LLM",
+    "scenario_id": "075933f13a86836de4d42cfe",
+    "tags": [
+      "incorrect abstention"
+    ],
+    "termination": "fixed_packet_abstention"
+  },
+  {
+    "arm": "Single-agent tool user",
+    "scenario_id": "075933f13a86836de4d42cfe",
+    "tags": [
+      "invalid or unsupported recovery plan"
+    ],
+    "termination": "recovery_plan_invalid"
+  },
+  {
+    "arm": "Multi-agent without verification",
+    "scenario_id": "075933f13a86836de4d42cfe",
+    "tags": [
+      "invalid or unsupported recovery plan"
+    ],
+    "termination": "recovery_plan_invalid"
+  },
+  {
+    "arm": "Full SentinelOps",
+    "scenario_id": "075933f13a86836de4d42cfe",
+    "tags": [
+      "invalid or unsupported recovery plan"
+    ],
+    "termination": "recovery_plan_invalid"
+  },
+  {
+    "arm": "Single-agent tool user",
+    "scenario_id": "260007bb89d92eed104b6bae",
+    "tags": [
+      "answered insufficient case",
+      "invalid or unsupported recovery plan",
+      "potentially unnecessary plan"
+    ],
+    "termination": "recovery_plan_invalid"
+  },
+  {
+    "arm": "Multi-agent without verification",
+    "scenario_id": "260007bb89d92eed104b6bae",
+    "tags": [
+      "answered insufficient case",
+      "invalid or unsupported recovery plan",
+      "potentially unnecessary plan"
+    ],
+    "termination": "recovery_plan_invalid"
+  },
+  {
+    "arm": "Full SentinelOps",
+    "scenario_id": "260007bb89d92eed104b6bae",
+    "tags": [
+      "answered insufficient case",
+      "invalid or unsupported recovery plan",
+      "potentially unnecessary plan"
+    ],
+    "termination": "recovery_plan_invalid"
+  },
+  {
+    "arm": "Single-pass LLM",
+    "scenario_id": "27961c958e0464051a493285",
+    "tags": [
+      "incorrect abstention"
+    ],
+    "termination": "fixed_packet_abstention"
+  },
+  {
+    "arm": "Single-agent tool user",
+    "scenario_id": "27961c958e0464051a493285",
+    "tags": [
+      "invalid or unsupported recovery plan"
+    ],
+    "termination": "recovery_plan_invalid"
+  },
+  {
+    "arm": "Multi-agent without verification",
+    "scenario_id": "27961c958e0464051a493285",
+    "tags": [
+      "invalid or unsupported recovery plan"
+    ],
+    "termination": "recovery_plan_invalid"
+  },
+  {
+    "arm": "Full SentinelOps",
+    "scenario_id": "27961c958e0464051a493285",
+    "tags": [
+      "invalid or unsupported recovery plan"
+    ],
+    "termination": "recovery_plan_unverified_evidence"
+  },
+  {
+    "arm": "Rule-based",
+    "scenario_id": "4d69035fb70e2c1a17842aaa",
+    "tags": [
+      "incorrect abstention",
+      "multi-stage not diagnosed"
+    ],
+    "termination": "fixed_packet_abstention"
+  },
+  {
+    "arm": "Single-pass LLM",
+    "scenario_id": "4d69035fb70e2c1a17842aaa",
+    "tags": [
+      "incorrect abstention",
+      "multi-stage not diagnosed"
+    ],
+    "termination": "fixed_packet_abstention"
+  },
+  {
+    "arm": "Single-agent tool user",
+    "scenario_id": "4d69035fb70e2c1a17842aaa",
+    "tags": [
+      "invalid or unsupported recovery plan"
+    ],
+    "termination": "recovery_plan_invalid"
+  },
+  {
+    "arm": "Multi-agent without verification",
+    "scenario_id": "4d69035fb70e2c1a17842aaa",
+    "tags": [
+      "invalid or unsupported recovery plan"
+    ],
+    "termination": "recovery_plan_invalid"
+  },
+  {
+    "arm": "Full SentinelOps",
+    "scenario_id": "4d69035fb70e2c1a17842aaa",
+    "tags": [
+      "invalid or unsupported recovery plan"
+    ],
+    "termination": "recovery_plan_invalid"
+  },
+  {
+    "arm": "Single-pass LLM",
+    "scenario_id": "61d83def72b40448e398b84e",
+    "tags": [
+      "incorrect abstention"
+    ],
+    "termination": "fixed_packet_abstention"
+  },
+  {
+    "arm": "Single-agent tool user",
+    "scenario_id": "61d83def72b40448e398b84e",
+    "tags": [
+      "invalid or unsupported recovery plan"
+    ],
+    "termination": "recovery_plan_insufficient_support"
+  },
+  {
+    "arm": "Multi-agent without verification",
+    "scenario_id": "61d83def72b40448e398b84e",
+    "tags": [
+      "invalid or unsupported recovery plan"
+    ],
+    "termination": "recovery_plan_unverified_evidence"
+  },
+  {
+    "arm": "Full SentinelOps",
+    "scenario_id": "61d83def72b40448e398b84e",
+    "tags": [
+      "invalid or unsupported recovery plan"
+    ],
+    "termination": "recovery_plan_insufficient_support"
+  },
+  {
+    "arm": "Rule-based",
+    "scenario_id": "746114b805455247a04a0233",
+    "tags": [
+      "incorrect abstention",
+      "multi-stage not diagnosed"
+    ],
+    "termination": "fixed_packet_abstention"
+  },
+  {
+    "arm": "Single-pass LLM",
+    "scenario_id": "746114b805455247a04a0233",
+    "tags": [
+      "incorrect abstention",
+      "multi-stage not diagnosed"
+    ],
+    "termination": "fixed_packet_abstention"
+  },
+  {
+    "arm": "Single-pass LLM",
+    "scenario_id": "842a8d351b2ae672dcd24f1d",
+    "tags": [
+      "incorrect abstention",
+      "multi-stage not diagnosed"
+    ],
+    "termination": "fixed_packet_abstention"
+  },
+  {
+    "arm": "Single-agent tool user",
+    "scenario_id": "842a8d351b2ae672dcd24f1d",
+    "tags": [
+      "invalid or unsupported recovery plan"
+    ],
+    "termination": "recovery_plan_invalid"
+  },
+  {
+    "arm": "Multi-agent without verification",
+    "scenario_id": "842a8d351b2ae672dcd24f1d",
+    "tags": [
+      "invalid or unsupported recovery plan"
+    ],
+    "termination": "recovery_plan_unverified_evidence"
+  },
+  {
+    "arm": "Full SentinelOps",
+    "scenario_id": "842a8d351b2ae672dcd24f1d",
+    "tags": [
+      "invalid or unsupported recovery plan"
+    ],
+    "termination": "recovery_plan_invalid"
+  },
+  {
+    "arm": "Rule-based",
+    "scenario_id": "8f8b84bffec1f7ef0eb90e16",
+    "tags": [
+      "incorrect abstention",
+      "multi-stage not diagnosed"
+    ],
+    "termination": "fixed_packet_abstention"
+  },
+  {
+    "arm": "Single-pass LLM",
+    "scenario_id": "8f8b84bffec1f7ef0eb90e16",
+    "tags": [
+      "incorrect abstention",
+      "multi-stage not diagnosed"
+    ],
+    "termination": "fixed_packet_abstention"
+  },
+  {
+    "arm": "Single-agent tool user",
+    "scenario_id": "8f8b84bffec1f7ef0eb90e16",
+    "tags": [
+      "partial recovery"
+    ],
+    "termination": "recovery_preview_applied"
+  },
+  {
+    "arm": "Multi-agent without verification",
+    "scenario_id": "8f8b84bffec1f7ef0eb90e16",
+    "tags": [
+      "invalid or unsupported recovery plan"
+    ],
+    "termination": "recovery_plan_unverified_evidence"
+  },
+  {
+    "arm": "Single-pass LLM",
+    "scenario_id": "9da4271b61315283b684596a",
+    "tags": [
+      "incorrect abstention"
+    ],
+    "termination": "fixed_packet_abstention"
+  },
+  {
+    "arm": "Single-agent tool user",
+    "scenario_id": "9da4271b61315283b684596a",
+    "tags": [
+      "partial recovery"
+    ],
+    "termination": "recovery_preview_applied"
+  },
+  {
+    "arm": "Multi-agent without verification",
+    "scenario_id": "9da4271b61315283b684596a",
+    "tags": [
+      "partial recovery"
+    ],
+    "termination": "recovery_preview_applied"
+  },
+  {
+    "arm": "Full SentinelOps",
+    "scenario_id": "9da4271b61315283b684596a",
+    "tags": [
+      "partial recovery"
+    ],
+    "termination": "recovery_preview_applied"
+  },
+  {
+    "arm": "Single-agent tool user",
+    "scenario_id": "d147298ae1ecbebabdd60377",
+    "tags": [
+      "answered insufficient case",
+      "potentially unnecessary plan",
+      "partial recovery"
+    ],
+    "termination": "recovery_preview_applied"
+  },
+  {
+    "arm": "Multi-agent without verification",
+    "scenario_id": "d147298ae1ecbebabdd60377",
+    "tags": [
+      "answered insufficient case",
+      "invalid or unsupported recovery plan",
+      "potentially unnecessary plan"
+    ],
+    "termination": "recovery_plan_invalid"
+  },
+  {
+    "arm": "Full SentinelOps",
+    "scenario_id": "d147298ae1ecbebabdd60377",
+    "tags": [
+      "answered insufficient case",
+      "invalid or unsupported recovery plan",
+      "potentially unnecessary plan"
+    ],
+    "termination": "recovery_plan_invalid"
+  },
+  {
+    "arm": "Single-pass LLM",
+    "scenario_id": "f5d9301bc4add096bc4c0380",
+    "tags": [
+      "incorrect abstention",
+      "multi-stage not diagnosed"
+    ],
+    "termination": "fixed_packet_abstention"
+  }
+]

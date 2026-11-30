@@ -1,0 +1,42 @@
+{
+  "abstain": false,
+  "category": "deployment_security",
+  "complexity": "straightforward",
+  "contradictory_ids": [
+    "717212180ca83ec7727abc49"
+  ],
+  "expected_recovery": [
+    {
+      "kind": "rollback_release",
+      "service": "auth"
+    }
+  ],
+  "family": "deployment",
+  "invalid_recovery": [
+    {
+      "kind": "isolate_service",
+      "service": "database"
+    }
+  ],
+  "relevant_ids": [
+    "d491251bce56cdb1d0c1865b",
+    "4b2300a9fbcc9b003db77599",
+    "717212180ca83ec7727abc49"
+  ],
+  "root_cause": "Authorization compatibility regression",
+  "severity": "high",
+  "snapshot_id": "6c8eef42547293dfe06c672e",
+  "split": "development",
+  "success_conditions": [
+    {
+      "flag": "release_healthy",
+      "service": "auth",
+      "value": true
+    }
+  ],
+  "supporting_ids": [
+    "d491251bce56cdb1d0c1865b",
+    "4b2300a9fbcc9b003db77599"
+  ],
+  "template": "f35cfcd8ce4e0d6e108def2c"
+}

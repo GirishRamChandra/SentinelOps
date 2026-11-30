@@ -1,0 +1,9 @@
+# Dashboard session isolation and deployment limits
+
+Each browser WebSocket session receives a distinct server-side workspace and private temporary directory. Every live run writes to a fresh SQLite file. The operator action looks up the selected session's server-owned approval binding. Fingerprint, scenario, revision, expiry, role authorization and replay checks remain enforced by the existing gate. Recorded mode has no decision controls.
+
+The configured credential is read only by the trusted host and passed transiently from a password form to the existing authentication mechanism. No credential is placed into model prompts, captured artifacts or exports. The form resets on submission. Reports and exports omit known credential and evaluator-only fields and redact configured secret values and common inline credential patterns. Telemetry is rendered as text or structured data.
+
+A browser-session reset can discard its temporary dashboard workspace. Durable approval across processes remains available through the separately configured local terminal workflow. The dashboard assumes a trusted local host, loopback binding and one configured local operator. It provides no public authentication boundary, production credential management, proxy hardening, multi-tenant resource limits or persistent per-user storage. A future public demonstration needs its own authenticated isolation and throttling. Use a simulation-only instance with a separate approval design that keeps local operator credentials outside public sessions.
+
+The separate publication entry point hard-selects recorded-only mode and the backend refuses both live runs and operator actions in that mode, even with a local operator credential configured. The portable bundle excludes private local records and evaluator labels. [Deployment preparation](deployment_preparation.md)

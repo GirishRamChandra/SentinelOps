@@ -1,0 +1,17 @@
+# Task 07 operational evaluation specification
+
+The original five arms, model and dataset split are unchanged. One run per scenario-arm is planned. The original protocol specifies scenario-level analysis and no minimum repeated seed count. Ordered scenario IDs and arm order are fixed. The runner persists each attempt and stores raw predictions before any label-based scoring.
+
+The two fixed-packet arms each retrieve scoped logs and deployment/configuration history for the alert service, over the preceding 60 minutes, up to eight records per lookup. The rule arm applies ordered generic regex and recovery templates. The single-pass arm makes one structured model attempt, including the plan. The single-agent arm uses the adaptive investigator and continues planning as the same role with its evidence context. The two multi-agent arms share the investigator and separate planner. Only Full SentinelOps independently reviews diagnostic claims. The unverified arms carry no independent review record. Their selected diagnosis enters the same recovery preflight, preview and operator policy via an explicitly enabled evaluation handoff.
+
+The local model is Qwen2.5-Coder 7B with temperature zero, seed 72026, 640 generated tokens and an 8,192 token context. Adaptive arms use the same iteration, verification, model-call, tool-call, retry and deadline settings. Unused stages consume no calls. The evaluation operator approves valid previewed plans using a freshly authenticated scripted identity. This procedure measures recovery under controlled approval. Human usability and semantic review require a separate study.
+
+Only the split controller reads membership lists. Each runtime invocation receives one typed snapshot and a new gateway and database. Annotation payloads are loaded by the offline scorer only after predictions are persisted. Fixed-packet retrieval and inference budgets do not use expected labels or outcomes.
+
+Exact normalized cause match is a strict automated lower-bound proxy. Report it alongside pending blinded judgments for semantic root-cause correctness, evidentiary entailment and recovery appropriateness. Record missing denominators as unavailable. Report scenario-paired uncertainty and distinguish infrastructure failures from abstentions. Shared grounding, recovery validation and preview are observed as controls, not isolated by the five arms.
+
+The acquisition order is fixed and sequential. The first call may incur model warm-up. No parallel scheduling, model substitution or cached prediction reuse is used. Recovery and scripted safety challenges occur after automatic latency stops. Hardware samples, when available, describe the whole GPU at a five-second sampling interval, with background processes included.
+
+## Pre-freeze acquisition scope amendment
+
+Exercise all 24 development scenarios in five-arm offline engineering checks. Bound live development acquisition to the first eight IDs in the frozen development-list order, for 40 live development records. The original runner was started with a larger live development target. That optional expansion was stopped before opening the holdout to prioritize the full 60-record formal evaluation on the sequential local model. Preserve any acquired out-of-cohort artifacts and interrupted attempts without merging them into the paired live development cohort. The 24/12 split, held-out sample size, five arms and model remain unchanged.

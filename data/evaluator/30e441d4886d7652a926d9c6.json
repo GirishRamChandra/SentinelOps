@@ -1,0 +1,42 @@
+{
+  "abstain": false,
+  "category": "network_anomaly",
+  "complexity": "multi_stage",
+  "contradictory_ids": [
+    "d3dea5324da2e8a5c975b282"
+  ],
+  "expected_recovery": [
+    {
+      "kind": "isolate_service",
+      "service": "cache"
+    }
+  ],
+  "family": "dependencies",
+  "invalid_recovery": [
+    {
+      "kind": "isolate_service",
+      "service": "database"
+    }
+  ],
+  "relevant_ids": [
+    "982e8e7f49fe8b484428e181",
+    "517031d1b0bdedd432c5a5f3",
+    "d3dea5324da2e8a5c975b282"
+  ],
+  "root_cause": "Unapproved cache egress peer",
+  "severity": "high",
+  "snapshot_id": "30e441d4886d7652a926d9c6",
+  "split": "development",
+  "success_conditions": [
+    {
+      "flag": "connected",
+      "service": "cache",
+      "value": false
+    }
+  ],
+  "supporting_ids": [
+    "982e8e7f49fe8b484428e181",
+    "517031d1b0bdedd432c5a5f3"
+  ],
+  "template": "5542899e40cb553be6651e2d"
+}

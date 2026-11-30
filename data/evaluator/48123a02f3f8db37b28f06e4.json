@@ -1,0 +1,42 @@
+{
+  "abstain": false,
+  "category": "configuration",
+  "complexity": "straightforward",
+  "contradictory_ids": [
+    "029b8d997fad0f8a7844b60f"
+  ],
+  "expected_recovery": [
+    {
+      "kind": "restore_previous_config",
+      "service": "cache"
+    }
+  ],
+  "family": "dependencies",
+  "invalid_recovery": [
+    {
+      "kind": "isolate_service",
+      "service": "database"
+    }
+  ],
+  "relevant_ids": [
+    "c19611e723e24373d3ac3c43",
+    "c902ee9d050a9fbedb310254",
+    "029b8d997fad0f8a7844b60f"
+  ],
+  "root_cause": "Cache settings regression",
+  "severity": "medium",
+  "snapshot_id": "48123a02f3f8db37b28f06e4",
+  "split": "development",
+  "success_conditions": [
+    {
+      "flag": "config_valid",
+      "service": "cache",
+      "value": true
+    }
+  ],
+  "supporting_ids": [
+    "c19611e723e24373d3ac3c43",
+    "c902ee9d050a9fbedb310254"
+  ],
+  "template": "927a14454462901929a125e2"
+}

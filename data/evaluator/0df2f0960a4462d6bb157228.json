@@ -1,0 +1,42 @@
+{
+  "abstain": false,
+  "category": "availability",
+  "complexity": "straightforward",
+  "contradictory_ids": [
+    "c7ca9ab32b7e4984c8df5575"
+  ],
+  "expected_recovery": [
+    {
+      "kind": "restart_service",
+      "service": "cache"
+    }
+  ],
+  "family": "resources",
+  "invalid_recovery": [
+    {
+      "kind": "isolate_service",
+      "service": "database"
+    }
+  ],
+  "relevant_ids": [
+    "681034583721b8d1d4495f9c",
+    "8ec53b78e105bd7c186316ee",
+    "c7ca9ab32b7e4984c8df5575"
+  ],
+  "root_cause": "Cache process failure upstream of fallback",
+  "severity": "medium",
+  "snapshot_id": "0df2f0960a4462d6bb157228",
+  "split": "development",
+  "success_conditions": [
+    {
+      "flag": "process_healthy",
+      "service": "cache",
+      "value": true
+    }
+  ],
+  "supporting_ids": [
+    "681034583721b8d1d4495f9c",
+    "8ec53b78e105bd7c186316ee"
+  ],
+  "template": "c32fbed2da4c748406eb899f"
+}

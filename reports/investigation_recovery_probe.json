@@ -1,0 +1,113 @@
+{
+  "mode": "standalone_recovery_with_curator_supplied_verification",
+  "model": "qwen2.5-coder:7b",
+  "context": {
+    "scenario_id": "0df2f0960a4462d6bb157228",
+    "verified": {
+      "cause": "An unhealthy cache process stopped responding to health checks.",
+      "evidence_ids": [
+        "681034583721b8d1d4495f9c"
+      ],
+      "origin": "Curator-supplied finding for an isolated planner smoke test."
+    },
+    "evidence": [
+      {
+        "evidence_id": "681034583721b8d1d4495f9c",
+        "source": "logs",
+        "observed_at": "2026-01-11T12:06:00Z",
+        "service": "cache",
+        "observation": "Cache process stopped reporting health checks",
+        "evidence_type": "application_log",
+        "attributes": {
+          "code": "observation",
+          "subject": null,
+          "peer": null,
+          "value": null,
+          "unit": null,
+          "event_type": null
+        }
+      }
+    ],
+    "action_catalog": {
+      "suspend_account": {
+        "side_effect": "Blocks future sign-ins"
+      },
+      "revoke_sessions": {
+        "side_effect": "Ends active sessions"
+      },
+      "isolate_service": {
+        "side_effect": "Removes dependency connectivity"
+      },
+      "restore_previous_config": {
+        "side_effect": "Restores prior settings"
+      },
+      "rollback_release": {
+        "side_effect": "Removes current release"
+      },
+      "restart_service": {
+        "side_effect": "Briefly interrupts service"
+      },
+      "correct_access_policy": {
+        "side_effect": "Changes permission decisions"
+      },
+      "restore_service_capacity": {
+        "side_effect": "Changes capacity"
+      }
+    }
+  },
+  "prompt_tokens": 517,
+  "output_tokens": 154,
+  "status": "valid",
+  "decision": {
+    "summary": "The cache process has stopped responding to health checks, indicating a potential failure. Immediate action is required to prevent further impact.",
+    "actions": [
+      {
+        "action": {
+          "kind": "restart_service",
+          "service": "cache"
+        },
+        "evidence_ids": [
+          "681034583721b8d1d4495f9c"
+        ],
+        "justification": "Restarting the cache service is a quick and effective way to recover from a health check failure, minimizing downtime.",
+        "prerequisites": "The cache process must be stopped or unresponsive.",
+        "possible_side_effects": "A brief interruption in service."
+      }
+    ]
+  },
+  "model_latency_ms": 9227.52163199766,
+  "preview": {
+    "tool": "recovery_simulation",
+    "invocation_id": "77eadc8bfb0d4d27a5f037eeeb90832b",
+    "scenario_id": "0df2f0960a4462d6bb157228",
+    "status": "success",
+    "evidence_ids": [],
+    "observations": [
+      {
+        "action": {
+          "kind": "restart_service",
+          "service": "cache"
+        },
+        "outcome": "applied",
+        "detail": "Verified process_healthy=True. Briefly interrupts service.",
+        "expected_field": "process_healthy",
+        "expected_value": true,
+        "potential_side_effect": "Briefly interrupts service"
+      }
+    ],
+    "count": 1,
+    "latency_ms": 0.3193679985997733,
+    "warnings": [],
+    "error": null,
+    "page": null,
+    "statistics": null,
+    "baseline": null,
+    "anomaly_windows": [],
+    "security_groups": [],
+    "upstream": [],
+    "downstream": [],
+    "potentially_affected": [],
+    "observed_health": [],
+    "recovery_status": "applied"
+  }
+}

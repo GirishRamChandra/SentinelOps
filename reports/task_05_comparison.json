@@ -1,0 +1,173 @@
+{
+  "task_04": {
+    "model": "qwen2.5-coder:7b",
+    "cases": {
+      "straightforward": {
+        "scenario_id": "0df2f0960a4462d6bb157228",
+        "status": "abstained",
+        "termination_reason": "verifier_insufficient_evidence",
+        "verified_cause": null,
+        "verification_outcomes": [
+          "insufficient_evidence"
+        ],
+        "recovery_validation": null,
+        "recovery_preview": null,
+        "unique_cited_ids": 3,
+        "collected_cited_ids": 3,
+        "tool_statuses": {
+          "success": 1,
+          "invalid_arguments": 1
+        },
+        "model_statuses": {
+          "valid": 4
+        },
+        "model_calls": 4,
+        "tool_calls": 2,
+        "elapsed_seconds": 25.323,
+        "prompt_tokens": 2988,
+        "output_tokens": 429,
+        "token_reporting_calls": 4
+      },
+      "multi_stage": {
+        "scenario_id": "330924b46715811eb5a0a361",
+        "status": "abstained",
+        "termination_reason": "verifier_insufficient_evidence",
+        "verified_cause": null,
+        "verification_outcomes": [
+          "insufficient_evidence"
+        ],
+        "recovery_validation": null,
+        "recovery_preview": null,
+        "unique_cited_ids": 4,
+        "collected_cited_ids": 4,
+        "tool_statuses": {
+          "success": 1,
+          "empty": 1
+        },
+        "model_statuses": {
+          "valid": 4
+        },
+        "model_calls": 4,
+        "tool_calls": 2,
+        "elapsed_seconds": 26.81,
+        "prompt_tokens": 3112,
+        "output_tokens": 473,
+        "token_reporting_calls": 4
+      },
+      "insufficient_evidence": {
+        "scenario_id": "7bb7ff03e9d5c66c9ffdf1c2",
+        "status": "abstained",
+        "termination_reason": "verifier_insufficient_evidence",
+        "verified_cause": null,
+        "verification_outcomes": [
+          "insufficient_evidence"
+        ],
+        "recovery_validation": null,
+        "recovery_preview": null,
+        "unique_cited_ids": 4,
+        "collected_cited_ids": 4,
+        "tool_statuses": {
+          "success": 2
+        },
+        "model_statuses": {
+          "valid": 4
+        },
+        "model_calls": 4,
+        "tool_calls": 2,
+        "elapsed_seconds": 26.945,
+        "prompt_tokens": 3133,
+        "output_tokens": 470,
+        "token_reporting_calls": 4
+      }
+    }
+  },
+  "task_05": {
+    "model": "qwen2.5-coder:7b",
+    "cases": {
+      "straightforward": {
+        "scenario_id": "0df2f0960a4462d6bb157228",
+        "status": "diagnosed",
+        "termination_reason": "recovery_preview_applied",
+        "verified_cause": "Cache Service Failure",
+        "verification_outcomes": [
+          "supported"
+        ],
+        "recovery_validation": {
+          "status": "valid",
+          "issues": []
+        },
+        "recovery_preview": "applied",
+        "unique_cited_ids": 4,
+        "collected_cited_ids": 4,
+        "tool_statuses": {
+          "success": 3
+        },
+        "model_statuses": {
+          "valid": 5
+        },
+        "model_calls": 5,
+        "tool_calls": 3,
+        "elapsed_seconds": 36.746,
+        "prompt_tokens": 5592,
+        "output_tokens": 632,
+        "token_reporting_calls": 5
+      },
+      "multi_stage": {
+        "scenario_id": "330924b46715811eb5a0a361",
+        "status": "diagnosed",
+        "termination_reason": "recovery_plan_invalid",
+        "verified_cause": "Route configuration mismatch",
+        "verification_outcomes": [
+          "supported"
+        ],
+        "recovery_validation": {
+          "status": "invalid",
+          "issues": [
+            "Action 1: requested postcondition already holds.",
+            "Action 2: requested postcondition already holds."
+          ]
+        },
+        "recovery_preview": null,
+        "unique_cited_ids": 6,
+        "collected_cited_ids": 6,
+        "tool_statuses": {
+          "success": 2
+        },
+        "model_statuses": {
+          "valid": 5
+        },
+        "model_calls": 5,
+        "tool_calls": 2,
+        "elapsed_seconds": 38.98,
+        "prompt_tokens": 5342,
+        "output_tokens": 715,
+        "token_reporting_calls": 5
+      },
+      "insufficient_evidence": {
+        "scenario_id": "7bb7ff03e9d5c66c9ffdf1c2",
+        "status": "abstained",
+        "termination_reason": "verification_data_gap_as_support",
+        "verified_cause": null,
+        "verification_outcomes": [
+          "supported"
+        ],
+        "recovery_validation": null,
+        "recovery_preview": null,
+        "unique_cited_ids": 4,
+        "collected_cited_ids": 4,
+        "tool_statuses": {
+          "success": 2
+        },
+        "model_statuses": {
+          "valid": 4
+        },
+        "model_calls": 4,
+        "tool_calls": 2,
+        "elapsed_seconds": 29.339,
+        "prompt_tokens": 4346,
+        "output_tokens": 534,
+        "token_reporting_calls": 4
+      }
+    }
+  }
+}

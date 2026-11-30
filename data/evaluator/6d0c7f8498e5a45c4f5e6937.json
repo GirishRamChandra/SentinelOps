@@ -1,0 +1,42 @@
+{
+  "abstain": false,
+  "category": "availability",
+  "complexity": "straightforward",
+  "contradictory_ids": [
+    "2b4e1d58ade139b632f8331b"
+  ],
+  "expected_recovery": [
+    {
+      "kind": "restore_service_capacity",
+      "service": "worker"
+    }
+  ],
+  "family": "resources",
+  "invalid_recovery": [
+    {
+      "kind": "isolate_service",
+      "service": "database"
+    }
+  ],
+  "relevant_ids": [
+    "599c98c713a66826ebe0865f",
+    "c8e343c91573f75e88e08af6",
+    "2b4e1d58ade139b632f8331b"
+  ],
+  "root_cause": "Worker throughput capacity deficit",
+  "severity": "medium",
+  "snapshot_id": "6d0c7f8498e5a45c4f5e6937",
+  "split": "development",
+  "success_conditions": [
+    {
+      "flag": "capacity_normal",
+      "service": "worker",
+      "value": true
+    }
+  ],
+  "supporting_ids": [
+    "599c98c713a66826ebe0865f",
+    "c8e343c91573f75e88e08af6"
+  ],
+  "template": "670bcc1b67a90b94f2d2d56e"
+}

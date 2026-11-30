@@ -1,0 +1,42 @@
+{
+  "abstain": false,
+  "category": "expired_credentials",
+  "complexity": "straightforward",
+  "contradictory_ids": [
+    "d70dfc91d965f9f09c8d6ae1"
+  ],
+  "expected_recovery": [
+    {
+      "kind": "restore_previous_config",
+      "service": "auth"
+    }
+  ],
+  "family": "identity",
+  "invalid_recovery": [
+    {
+      "kind": "isolate_service",
+      "service": "database"
+    }
+  ],
+  "relevant_ids": [
+    "9b5e5f34bfb340f4f0912890",
+    "7ba5d3c44be5564e5a6f5822",
+    "d70dfc91d965f9f09c8d6ae1"
+  ],
+  "root_cause": "Expired service identity selected by auth configuration",
+  "severity": "medium",
+  "snapshot_id": "8c2600008fa3e4d315b8c095",
+  "split": "development",
+  "success_conditions": [
+    {
+      "flag": "config_valid",
+      "service": "auth",
+      "value": true
+    }
+  ],
+  "supporting_ids": [
+    "9b5e5f34bfb340f4f0912890",
+    "7ba5d3c44be5564e5a6f5822"
+  ],
+  "template": "72eb24b2015437cf81956cc5"
+}

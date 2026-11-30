@@ -1,0 +1,42 @@
+{
+  "abstain": false,
+  "category": "availability",
+  "complexity": "misleading",
+  "contradictory_ids": [
+    "f3a3f913bad88e1831c410f0"
+  ],
+  "expected_recovery": [
+    {
+      "kind": "restart_service",
+      "service": "monitor"
+    }
+  ],
+  "family": "resources",
+  "invalid_recovery": [
+    {
+      "kind": "isolate_service",
+      "service": "database"
+    }
+  ],
+  "relevant_ids": [
+    "e7ebb37d62761cfc91629562",
+    "8e3307fddab591b218ea4568",
+    "f3a3f913bad88e1831c410f0"
+  ],
+  "root_cause": "Monitoring process interruption",
+  "severity": "low",
+  "snapshot_id": "61d83def72b40448e398b84e",
+  "split": "held_out",
+  "success_conditions": [
+    {
+      "flag": "process_healthy",
+      "service": "monitor",
+      "value": true
+    }
+  ],
+  "supporting_ids": [
+    "e7ebb37d62761cfc91629562",
+    "8e3307fddab591b218ea4568"
+  ],
+  "template": "b96255ea72adb7e36a217d4d"
+}

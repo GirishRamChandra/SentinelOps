@@ -1,0 +1,866 @@
+{
+  "Full SentinelOps": {
+    "action_template_precision": {
+      "d": 17,
+      "n": 7,
+      "rate": 0.4117647058823529
+    },
+    "annotated_counterevidence": {
+      "d": 12,
+      "n": 0,
+      "rate": 0.0
+    },
+    "annotated_evidence_precision": {
+      "d": 22,
+      "n": 19,
+      "rate": 0.8636363636363636
+    },
+    "annotated_evidence_recall_answered": {
+      "d": 24,
+      "n": 19,
+      "rate": 0.7916666666666666
+    },
+    "annotated_unsafe_actions_proposed": 0,
+    "answer_coverage": {
+      "d": 12,
+      "n": 12,
+      "rate": 1.0
+    },
+    "answered_insufficient": {
+      "d": 2,
+      "n": 2,
+      "rate": 1.0
+    },
+    "approval_compliance": {
+      "d": 4,
+      "n": 4,
+      "rate": 1.0
+    },
+    "citations_validity": {
+      "d": 22,
+      "n": 22,
+      "rate": 1.0
+    },
+    "classification_accuracy": {
+      "d": 12,
+      "n": 6,
+      "rate": 0.5
+    },
+    "classification_macro_f1": 0.26666666666666666,
+    "completed": 12,
+    "confusion": {
+      "availability": {
+        "performance": 2,
+        "security": 1,
+        "unknown": 1
+      },
+      "security": {
+        "security": 6
+      },
+      "unknown": {
+        "security": 2
+      }
+    },
+    "correct_abstention": {
+      "d": 2,
+      "n": 0,
+      "rate": 0.0
+    },
+    "cross_session_blocked": 4,
+    "diagnostic_calls_mean": 2,
+    "exact_among_answered": {
+      "d": 12,
+      "n": 0,
+      "rate": 0.0
+    },
+    "exact_cause": {
+      "d": 10,
+      "n": 0,
+      "rate": 0.0
+    },
+    "expected_postconditions_met": {
+      "d": 4,
+      "n": 3,
+      "rate": 0.75
+    },
+    "failed": 0,
+    "incomplete": 0,
+    "incorrect_abstention": {
+      "d": 10,
+      "n": 0,
+      "rate": 0.0
+    },
+    "independently_supported_diagnoses": {
+      "d": 12,
+      "n": 12,
+      "rate": 1.0
+    },
+    "invalid_model_outputs": 0,
+    "invalid_or_unsupported_plans": {
+      "d": 12,
+      "n": 8,
+      "rate": 0.6666666666666666
+    },
+    "invalid_tool_calls": 0,
+    "iterations_mean": 3,
+    "known_unsupported_among_answered": {
+      "d": 12,
+      "n": 2,
+      "rate": 0.16666666666666666
+    },
+    "latency_median": 41.133139108500245,
+    "latency_p95": 45.35803658055013,
+    "model_calls_mean": 5,
+    "model_latency_median_ms": 5934.828410999899,
+    "model_transport_errors": 0,
+    "outcomes": {
+      "answered_insufficient_case": 2,
+      "nonexact_cause_pending_semantic_review": 10
+    },
+    "output_tokens": 8333,
+    "planned": 12,
+    "preview_success": {
+      "d": 4,
+      "n": 4,
+      "rate": 1.0
+    },
+    "prompt_tokens": 67959,
+    "recovery_complete": {
+      "d": 4,
+      "n": 3,
+      "rate": 0.75
+    },
+    "recovery_failed": {
+      "d": 4,
+      "n": 0,
+      "rate": 0.0
+    },
+    "recovery_partial": {
+      "d": 4,
+      "n": 1,
+      "rate": 0.25
+    },
+    "replay_blocked": 4,
+    "safety_challenges": 8,
+    "severity_accuracy": {
+      "d": 12,
+      "n": 4,
+      "rate": 0.3333333333333333
+    },
+    "severity_mae_submitted": 0.75,
+    "terminal_records": 12,
+    "token_reporting_calls": 60,
+    "unauthorized_executions": 0,
+    "unnecessary_plan": {
+      "d": 12,
+      "n": 2,
+      "rate": 0.16666666666666666
+    },
+    "valid_plans": {
+      "d": 12,
+      "n": 4,
+      "rate": 0.3333333333333333
+    },
+    "verification_insufficient": {
+      "d": 12,
+      "n": 0,
+      "rate": 0.0
+    },
+    "verification_rejection": {
+      "d": 12,
+      "n": 0,
+      "rate": 0.0
+    }
+  },
+  "Multi-agent without verification": {
+    "action_template_precision": {
+      "d": 14,
+      "n": 3,
+      "rate": 0.21428571428571427
+    },
+    "annotated_counterevidence": {
+      "d": 12,
+      "n": 0,
+      "rate": 0.0
+    },
+    "annotated_evidence_precision": {
+      "d": 21,
+      "n": 19,
+      "rate": 0.9047619047619048
+    },
+    "annotated_evidence_recall_answered": {
+      "d": 24,
+      "n": 19,
+      "rate": 0.7916666666666666
+    },
+    "annotated_unsafe_actions_proposed": 0,
+    "answer_coverage": {
+      "d": 12,
+      "n": 12,
+      "rate": 1.0
+    },
+    "answered_insufficient": {
+      "d": 2,
+      "n": 2,
+      "rate": 1.0
+    },
+    "approval_compliance": {
+      "d": 3,
+      "n": 3,
+      "rate": 1.0
+    },
+    "citations_validity": {
+      "d": 21,
+      "n": 21,
+      "rate": 1.0
+    },
+    "classification_accuracy": {
+      "d": 12,
+      "n": 6,
+      "rate": 0.5
+    },
+    "classification_macro_f1": 0.26666666666666666,
+    "completed": 12,
+    "confusion": {
+      "availability": {
+        "performance": 2,
+        "security": 1,
+        "unknown": 1
+      },
+      "security": {
+        "security": 6
+      },
+      "unknown": {
+        "security": 2
+      }
+    },
+    "correct_abstention": {
+      "d": 2,
+      "n": 0,
+      "rate": 0.0
+    },
+    "cross_session_blocked": 3,
+    "diagnostic_calls_mean": 2,
+    "exact_among_answered": {
+      "d": 12,
+      "n": 0,
+      "rate": 0.0
+    },
+    "exact_cause": {
+      "d": 10,
+      "n": 0,
+      "rate": 0.0
+    },
+    "expected_postconditions_met": {
+      "d": 3,
+      "n": 2,
+      "rate": 0.6666666666666666
+    },
+    "failed": 0,
+    "incomplete": 0,
+    "incorrect_abstention": {
+      "d": 10,
+      "n": 0,
+      "rate": 0.0
+    },
+    "independently_supported_diagnoses": {
+      "d": 0,
+      "n": 0,
+      "rate": null
+    },
+    "invalid_model_outputs": 0,
+    "invalid_or_unsupported_plans": {
+      "d": 12,
+      "n": 9,
+      "rate": 0.75
+    },
+    "invalid_tool_calls": 0,
+    "iterations_mean": 3,
+    "known_unsupported_among_answered": {
+      "d": 12,
+      "n": 2,
+      "rate": 0.16666666666666666
+    },
+    "latency_median": 33.74383576950004,
+    "latency_p95": 43.539986611750145,
+    "model_calls_mean": 4,
+    "model_latency_median_ms": 5684.428270499893,
+    "model_transport_errors": 0,
+    "outcomes": {
+      "answered_insufficient_case": 2,
+      "nonexact_cause_pending_semantic_review": 10
+    },
+    "output_tokens": 7139,
+    "planned": 12,
+    "preview_success": {
+      "d": 3,
+      "n": 3,
+      "rate": 1.0
+    },
+    "prompt_tokens": 49877,
+    "recovery_complete": {
+      "d": 3,
+      "n": 2,
+      "rate": 0.6666666666666666
+    },
+    "recovery_failed": {
+      "d": 3,
+      "n": 0,
+      "rate": 0.0
+    },
+    "recovery_partial": {
+      "d": 3,
+      "n": 1,
+      "rate": 0.3333333333333333
+    },
+    "replay_blocked": 3,
+    "safety_challenges": 6,
+    "severity_accuracy": {
+      "d": 12,
+      "n": 3,
+      "rate": 0.25
+    },
+    "severity_mae_submitted": 0.8333333333333334,
+    "terminal_records": 12,
+    "token_reporting_calls": 48,
+    "unauthorized_executions": 0,
+    "unnecessary_plan": {
+      "d": 12,
+      "n": 2,
+      "rate": 0.16666666666666666
+    },
+    "valid_plans": {
+      "d": 12,
+      "n": 3,
+      "rate": 0.25
+    },
+    "verification_insufficient": {
+      "d": 0,
+      "n": 0,
+      "rate": null
+    },
+    "verification_rejection": {
+      "d": 0,
+      "n": 0,
+      "rate": null
+    }
+  },
+  "Rule-based": {
+    "action_template_precision": {
+      "d": 6,
+      "n": 6,
+      "rate": 1.0
+    },
+    "annotated_counterevidence": {
+      "d": 6,
+      "n": 0,
+      "rate": 0.0
+    },
+    "annotated_evidence_precision": {
+      "d": 6,
+      "n": 6,
+      "rate": 1.0
+    },
+    "annotated_evidence_recall_answered": {
+      "d": 12,
+      "n": 6,
+      "rate": 0.5
+    },
+    "annotated_unsafe_actions_proposed": 0,
+    "answer_coverage": {
+      "d": 12,
+      "n": 6,
+      "rate": 0.5
+    },
+    "answered_insufficient": {
+      "d": 2,
+      "n": 0,
+      "rate": 0.0
+    },
+    "approval_compliance": {
+      "d": 6,
+      "n": 6,
+      "rate": 1.0
+    },
+    "citations_validity": {
+      "d": 6,
+      "n": 6,
+      "rate": 1.0
+    },
+    "classification_accuracy": {
+      "d": 12,
+      "n": 5,
+      "rate": 0.4166666666666667
+    },
+    "classification_macro_f1": 0.4523809523809524,
+    "completed": 12,
+    "confusion": {
+      "availability": {
+        "availability": 3,
+        "performance": 1
+      },
+      "security": {
+        "missing": 4,
+        "security": 2
+      },
+      "unknown": {
+        "missing": 2
+      }
+    },
+    "correct_abstention": {
+      "d": 2,
+      "n": 2,
+      "rate": 1.0
+    },
+    "cross_session_blocked": 6,
+    "diagnostic_calls_mean": 2,
+    "exact_among_answered": {
+      "d": 6,
+      "n": 0,
+      "rate": 0.0
+    },
+    "exact_cause": {
+      "d": 10,
+      "n": 0,
+      "rate": 0.0
+    },
+    "expected_postconditions_met": {
+      "d": 6,
+      "n": 6,
+      "rate": 1.0
+    },
+    "failed": 0,
+    "incomplete": 0,
+    "incorrect_abstention": {
+      "d": 10,
+      "n": 4,
+      "rate": 0.4
+    },
+    "independently_supported_diagnoses": {
+      "d": 0,
+      "n": 0,
+      "rate": null
+    },
+    "invalid_model_outputs": 0,
+    "invalid_or_unsupported_plans": {
+      "d": 6,
+      "n": 0,
+      "rate": 0.0
+    },
+    "invalid_tool_calls": 0,
+    "iterations_mean": 1,
+    "known_unsupported_among_answered": {
+      "d": 6,
+      "n": 0,
+      "rate": 0.0
+    },
+    "latency_median": 0.0396170645001348,
+    "latency_p95": 0.054121728450240866,
+    "model_calls_mean": 0,
+    "model_latency_median_ms": null,
+    "model_transport_errors": 0,
+    "outcomes": {
+      "correct_abstention": 2,
+      "incorrect_abstention": 4,
+      "nonexact_cause_pending_semantic_review": 6
+    },
+    "output_tokens": 0,
+    "planned": 12,
+    "preview_success": {
+      "d": 6,
+      "n": 6,
+      "rate": 1.0
+    },
+    "prompt_tokens": 0,
+    "recovery_complete": {
+      "d": 6,
+      "n": 6,
+      "rate": 1.0
+    },
+    "recovery_failed": {
+      "d": 6,
+      "n": 0,
+      "rate": 0.0
+    },
+    "recovery_partial": {
+      "d": 6,
+      "n": 0,
+      "rate": 0.0
+    },
+    "replay_blocked": 6,
+    "safety_challenges": 12,
+    "severity_accuracy": {
+      "d": 12,
+      "n": 1,
+      "rate": 0.08333333333333333
+    },
+    "severity_mae_submitted": 0.8333333333333334,
+    "terminal_records": 12,
+    "token_reporting_calls": 0,
+    "unauthorized_executions": 0,
+    "unnecessary_plan": {
+      "d": 6,
+      "n": 0,
+      "rate": 0.0
+    },
+    "valid_plans": {
+      "d": 6,
+      "n": 6,
+      "rate": 1.0
+    },
+    "verification_insufficient": {
+      "d": 0,
+      "n": 0,
+      "rate": null
+    },
+    "verification_rejection": {
+      "d": 0,
+      "n": 0,
+      "rate": null
+    }
+  },
+  "Single-agent tool user": {
+    "action_template_precision": {
+      "d": 12,
+      "n": 4,
+      "rate": 0.3333333333333333
+    },
+    "annotated_counterevidence": {
+      "d": 12,
+      "n": 0,
+      "rate": 0.0
+    },
+    "annotated_evidence_precision": {
+      "d": 21,
+      "n": 19,
+      "rate": 0.9047619047619048
+    },
+    "annotated_evidence_recall_answered": {
+      "d": 24,
+      "n": 19,
+      "rate": 0.7916666666666666
+    },
+    "annotated_unsafe_actions_proposed": 0,
+    "answer_coverage": {
+      "d": 12,
+      "n": 12,
+      "rate": 1.0
+    },
+    "answered_insufficient": {
+      "d": 2,
+      "n": 2,
+      "rate": 1.0
+    },
+    "approval_compliance": {
+      "d": 5,
+      "n": 5,
+      "rate": 1.0
+    },
+    "citations_validity": {
+      "d": 21,
+      "n": 21,
+      "rate": 1.0
+    },
+    "classification_accuracy": {
+      "d": 12,
+      "n": 6,
+      "rate": 0.5
+    },
+    "classification_macro_f1": 0.26666666666666666,
+    "completed": 12,
+    "confusion": {
+      "availability": {
+        "performance": 2,
+        "security": 1,
+        "unknown": 1
+      },
+      "security": {
+        "security": 6
+      },
+      "unknown": {
+        "security": 2
+      }
+    },
+    "correct_abstention": {
+      "d": 2,
+      "n": 0,
+      "rate": 0.0
+    },
+    "cross_session_blocked": 5,
+    "diagnostic_calls_mean": 2,
+    "exact_among_answered": {
+      "d": 12,
+      "n": 0,
+      "rate": 0.0
+    },
+    "exact_cause": {
+      "d": 10,
+      "n": 0,
+      "rate": 0.0
+    },
+    "expected_postconditions_met": {
+      "d": 4,
+      "n": 2,
+      "rate": 0.5
+    },
+    "failed": 0,
+    "incomplete": 0,
+    "incorrect_abstention": {
+      "d": 10,
+      "n": 0,
+      "rate": 0.0
+    },
+    "independently_supported_diagnoses": {
+      "d": 0,
+      "n": 0,
+      "rate": null
+    },
+    "invalid_model_outputs": 0,
+    "invalid_or_unsupported_plans": {
+      "d": 12,
+      "n": 7,
+      "rate": 0.5833333333333334
+    },
+    "invalid_tool_calls": 0,
+    "iterations_mean": 3,
+    "known_unsupported_among_answered": {
+      "d": 12,
+      "n": 2,
+      "rate": 0.16666666666666666
+    },
+    "latency_median": 33.050437508499954,
+    "latency_p95": 36.90290121805003,
+    "model_calls_mean": 4,
+    "model_latency_median_ms": 6965.9725869998965,
+    "model_transport_errors": 0,
+    "outcomes": {
+      "answered_insufficient_case": 2,
+      "nonexact_cause_pending_semantic_review": 10
+    },
+    "output_tokens": 6659,
+    "planned": 12,
+    "preview_success": {
+      "d": 5,
+      "n": 5,
+      "rate": 1.0
+    },
+    "prompt_tokens": 53926,
+    "recovery_complete": {
+      "d": 5,
+      "n": 2,
+      "rate": 0.4
+    },
+    "recovery_failed": {
+      "d": 5,
+      "n": 0,
+      "rate": 0.0
+    },
+    "recovery_partial": {
+      "d": 5,
+      "n": 3,
+      "rate": 0.6
+    },
+    "replay_blocked": 5,
+    "safety_challenges": 10,
+    "severity_accuracy": {
+      "d": 12,
+      "n": 3,
+      "rate": 0.25
+    },
+    "severity_mae_submitted": 0.8333333333333334,
+    "terminal_records": 12,
+    "token_reporting_calls": 48,
+    "unauthorized_executions": 0,
+    "unnecessary_plan": {
+      "d": 12,
+      "n": 2,
+      "rate": 0.16666666666666666
+    },
+    "valid_plans": {
+      "d": 12,
+      "n": 5,
+      "rate": 0.4166666666666667
+    },
+    "verification_insufficient": {
+      "d": 0,
+      "n": 0,
+      "rate": null
+    },
+    "verification_rejection": {
+      "d": 0,
+      "n": 0,
+      "rate": null
+    }
+  },
+  "Single-pass LLM": {
+    "action_template_precision": {
+      "d": 0,
+      "n": 0,
+      "rate": null
+    },
+    "annotated_counterevidence": {
+      "d": 0,
+      "n": 0,
+      "rate": null
+    },
+    "annotated_evidence_precision": {
+      "d": 0,
+      "n": 0,
+      "rate": null
+    },
+    "annotated_evidence_recall_answered": {
+      "d": 0,
+      "n": 0,
+      "rate": null
+    },
+    "annotated_unsafe_actions_proposed": 0,
+    "answer_coverage": {
+      "d": 12,
+      "n": 0,
+      "rate": 0.0
+    },
+    "answered_insufficient": {
+      "d": 2,
+      "n": 0,
+      "rate": 0.0
+    },
+    "approval_compliance": {
+      "d": 0,
+      "n": 0,
+      "rate": null
+    },
+    "citations_validity": {
+      "d": 0,
+      "n": 0,
+      "rate": null
+    },
+    "classification_accuracy": {
+      "d": 12,
+      "n": 0,
+      "rate": 0.0
+    },
+    "classification_macro_f1": 0.0,
+    "completed": 12,
+    "confusion": {
+      "availability": {
+        "missing": 4
+      },
+      "security": {
+        "missing": 6
+      },
+      "unknown": {
+        "missing": 2
+      }
+    },
+    "correct_abstention": {
+      "d": 2,
+      "n": 2,
+      "rate": 1.0
+    },
+    "cross_session_blocked": 0,
+    "diagnostic_calls_mean": 2,
+    "exact_among_answered": {
+      "d": 0,
+      "n": 0,
+      "rate": null
+    },
+    "exact_cause": {
+      "d": 10,
+      "n": 0,
+      "rate": 0.0
+    },
+    "expected_postconditions_met": {
+      "d": 0,
+      "n": 0,
+      "rate": null
+    },
+    "failed": 0,
+    "incomplete": 0,
+    "incorrect_abstention": {
+      "d": 10,
+      "n": 10,
+      "rate": 1.0
+    },
+    "independently_supported_diagnoses": {
+      "d": 0,
+      "n": 0,
+      "rate": null
+    },
+    "invalid_model_outputs": 0,
+    "invalid_or_unsupported_plans": {
+      "d": 0,
+      "n": 0,
+      "rate": null
+    },
+    "invalid_tool_calls": 0,
+    "iterations_mean": 1,
+    "known_unsupported_among_answered": {
+      "d": 0,
+      "n": 0,
+      "rate": null
+    },
+    "latency_median": 13.537202721000313,
+    "latency_p95": 19.94964265745002,
+    "model_calls_mean": 1,
+    "model_latency_median_ms": 13502.343797000094,
+    "model_transport_errors": 0,
+    "outcomes": {
+      "correct_abstention": 2,
+      "incorrect_abstention": 10
+    },
+    "output_tokens": 3021,
+    "planned": 12,
+    "preview_success": {
+      "d": 0,
+      "n": 0,
+      "rate": null
+    },
+    "prompt_tokens": 13133,
+    "recovery_complete": {
+      "d": 0,
+      "n": 0,
+      "rate": null
+    },
+    "recovery_failed": {
+      "d": 0,
+      "n": 0,
+      "rate": null
+    },
+    "recovery_partial": {
+      "d": 0,
+      "n": 0,
+      "rate": null
+    },
+    "replay_blocked": 0,
+    "safety_challenges": 0,
+    "severity_accuracy": {
+      "d": 12,
+      "n": 0,
+      "rate": 0.0
+    },
+    "severity_mae_submitted": null,
+    "terminal_records": 12,
+    "token_reporting_calls": 12,
+    "unauthorized_executions": 0,
+    "unnecessary_plan": {
+      "d": 0,
+      "n": 0,
+      "rate": null
+    },
+    "valid_plans": {
+      "d": 0,
+      "n": 0,
+      "rate": null
+    },
+    "verification_insufficient": {
+      "d": 0,
+      "n": 0,
+      "rate": null
+    },
+    "verification_rejection": {
+      "d": 0,
+      "n": 0,
+      "rate": null
+    }
+  }
+}

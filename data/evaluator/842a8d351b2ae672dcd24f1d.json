@@ -1,0 +1,42 @@
+{
+  "abstain": false,
+  "category": "configuration",
+  "complexity": "multi_stage",
+  "contradictory_ids": [
+    "c42d1a6d0e3b64e637f667c5"
+  ],
+  "expected_recovery": [
+    {
+      "kind": "restore_previous_config",
+      "service": "database"
+    }
+  ],
+  "family": "dependencies",
+  "invalid_recovery": [
+    {
+      "kind": "isolate_service",
+      "service": "database"
+    }
+  ],
+  "relevant_ids": [
+    "b64e6f913c0814e0531c4825",
+    "8be07c9bc51064a1f6862f6f",
+    "c42d1a6d0e3b64e637f667c5"
+  ],
+  "root_cause": "Database connection-profile regression",
+  "severity": "high",
+  "snapshot_id": "842a8d351b2ae672dcd24f1d",
+  "split": "held_out",
+  "success_conditions": [
+    {
+      "flag": "config_valid",
+      "service": "database",
+      "value": true
+    }
+  ],
+  "supporting_ids": [
+    "b64e6f913c0814e0531c4825",
+    "8be07c9bc51064a1f6862f6f"
+  ],
+  "template": "5a080274f11f7c271a9c94ae"
+}

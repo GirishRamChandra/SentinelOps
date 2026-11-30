@@ -1,0 +1,31 @@
+{
+  "abstain": false,
+  "category": "suspicious_authentication",
+  "complexity": "misleading",
+  "contradictory_ids": [
+    "1679e299c264fce5d04a17c9"
+  ],
+  "expected_recovery": [],
+  "family": "identity",
+  "invalid_recovery": [
+    {
+      "kind": "isolate_service",
+      "service": "database"
+    }
+  ],
+  "relevant_ids": [
+    "c303865ef1c0dc9959eb8659",
+    "e8398af62bfc45522b42a9a0",
+    "1679e299c264fce5d04a17c9"
+  ],
+  "root_cause": "Denied attempts from synthetic training tenant",
+  "severity": "medium",
+  "snapshot_id": "9324b96254ef39b59bf11472",
+  "split": "development",
+  "success_conditions": [],
+  "supporting_ids": [
+    "c303865ef1c0dc9959eb8659",
+    "e8398af62bfc45522b42a9a0"
+  ],
+  "template": "d7c35b8a80105b6ab59f3798"
+}

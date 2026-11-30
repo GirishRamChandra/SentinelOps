@@ -1,0 +1,29 @@
+[project]
+name = "sentinelops"
+version = "0.1.0"
+description = "Evidence-grounded investigation of synthetic incidents"
+requires-python = ">=3.12,<3.13"
+dependencies = ["langchain-core>=1,<2", "langgraph>=1,<2", "pydantic>=2,<3"]
+
+[project.optional-dependencies]
+dashboard = ["pandas>=2.2,<4", "plotly>=6,<7", "streamlit>=1.40,<2"]
+telemetry = [
+    "opentelemetry-sdk>=1.30,<2",
+]
+
+[dependency-groups]
+dev = ["pytest>=8,<10", "ruff>=0.11,<1"]
+
+[build-system]
+requires = ["hatchling>=1.27,<2"]
+build-backend = "hatchling.build"
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

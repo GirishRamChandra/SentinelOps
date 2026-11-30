@@ -1,0 +1,42 @@
+{
+  "abstain": false,
+  "category": "availability",
+  "complexity": "multi_stage",
+  "contradictory_ids": [
+    "7df1d2c985848a3ef0e816e7"
+  ],
+  "expected_recovery": [
+    {
+      "kind": "restore_service_capacity",
+      "service": "database"
+    }
+  ],
+  "family": "resources",
+  "invalid_recovery": [
+    {
+      "kind": "isolate_service",
+      "service": "database"
+    }
+  ],
+  "relevant_ids": [
+    "762e3bffe738fc94270444cf",
+    "af2c03e8dcf841b7c6cf927b",
+    "7df1d2c985848a3ef0e816e7"
+  ],
+  "root_cause": "Database memory saturation and pool contention",
+  "severity": "high",
+  "snapshot_id": "12fa4b328847348f79748e00",
+  "split": "development",
+  "success_conditions": [
+    {
+      "flag": "capacity_normal",
+      "service": "database",
+      "value": true
+    }
+  ],
+  "supporting_ids": [
+    "762e3bffe738fc94270444cf",
+    "af2c03e8dcf841b7c6cf927b"
+  ],
+  "template": "98567d44a3bcd6450e7a8f60"
+}

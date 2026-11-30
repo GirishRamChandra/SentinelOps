@@ -1,0 +1,42 @@
+{
+  "abstain": false,
+  "category": "configuration",
+  "complexity": "misleading",
+  "contradictory_ids": [
+    "09ab2c418972901d3e6b23c5"
+  ],
+  "expected_recovery": [
+    {
+      "kind": "restore_previous_config",
+      "service": "monitor"
+    }
+  ],
+  "family": "deployment",
+  "invalid_recovery": [
+    {
+      "kind": "isolate_service",
+      "service": "database"
+    }
+  ],
+  "relevant_ids": [
+    "fd9f174330d8f5b76b8334fc",
+    "c1bb79798317e3c0a1aa1fd2",
+    "09ab2c418972901d3e6b23c5"
+  ],
+  "root_cause": "Collector source-migration misconfiguration",
+  "severity": "medium",
+  "snapshot_id": "27961c958e0464051a493285",
+  "split": "held_out",
+  "success_conditions": [
+    {
+      "flag": "config_valid",
+      "service": "monitor",
+      "value": true
+    }
+  ],
+  "supporting_ids": [
+    "fd9f174330d8f5b76b8334fc",
+    "c1bb79798317e3c0a1aa1fd2"
+  ],
+  "template": "c14b08ed4c70971f55481342"
+}

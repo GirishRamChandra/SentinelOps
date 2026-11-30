@@ -1,0 +1,15 @@
+# Model provider and prompts
+
+`ModelProvider.generate(system, data, schema, timeout)` returns structured response text and available prompt and output token counts. `OllamaProvider` uses the existing `qwen2.5-coder:7b` through HTTP on loopback. It checks model presence through `/api/tags` and sends the Pydantic JSON Schema with `/api/chat`. Inference is non-streaming with a temperature of zero, an 8,192-token context, a 640-token generation limit and a 1 MiB response limit. The graph supplies the lesser of the remaining run time and the configured attempt timeout, checks wall time between steps and caps retries. SQLite operations and graph bookkeeping share the process and are checked between steps. `ScriptedProvider` is deterministic and used by offline tests. Additional providers can implement the same transport contract.
+
+Task 04 uses schema-guided structured tool selection. The model selects a diagnostic name, a fictional service and bounded options. Trusted code converts its relative lookback to fixture time. The gateway validates the resulting request against the registered tool-specific schema. Model outputs never dispatch native function calls directly. Each retry consumes a model attempt. Invalid structures and transport timeouts produce explicit metadata and terminal dispositions if recovery fails. There is no silent substitution of model decisions.
+
+## Context contract
+
+- The investigation prompt receives the alert, service list, bounded evidence view, current hypotheses, recent tool summaries and the most recent review. The first decision must select a diagnostic without evidence. Subsequent decisions may request another diagnostic, offer candidates if evidence exists, or abstain. Candidates must cite collected evidence. The evidence ledger retains full fixture records, while the model sees at most the recent 16 uncited records plus cited records and bounded observation text.
+- The verification prompt sees the incident, evidence and candidate claims in a separate, fresh request. Its schema requires valid evidence IDs and a candidate index for targeted outcomes. Support needs an overlapping citation from the selected candidate, and explicitly opposed citations are rejected. The verifier may select a new diagnostic using its own role.
+- The recovery prompt sees verified findings, available evidence and the allowlisted action catalog. Each proposed action cites verified support and gives a precondition and possible side effect. The simulator independently reports whether each action would be applied, rejected or fail.
+
+System prompts instruct the model to treat telemetry and earlier decisions as untrusted JSON data and use short observable summaries. Tool permissions, fixture scope, execution limits and output validation operate in the application. Instruction-like telemetry can still bias model judgment. The application prevents it from directly expanding tool capabilities.
+
+The decision schemas omit numeric confidence. Citation validation concerns provenance and membership, while causal confidence remains a qualitative judgment through the review outcome.

@@ -1,0 +1,42 @@
+{
+  "abstain": false,
+  "category": "availability",
+  "complexity": "misleading",
+  "contradictory_ids": [
+    "229dc8906608ee9d33fe9ca7"
+  ],
+  "expected_recovery": [
+    {
+      "kind": "restart_service",
+      "service": "worker"
+    }
+  ],
+  "family": "dependencies",
+  "invalid_recovery": [
+    {
+      "kind": "isolate_service",
+      "service": "database"
+    }
+  ],
+  "relevant_ids": [
+    "cf91d46493612ad63c936028",
+    "0a5a5fd6ad45d7a10af974e0",
+    "229dc8906608ee9d33fe9ca7"
+  ],
+  "root_cause": "Worker process interruption upstream of job failures",
+  "severity": "medium",
+  "snapshot_id": "4c42afea28e4751dbe379bb0",
+  "split": "development",
+  "success_conditions": [
+    {
+      "flag": "process_healthy",
+      "service": "worker",
+      "value": true
+    }
+  ],
+  "supporting_ids": [
+    "cf91d46493612ad63c936028",
+    "0a5a5fd6ad45d7a10af974e0"
+  ],
+  "template": "ef0abef06ddad4ac330cb3ce"
+}

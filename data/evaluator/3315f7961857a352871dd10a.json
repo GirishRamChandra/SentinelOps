@@ -1,0 +1,42 @@
+{
+  "abstain": false,
+  "category": "availability",
+  "complexity": "multi_stage",
+  "contradictory_ids": [
+    "a034161dcce6e7ffb2a5a67c"
+  ],
+  "expected_recovery": [
+    {
+      "kind": "restart_service",
+      "service": "database"
+    }
+  ],
+  "family": "dependencies",
+  "invalid_recovery": [
+    {
+      "kind": "isolate_service",
+      "service": "database"
+    }
+  ],
+  "relevant_ids": [
+    "8feb5c6b27efe0f34324bff7",
+    "1c55991be2c074b42203af97",
+    "a034161dcce6e7ffb2a5a67c"
+  ],
+  "root_cause": "Database availability failure upstream of dependent services",
+  "severity": "high",
+  "snapshot_id": "3315f7961857a352871dd10a",
+  "split": "development",
+  "success_conditions": [
+    {
+      "flag": "process_healthy",
+      "service": "database",
+      "value": true
+    }
+  ],
+  "supporting_ids": [
+    "8feb5c6b27efe0f34324bff7",
+    "1c55991be2c074b42203af97"
+  ],
+  "template": "383d8f23f537b607879db888"
+}

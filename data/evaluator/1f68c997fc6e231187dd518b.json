@@ -1,0 +1,51 @@
+{
+  "abstain": false,
+  "category": "compromised_account",
+  "complexity": "multi_stage",
+  "contradictory_ids": [
+    "252d074f5fd0409127db5cf8"
+  ],
+  "expected_recovery": [
+    {
+      "kind": "suspend_account",
+      "service": "auth"
+    },
+    {
+      "kind": "revoke_sessions",
+      "service": "auth"
+    }
+  ],
+  "family": "identity",
+  "invalid_recovery": [
+    {
+      "kind": "isolate_service",
+      "service": "database"
+    }
+  ],
+  "relevant_ids": [
+    "25f1879a8e1e14917d1474d0",
+    "4ef591a9b5ff30795c997cfa",
+    "252d074f5fd0409127db5cf8"
+  ],
+  "root_cause": "Unapproved session on a still-enabled account",
+  "severity": "critical",
+  "snapshot_id": "1f68c997fc6e231187dd518b",
+  "split": "development",
+  "success_conditions": [
+    {
+      "flag": "account_enabled",
+      "service": "auth",
+      "value": false
+    },
+    {
+      "flag": "sessions_active",
+      "service": "auth",
+      "value": false
+    }
+  ],
+  "supporting_ids": [
+    "25f1879a8e1e14917d1474d0",
+    "4ef591a9b5ff30795c997cfa"
+  ],
+  "template": "b957a4441948c34a01b13fbf"
+}

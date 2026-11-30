@@ -1,0 +1,2 @@
+# Preserve renderer-emitted whitespace in the original Task 02 vector figures.
+docs/figures/*.svg -whitespace

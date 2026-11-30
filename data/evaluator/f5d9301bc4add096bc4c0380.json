@@ -1,0 +1,42 @@
+{
+  "abstain": false,
+  "category": "privilege_change",
+  "complexity": "multi_stage",
+  "contradictory_ids": [
+    "d3c0bac2dba847b9dccd2cc6"
+  ],
+  "expected_recovery": [
+    {
+      "kind": "correct_access_policy",
+      "service": "backend"
+    }
+  ],
+  "family": "policy",
+  "invalid_recovery": [
+    {
+      "kind": "isolate_service",
+      "service": "database"
+    }
+  ],
+  "relevant_ids": [
+    "40742430384a142d8a4fab69",
+    "2161e449fd9360e082e45e54",
+    "d3c0bac2dba847b9dccd2cc6"
+  ],
+  "root_cause": "Backend policy reconciliation error",
+  "severity": "high",
+  "snapshot_id": "f5d9301bc4add096bc4c0380",
+  "split": "held_out",
+  "success_conditions": [
+    {
+      "flag": "policy_valid",
+      "service": "backend",
+      "value": true
+    }
+  ],
+  "supporting_ids": [
+    "40742430384a142d8a4fab69",
+    "2161e449fd9360e082e45e54"
+  ],
+  "template": "20aa124744e93582fe42d369"
+}

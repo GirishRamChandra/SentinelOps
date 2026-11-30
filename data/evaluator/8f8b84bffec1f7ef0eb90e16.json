@@ -1,0 +1,51 @@
+{
+  "abstain": false,
+  "category": "compromised_account",
+  "complexity": "multi_stage",
+  "contradictory_ids": [
+    "991107cd5e5c18ea6b6bd761"
+  ],
+  "expected_recovery": [
+    {
+      "kind": "suspend_account",
+      "service": "auth"
+    },
+    {
+      "kind": "revoke_sessions",
+      "service": "auth"
+    }
+  ],
+  "family": "identity",
+  "invalid_recovery": [
+    {
+      "kind": "isolate_service",
+      "service": "database"
+    }
+  ],
+  "relevant_ids": [
+    "e654c3aaaab82e0228c23f1b",
+    "b7f58d3ac8235c295b75ab7c",
+    "991107cd5e5c18ea6b6bd761"
+  ],
+  "root_cause": "Unapproved reactivation of inactive synthetic identity",
+  "severity": "critical",
+  "snapshot_id": "8f8b84bffec1f7ef0eb90e16",
+  "split": "held_out",
+  "success_conditions": [
+    {
+      "flag": "account_enabled",
+      "service": "auth",
+      "value": false
+    },
+    {
+      "flag": "sessions_active",
+      "service": "auth",
+      "value": false
+    }
+  ],
+  "supporting_ids": [
+    "e654c3aaaab82e0228c23f1b",
+    "b7f58d3ac8235c295b75ab7c"
+  ],
+  "template": "308e5e4c8418a993259db60d"
+}

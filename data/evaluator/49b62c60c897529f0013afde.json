@@ -1,0 +1,42 @@
+{
+  "abstain": false,
+  "category": "availability",
+  "complexity": "misleading",
+  "contradictory_ids": [
+    "1bb31cb8dd2e40d39b6ffc51"
+  ],
+  "expected_recovery": [
+    {
+      "kind": "restart_service",
+      "service": "backend"
+    }
+  ],
+  "family": "resources",
+  "invalid_recovery": [
+    {
+      "kind": "isolate_service",
+      "service": "database"
+    }
+  ],
+  "relevant_ids": [
+    "0c3319d3907b4fe8e37c06d7",
+    "f2d3136c36e787cc01124036",
+    "1bb31cb8dd2e40d39b6ffc51"
+  ],
+  "root_cause": "Backend process failure with misleading sign-in warning",
+  "severity": "high",
+  "snapshot_id": "49b62c60c897529f0013afde",
+  "split": "development",
+  "success_conditions": [
+    {
+      "flag": "process_healthy",
+      "service": "backend",
+      "value": true
+    }
+  ],
+  "supporting_ids": [
+    "0c3319d3907b4fe8e37c06d7",
+    "f2d3136c36e787cc01124036"
+  ],
+  "template": "7878e1ebf68249f9005bdce8"
+}

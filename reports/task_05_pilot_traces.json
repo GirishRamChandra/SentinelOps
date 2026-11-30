@@ -1,0 +1,2882 @@
+{
+  "model": "qwen2.5-coder:7b",
+  "split": "development",
+  "runs": {
+    "straightforward": {
+      "report": {
+        "alert": {
+          "run_id": "5913de935e6449da93fc40aa2b2f6856",
+          "service": "cache",
+          "summary": "Monitoring flagged cache for review."
+        },
+        "scenario_id": "0df2f0960a4462d6bb157228",
+        "stage": "finalize",
+        "status": "diagnosed",
+        "evidence": [
+          {
+            "evidence_id": "681034583721b8d1d4495f9c",
+            "source": "logs",
+            "observed_at": "2026-01-11T12:06:00Z",
+            "service": "cache",
+            "observation": "Cache process stopped reporting health checks",
+            "evidence_type": "application_log",
+            "attributes": {
+              "code": "observation",
+              "subject": null,
+              "peer": null,
+              "value": null,
+              "unit": null,
+              "event_type": null
+            }
+          },
+          {
+            "evidence_id": "8ec53b78e105bd7c186316ee",
+            "source": "logs",
+            "observed_at": "2026-01-11T12:09:00Z",
+            "service": "cache",
+            "observation": "Backend observed cache failures before fallback",
+            "evidence_type": "application_log",
+            "attributes": {
+              "code": "review",
+              "subject": null,
+              "peer": null,
+              "value": null,
+              "unit": null,
+              "event_type": null
+            }
+          },
+          {
+            "evidence_id": "c7ca9ab32b7e4984c8df5575",
+            "source": "logs",
+            "observed_at": "2026-01-11T12:13:00Z",
+            "service": "cache",
+            "observation": "Backend restart count remained zero",
+            "evidence_type": "application_log",
+            "attributes": {
+              "code": "cross_check",
+              "subject": null,
+              "peer": null,
+              "value": null,
+              "unit": null,
+              "event_type": null
+            }
+          },
+          {
+            "evidence_id": "c1254921a0395d21686234f7",
+            "source": "security_events",
+            "observed_at": "2026-01-11T12:15:00Z",
+            "service": "cache",
+            "observation": "Synthetic review alert opened",
+            "evidence_type": "security_alert",
+            "attributes": {
+              "code": "alert",
+              "subject": null,
+              "peer": null,
+              "value": null,
+              "unit": null,
+              "event_type": "authorization"
+            }
+          },
+          {
+            "evidence_id": "64ca7f5e8193c17d21c6081e",
+            "source": "dependencies",
+            "observed_at": "2026-01-11T11:26:00Z",
+            "service": "backend",
+            "observation": "Known upstream",
+            "evidence_type": "dependency",
+            "attributes": {
+              "code": "topology",
+              "subject": null,
+              "peer": "cache",
+              "value": null,
+              "unit": null,
+              "event_type": null
+            }
+          },
+          {
+            "evidence_id": "0bbf5d49c3778c0f7b45cf36",
+            "source": "dependencies",
+            "observed_at": "2026-01-11T11:26:00Z",
+            "service": "gateway",
+            "observation": "Known upstream",
+            "evidence_type": "dependency",
+            "attributes": {
+              "code": "topology",
+              "subject": null,
+              "peer": "backend",
+              "value": null,
+              "unit": null,
+              "event_type": null
+            }
+          },
+          {
+            "evidence_id": "0c46d8f8fdf12cba34c4dc26",
+            "source": "dependencies",
+            "observed_at": "2026-01-11T11:26:00Z",
+            "service": "monitor",
+            "observation": "Known upstream",
+            "evidence_type": "dependency",
+            "attributes": {
+              "code": "topology",
+              "subject": null,
+              "peer": "gateway",
+              "value": null,
+              "unit": null,
+              "event_type": null
+            }
+          },
+          {
+            "evidence_id": "0dbeca03bd14d623b0b618c6",
+            "source": "dependencies",
+            "observed_at": "2026-01-11T11:26:00Z",
+            "service": "monitor",
+            "observation": "Known upstream",
+            "evidence_type": "dependency",
+            "attributes": {
+              "code": "topology",
+              "subject": null,
+              "peer": "backend",
+              "value": null,
+              "unit": null,
+              "event_type": null
+            }
+          }
+        ],
+        "candidates": [
+          {
+            "cause": "Cache process failure",
+            "incident_class": "availability",
+            "severity": "high",
+            "evidence_ids": [
+              "681034583721b8d1d4495f9c"
+            ],
+            "contrary_ids": []
+          },
+          {
+            "cause": "Backend cache failures",
+            "incident_class": "performance",
+            "severity": "medium",
+            "evidence_ids": [
+              "8ec53b78e105bd7c186316ee",
+              "c7ca9ab32b7e4984c8df5575"
+            ],
+            "contrary_ids": []
+          },
+          {
+            "cause": "Security alert triggered",
+            "incident_class": "security",
+            "severity": "low",
+            "evidence_ids": [
+              "c1254921a0395d21686234f7"
+            ],
+            "contrary_ids": []
+          }
+        ],
+        "reviews": [
+          {
+            "outcome": "supported",
+            "summary": "Cache process failure caused by health check stoppage.",
+            "candidate_index": 0,
+            "supporting_ids": [
+              "681034583721b8d1d4495f9c"
+            ],
+            "contradictory_ids": [],
+            "follow_up": null
+          }
+        ],
+        "verified": {
+          "cause": "Cache process failure",
+          "incident_class": "availability",
+          "severity": "high",
+          "evidence_ids": [
+            "681034583721b8d1d4495f9c"
+          ],
+          "contrary_ids": []
+        },
+        "candidate_recovery": {
+          "summary": "The cache process has stopped reporting health checks, causing backend failures. The incident is classified as high severity availability.",
+          "actions": [
+            {
+              "action": {
+                "kind": "restart_service",
+                "service": "cache"
+              },
+              "evidence_ids": [
+                "681034583721b8d1d4495f9c"
+              ],
+              "justification": "The cache process has stopped reporting health checks, which is causing backend failures. Restarting the cache service may resolve the issue.",
+              "prerequisites": "None",
+              "possible_side_effects": "Briefly interrupts service",
+              "depends_on": [],
+              "rollback": null
+            }
+          ]
+        },
+        "recovery_preview": {
+          "tool": "recovery_simulation",
+          "invocation_id": "6a7de375ebb24cd09bd4e6481d310b21",
+          "scenario_id": "0df2f0960a4462d6bb157228",
+          "status": "success",
+          "evidence_ids": [],
+          "observations": [
+            {
+              "action": {
+                "kind": "restart_service",
+                "service": "cache"
+              },
+              "outcome": "applied",
+              "detail": "Verified process_healthy=True. Briefly interrupts service.",
+              "expected_field": "process_healthy",
+              "expected_value": true,
+              "potential_side_effect": "Briefly interrupts service"
+            }
+          ],
+          "count": 1,
+          "latency_ms": 0.21442000434035435,
+          "warnings": [],
+          "error": null,
+          "page": null,
+          "statistics": null,
+          "baseline": null,
+          "anomaly_windows": [],
+          "security_groups": [],
+          "upstream": [],
+          "downstream": [],
+          "potentially_affected": [],
+          "observed_health": [],
+          "recovery_status": "applied"
+        },
+        "recovery_plan": {
+          "diagnosis": {
+            "cause": "Cache process failure",
+            "incident_class": "availability",
+            "severity": "high",
+            "evidence_ids": [
+              "681034583721b8d1d4495f9c"
+            ],
+            "contrary_ids": []
+          },
+          "supporting_ids": [
+            "681034583721b8d1d4495f9c"
+          ],
+          "affected_services": [
+            "cache"
+          ],
+          "proposal": {
+            "summary": "The cache process has stopped reporting health checks, causing backend failures. The incident is classified as high severity availability.",
+            "actions": [
+              {
+                "action": {
+                  "kind": "restart_service",
+                  "service": "cache"
+                },
+                "evidence_ids": [
+                  "681034583721b8d1d4495f9c"
+                ],
+                "justification": "The cache process has stopped reporting health checks, which is causing backend failures. Restarting the cache service may resolve the issue.",
+                "prerequisites": "None",
+                "possible_side_effects": "Briefly interrupts service",
+                "depends_on": [],
+                "rollback": null
+              }
+            ]
+          },
+          "current_state": [
+            {
+              "service": "cache",
+              "dependencies": [],
+              "account_enabled": true,
+              "sessions_active": true,
+              "connected": true,
+              "config_valid": true,
+              "release_healthy": true,
+              "process_healthy": false,
+              "policy_valid": true,
+              "capacity_normal": true,
+              "backup_available": true,
+              "restart_available": true,
+              "critical": false
+            }
+          ],
+          "expected_effects": [
+            "cache.process_healthy=true"
+          ],
+          "verification_steps": [
+            "Check cache.process_healthy=true after the simulated step."
+          ],
+          "validation": {
+            "status": "valid",
+            "issues": []
+          },
+          "unresolved_issues": []
+        },
+        "tool_history": [
+          {
+            "tool": "log_search",
+            "invocation_id": "a8fb125a7b9c4bc990c3e5c486aee94e",
+            "scenario_id": "0df2f0960a4462d6bb157228",
+            "status": "success",
+            "evidence_ids": [
+              "681034583721b8d1d4495f9c",
+              "8ec53b78e105bd7c186316ee",
+              "c7ca9ab32b7e4984c8df5575",
+              "c1254921a0395d21686234f7"
+            ],
+            "observations": [
+              {
+                "record": {
+                  "evidence_id": "681034583721b8d1d4495f9c",
+                  "source": "logs",
+                  "observed_at": "2026-01-11T12:06:00Z",
+                  "service": "cache",
+                  "observation": "Cache process stopped reporting health checks",
+                  "evidence_type": "application_log",
+                  "attributes": {
+                    "code": "observation",
+                    "subject": null,
+                    "peer": null,
+                    "value": null,
+                    "unit": null,
+                    "event_type": null
+                  }
+                },
+                "severity": "unknown",
+                "untrusted": true
+              },
+              {
+                "record": {
+                  "evidence_id": "8ec53b78e105bd7c186316ee",
+                  "source": "logs",
+                  "observed_at": "2026-01-11T12:09:00Z",
+                  "service": "cache",
+                  "observation": "Backend observed cache failures before fallback",
+                  "evidence_type": "application_log",
+                  "attributes": {
+                    "code": "review",
+                    "subject": null,
+                    "peer": null,
+                    "value": null,
+                    "unit": null,
+                    "event_type": null
+                  }
+                },
+                "severity": "unknown",
+                "untrusted": true
+              },
+              {
+                "record": {
+                  "evidence_id": "c7ca9ab32b7e4984c8df5575",
+                  "source": "logs",
+                  "observed_at": "2026-01-11T12:13:00Z",
+                  "service": "cache",
+                  "observation": "Backend restart count remained zero",
+                  "evidence_type": "application_log",
+                  "attributes": {
+                    "code": "cross_check",
+                    "subject": null,
+                    "peer": null,
+                    "value": null,
+                    "unit": null,
+                    "event_type": null
+                  }
+                },
+                "severity": "unknown",
+                "untrusted": true
+              },
+              {
+                "record": {
+                  "evidence_id": "c1254921a0395d21686234f7",
+                  "source": "security_events",
+                  "observed_at": "2026-01-11T12:15:00Z",
+                  "service": "cache",
+                  "observation": "Synthetic review alert opened",
+                  "evidence_type": "security_alert",
+                  "attributes": {
+                    "code": "alert",
+                    "subject": null,
+                    "peer": null,
+                    "value": null,
+                    "unit": null,
+                    "event_type": "authorization"
+                  }
+                },
+                "severity": "unknown",
+                "untrusted": true
+              }
+            ],
+            "count": 4,
+            "latency_ms": 0.3009110005223192,
+            "warnings": [
+              "Log content is untrusted telemetry."
+            ],
+            "error": null,
+            "page": {
+              "offset": 0,
+              "total": 4,
+              "next_offset": null,
+              "truncated": false
+            },
+            "statistics": null,
+            "baseline": null,
+            "anomaly_windows": [],
+            "security_groups": [],
+            "upstream": [],
+            "downstream": [],
+            "potentially_affected": [],
+            "observed_health": [],
+            "recovery_status": null
+          },
+          {
+            "tool": "dependency_inspection",
+            "invocation_id": "de0e0a8a6a8a414d9f6ba9b2c89acd42",
+            "scenario_id": "0df2f0960a4462d6bb157228",
+            "status": "success",
+            "evidence_ids": [
+              "64ca7f5e8193c17d21c6081e",
+              "0bbf5d49c3778c0f7b45cf36",
+              "0c46d8f8fdf12cba34c4dc26",
+              "0dbeca03bd14d623b0b618c6"
+            ],
+            "observations": [
+              {
+                "record": {
+                  "evidence_id": "64ca7f5e8193c17d21c6081e",
+                  "source": "dependencies",
+                  "observed_at": "2026-01-11T11:26:00Z",
+                  "service": "backend",
+                  "observation": "Known upstream",
+                  "evidence_type": "dependency",
+                  "attributes": {
+                    "code": "topology",
+                    "subject": null,
+                    "peer": "cache",
+                    "value": null,
+                    "unit": null,
+                    "event_type": null
+                  }
+                },
+                "upstream": "cache",
+                "downstream": "backend"
+              }
+            ],
+            "count": 1,
+            "latency_ms": 0.24052400112850592,
+            "warnings": [
+              "Snapshot health is observed; downstream impact is inferred."
+            ],
+            "error": null,
+            "page": {
+              "offset": 0,
+              "total": 1,
+              "next_offset": null,
+              "truncated": false
+            },
+            "statistics": null,
+            "baseline": null,
+            "anomaly_windows": [],
+            "security_groups": [],
+            "upstream": [],
+            "downstream": [
+              "backend"
+            ],
+            "potentially_affected": [
+              "backend",
+              "gateway",
+              "monitor"
+            ],
+            "observed_health": [
+              {
+                "observed_at": "2026-01-11T12:16:00Z",
+                "service": "backend",
+                "process_healthy": true,
+                "connected": true
+              },
+              {
+                "observed_at": "2026-01-11T12:16:00Z",
+                "service": "cache",
+                "process_healthy": false,
+                "connected": true
+              }
+            ],
+            "recovery_status": null
+          },
+          {
+            "tool": "recovery_simulation",
+            "invocation_id": "6a7de375ebb24cd09bd4e6481d310b21",
+            "scenario_id": "0df2f0960a4462d6bb157228",
+            "status": "success",
+            "evidence_ids": [],
+            "observations": [
+              {
+                "action": {
+                  "kind": "restart_service",
+                  "service": "cache"
+                },
+                "outcome": "applied",
+                "detail": "Verified process_healthy=True. Briefly interrupts service.",
+                "expected_field": "process_healthy",
+                "expected_value": true,
+                "potential_side_effect": "Briefly interrupts service"
+              }
+            ],
+            "count": 1,
+            "latency_ms": 0.21442000434035435,
+            "warnings": [],
+            "error": null,
+            "page": null,
+            "statistics": null,
+            "baseline": null,
+            "anomaly_windows": [],
+            "security_groups": [],
+            "upstream": [],
+            "downstream": [],
+            "potentially_affected": [],
+            "observed_health": [],
+            "recovery_status": "applied"
+          }
+        ],
+        "model_calls": [
+          {
+            "invocation_id": "0036bb38976349e2b150fed53ba5b1ab",
+            "stage": "investigate",
+            "model": "qwen2.5-coder:7b",
+            "duration_ms": 4275.940441002604,
+            "status": "valid",
+            "prompt_tokens": 415,
+            "output_tokens": 69,
+            "error": null
+          },
+          {
+            "invocation_id": "c4e35c45a5ff4fc89eecc10dc3b3e0d3",
+            "stage": "investigate",
+            "model": "qwen2.5-coder:7b",
+            "duration_ms": 3387.7457300040987,
+            "status": "valid",
+            "prompt_tokens": 920,
+            "output_tokens": 52,
+            "error": null
+          },
+          {
+            "invocation_id": "2e4100ca61774b19a84f3b41d6e343e0",
+            "stage": "investigate",
+            "model": "qwen2.5-coder:7b",
+            "duration_ms": 13290.175903995987,
+            "status": "valid",
+            "prompt_tokens": 1514,
+            "output_tokens": 245,
+            "error": null
+          },
+          {
+            "invocation_id": "9a1453e890404954a6be61430e249df5",
+            "stage": "verify",
+            "model": "qwen2.5-coder:7b",
+            "duration_ms": 4785.2881209983025,
+            "status": "valid",
+            "prompt_tokens": 1428,
+            "output_tokens": 65,
+            "error": null
+          },
+          {
+            "invocation_id": "456a99b4d2b34e28882ac094abcdc6ae",
+            "stage": "recover",
+            "model": "qwen2.5-coder:7b",
+            "duration_ms": 8999.57151599665,
+            "status": "valid",
+            "prompt_tokens": 1271,
+            "output_tokens": 146,
+            "error": null
+          }
+        ],
+        "investigation_rounds": 3,
+        "verification_cycles": 1,
+        "tool_attempts": 3,
+        "warnings": [
+          "Log content is untrusted telemetry.",
+          "Snapshot health is observed; downstream impact is inferred."
+        ],
+        "termination_reason": "recovery_preview_applied"
+      },
+      "timeline": [
+        {
+          "occurred_at": "2026-11-29T08:40:39.516221+00:00",
+          "stage": "initialize",
+          "event": "transition",
+          "payload": {
+            "stage": "initialize"
+          }
+        },
+        {
+          "occurred_at": "2026-11-29T08:40:39.519726+00:00",
+          "stage": "initialize",
+          "event": "incident",
+          "payload": {
+            "scenario_id": "0df2f0960a4462d6bb157228",
+            "service": "cache"
+          }
+        },
+        {
+          "occurred_at": "2026-11-29T08:40:39.524175+00:00",
+          "stage": "investigate",
+          "event": "transition",
+          "payload": {
+            "stage": "investigate"
+          }
+        },
+        {
+          "occurred_at": "2026-11-29T08:40:43.802579+00:00",
+          "stage": "investigate",
+          "event": "model_call",
+          "payload": {
+            "invocation_id": "0036bb38976349e2b150fed53ba5b1ab",
+            "stage": "investigate",
+            "model": "qwen2.5-coder:7b",
+            "duration_ms": 4275.940441002604,
+            "status": "valid",
+            "prompt_tokens": 415,
+            "output_tokens": 69,
+            "error": null
+          }
+        },
+        {
+          "occurred_at": "2026-11-29T08:40:43.807372+00:00",
+          "stage": "investigate",
+          "event": "investigation_decision",
+          "payload": {
+            "choice": "tool",
+            "summary": "Begin by searching the logs for any recent activity related to the cache service.",
+            "candidates": []
+          }
+        },
+        {
+          "occurred_at": "2026-11-29T08:40:43.811347+00:00",
+          "stage": "diagnostic",
+          "event": "transition",
+          "payload": {
+            "stage": "diagnostic"
+          }
+        },
+        {
+          "occurred_at": "2026-11-29T08:40:43.817756+00:00",
+          "stage": "diagnostic",
+          "event": "tool_call",
+          "payload": {
+            "role": "investigation",
+            "tool": "log_search",
+            "arguments": {
+              "service": "cache",
+              "start": "2026-01-11T12:06:00Z",
+              "end": "2026-01-11T12:16:00.000001Z",
+              "limit": 5,
+              "offset": 0
+            },
+            "invocation_id": "a8fb125a7b9c4bc990c3e5c486aee94e",
+            "status": "success",
+            "duration_ms": 0.3009110005223192,
+            "evidence_ids": [
+              "681034583721b8d1d4495f9c",
+              "8ec53b78e105bd7c186316ee",
+              "c7ca9ab32b7e4984c8df5575",
+              "c1254921a0395d21686234f7"
+            ],
+            "recovery_status": null,
+            "preview_outcomes": []
+          }
+        },
+        {
+          "occurred_at": "2026-11-29T08:40:43.821871+00:00",
+          "stage": "investigate",
+          "event": "transition",
+          "payload": {
+            "stage": "investigate"
+          }
+        },
+        {
+          "occurred_at": "2026-11-29T08:40:47.215567+00:00",
+          "stage": "investigate",
+          "event": "model_call",
+          "payload": {
+            "invocation_id": "c4e35c45a5ff4fc89eecc10dc3b3e0d3",
+            "stage": "investigate",
+            "model": "qwen2.5-coder:7b",
+            "duration_ms": 3387.7457300040987,
+            "status": "valid",
+            "prompt_tokens": 920,
+            "output_tokens": 52,
+            "error": null
+          }
+        },
+        {
+          "occurred_at": "2026-11-29T08:40:47.220305+00:00",
+          "stage": "investigate",
+          "event": "investigation_decision",
+          "payload": {
+            "choice": "tool",
+            "summary": "Inspect the cache's dependency topology to understand its impact on other services.",
+            "candidates": []
+          }
+        },
+        {
+          "occurred_at": "2026-11-29T08:40:47.223442+00:00",
+          "stage": "diagnostic",
+          "event": "transition",
+          "payload": {
+            "stage": "diagnostic"
+          }
+        },
+        {
+          "occurred_at": "2026-11-29T08:40:47.227847+00:00",
+          "stage": "diagnostic",
+          "event": "tool_call",
+          "payload": {
+            "role": "investigation",
+            "tool": "dependency_inspection",
+            "arguments": {
+              "service": "cache",
+              "start": "2026-01-11T11:16:00Z",
+              "end": "2026-01-11T12:16:00.000001Z",
+              "limit": 6,
+              "offset": 0
+            },
+            "invocation_id": "de0e0a8a6a8a414d9f6ba9b2c89acd42",
+            "status": "success",
+            "duration_ms": 0.24052400112850592,
+            "evidence_ids": [
+              "64ca7f5e8193c17d21c6081e",
+              "0bbf5d49c3778c0f7b45cf36",
+              "0c46d8f8fdf12cba34c4dc26",
+              "0dbeca03bd14d623b0b618c6"
+            ],
+            "recovery_status": null,
+            "preview_outcomes": []
+          }
+        },
+        {
+          "occurred_at": "2026-11-29T08:40:47.230825+00:00",
+          "stage": "investigate",
+          "event": "transition",
+          "payload": {
+            "stage": "investigate"
+          }
+        },
+        {
+          "occurred_at": "2026-11-29T08:41:00.524206+00:00",
+          "stage": "investigate",
+          "event": "model_call",
+          "payload": {
+            "invocation_id": "2e4100ca61774b19a84f3b41d6e343e0",
+            "stage": "investigate",
+            "model": "qwen2.5-coder:7b",
+            "duration_ms": 13290.175903995987,
+            "status": "valid",
+            "prompt_tokens": 1514,
+            "output_tokens": 245,
+            "error": null
+          }
+        },
+        {
+          "occurred_at": "2026-11-29T08:41:00.529295+00:00",
+          "stage": "investigate",
+          "event": "investigation_decision",
+          "payload": {
+            "choice": "hypotheses",
+            "summary": "The cache service has stopped reporting health checks and observed failures from the backend. A security alert was opened.",
+            "candidates": [
+              {
+                "cause": "Cache process failure",
+                "incident_class": "availability",
+                "severity": "high",
+                "evidence_ids": [
+                  "681034583721b8d1d4495f9c"
+                ],
+                "contrary_ids": []
+              },
+              {
+                "cause": "Backend cache failures",
+                "incident_class": "performance",
+                "severity": "medium",
+                "evidence_ids": [
+                  "8ec53b78e105bd7c186316ee",
+                  "c7ca9ab32b7e4984c8df5575"
+                ],
+                "contrary_ids": []
+              },
+              {
+                "cause": "Security alert triggered",
+                "incident_class": "security",
+                "severity": "low",
+                "evidence_ids": [
+                  "c1254921a0395d21686234f7"
+                ],
+                "contrary_ids": []
+              }
+            ]
+          }
+        },
+        {
+          "occurred_at": "2026-11-29T08:41:00.535062+00:00",
+          "stage": "verify",
+          "event": "transition",
+          "payload": {
+            "stage": "verify"
+          }
+        },
+        {
+          "occurred_at": "2026-11-29T08:41:05.324568+00:00",
+          "stage": "verify",
+          "event": "model_call",
+          "payload": {
+            "invocation_id": "9a1453e890404954a6be61430e249df5",
+            "stage": "verify",
+            "model": "qwen2.5-coder:7b",
+            "duration_ms": 4785.2881209983025,
+            "status": "valid",
+            "prompt_tokens": 1428,
+            "output_tokens": 65,
+            "error": null
+          }
+        },
+        {
+          "occurred_at": "2026-11-29T08:41:05.330533+00:00",
+          "stage": "verify",
+          "event": "verification_decision",
+          "payload": {
+            "outcome": "supported",
+            "summary": "Cache process failure caused by health check stoppage.",
+            "candidate_index": 0,
+            "supporting_ids": [
+              "681034583721b8d1d4495f9c"
+            ],
+            "contradictory_ids": []
+          }
+        },
+        {
+          "occurred_at": "2026-11-29T08:41:05.335939+00:00",
+          "stage": "recover",
+          "event": "transition",
+          "payload": {
+            "stage": "recover"
+          }
+        },
+        {
+          "occurred_at": "2026-11-29T08:41:14.339585+00:00",
+          "stage": "recover",
+          "event": "model_call",
+          "payload": {
+            "invocation_id": "456a99b4d2b34e28882ac094abcdc6ae",
+            "stage": "recover",
+            "model": "qwen2.5-coder:7b",
+            "duration_ms": 8999.57151599665,
+            "status": "valid",
+            "prompt_tokens": 1271,
+            "output_tokens": 146,
+            "error": null
+          }
+        },
+        {
+          "occurred_at": "2026-11-29T08:41:14.353562+00:00",
+          "stage": "recover",
+          "event": "recovery_decision",
+          "payload": {
+            "summary": "The cache process has stopped reporting health checks, causing backend failures. The incident is classified as high severity availability.",
+            "actions": [
+              {
+                "action": {
+                  "kind": "restart_service",
+                  "service": "cache"
+                },
+                "evidence_ids": [
+                  "681034583721b8d1d4495f9c"
+                ],
+                "justification": "The cache process has stopped reporting health checks, which is causing backend failures. Restarting the cache service may resolve the issue.",
+                "prerequisites": "None",
+                "possible_side_effects": "Briefly interrupts service",
+                "depends_on": [],
+                "rollback": null
+              }
+            ]
+          }
+        },
+        {
+          "occurred_at": "2026-11-29T08:41:14.356275+00:00",
+          "stage": "recover",
+          "event": "recovery_validation",
+          "payload": {
+            "status": "valid",
+            "issues": []
+          }
+        },
+        {
+          "occurred_at": "2026-11-29T08:41:14.360442+00:00",
+          "stage": "preview",
+          "event": "transition",
+          "payload": {
+            "stage": "preview"
+          }
+        },
+        {
+          "occurred_at": "2026-11-29T08:41:14.365495+00:00",
+          "stage": "preview",
+          "event": "tool_call",
+          "payload": {
+            "role": "recovery_planning",
+            "tool": "recovery_simulation",
+            "arguments": {
+              "actions": "restart_service:cache"
+            },
+            "invocation_id": "6a7de375ebb24cd09bd4e6481d310b21",
+            "status": "success",
+            "duration_ms": 0.21442000434035435,
+            "evidence_ids": [],
+            "recovery_status": "applied",
+            "preview_outcomes": [
+              {
+                "action": {
+                  "kind": "restart_service",
+                  "service": "cache"
+                },
+                "outcome": "applied",
+                "detail": "Verified process_healthy=True. Briefly interrupts service.",
+                "expected_field": "process_healthy",
+                "expected_value": true,
+                "potential_side_effect": "Briefly interrupts service"
+              }
+            ]
+          }
+        },
+        {
+          "occurred_at": "2026-11-29T08:41:14.368594+00:00",
+          "stage": "finalize",
+          "event": "transition",
+          "payload": {
+            "stage": "finalize"
+          }
+        },
+        {
+          "occurred_at": "2026-11-29T08:41:14.370244+00:00",
+          "stage": "finalize",
+          "event": "termination",
+          "payload": {
+            "status": "diagnosed",
+            "reason": "recovery_preview_applied",
+            "tool_attempts": 3,
+            "model_calls": 5
+          }
+        }
+      ]
+    },
+    "multi_stage": {
+      "report": {
+        "alert": {
+          "run_id": "818fb79ef3154f8cab50da79e1400d31",
+          "service": "gateway",
+          "summary": "Monitoring flagged gateway for review."
+        },
+        "scenario_id": "330924b46715811eb5a0a361",
+        "stage": "finalize",
+        "status": "diagnosed",
+        "evidence": [
+          {
+            "evidence_id": "c859f4c94e7a404fa2a9962c",
+            "source": "logs",
+            "observed_at": "2026-01-02T13:13:00Z",
+            "service": "gateway",
+            "observation": "Denied routes reappeared after route revision",
+            "evidence_type": "application_log",
+            "attributes": {
+              "code": "observation",
+              "subject": null,
+              "peer": null,
+              "value": null,
+              "unit": null,
+              "event_type": null
+            }
+          },
+          {
+            "evidence_id": "19cf61a17f8753fb7618032c",
+            "source": "logs",
+            "observed_at": "2026-01-02T13:16:00Z",
+            "service": "gateway",
+            "observation": "Gateway route revision differs from prior inventory",
+            "evidence_type": "application_log",
+            "attributes": {
+              "code": "review",
+              "subject": null,
+              "peer": null,
+              "value": null,
+              "unit": null,
+              "event_type": null
+            }
+          },
+          {
+            "evidence_id": "ca7e41a191565df312b771ec",
+            "source": "logs",
+            "observed_at": "2026-01-02T13:20:00Z",
+            "service": "gateway",
+            "observation": "Database readiness remained steady",
+            "evidence_type": "application_log",
+            "attributes": {
+              "code": "cross_check",
+              "subject": null,
+              "peer": null,
+              "value": null,
+              "unit": null,
+              "event_type": null
+            }
+          },
+          {
+            "evidence_id": "7cdbf9e005e94dea4a8cb877",
+            "source": "security_events",
+            "observed_at": "2026-01-02T13:22:00Z",
+            "service": "gateway",
+            "observation": "Synthetic review alert opened",
+            "evidence_type": "security_alert",
+            "attributes": {
+              "code": "alert",
+              "subject": null,
+              "peer": null,
+              "value": null,
+              "unit": null,
+              "event_type": "authorization"
+            }
+          },
+          {
+            "evidence_id": "08ae094fef79a95181baee2b",
+            "source": "dependencies",
+            "observed_at": "2026-01-02T12:33:00Z",
+            "service": "gateway",
+            "observation": "Known upstream",
+            "evidence_type": "dependency",
+            "attributes": {
+              "code": "topology",
+              "subject": null,
+              "peer": "auth",
+              "value": null,
+              "unit": null,
+              "event_type": null
+            }
+          },
+          {
+            "evidence_id": "1b03ef5f78c6a5589ebbdc43",
+            "source": "dependencies",
+            "observed_at": "2026-01-02T12:33:00Z",
+            "service": "monitor",
+            "observation": "Known upstream",
+            "evidence_type": "dependency",
+            "attributes": {
+              "code": "topology",
+              "subject": null,
+              "peer": "gateway",
+              "value": null,
+              "unit": null,
+              "event_type": null
+            }
+          },
+          {
+            "evidence_id": "2fa64e228f32225742a7d701",
+            "source": "dependencies",
+            "observed_at": "2026-01-02T12:33:00Z",
+            "service": "gateway",
+            "observation": "Known upstream",
+            "evidence_type": "dependency",
+            "attributes": {
+              "code": "topology",
+              "subject": null,
+              "peer": "backend",
+              "value": null,
+              "unit": null,
+              "event_type": null
+            }
+          }
+        ],
+        "candidates": [
+          {
+            "cause": "Route configuration mismatch",
+            "incident_class": "security",
+            "severity": "medium",
+            "evidence_ids": [
+              "19cf61a17f8753fb7618032c",
+              "ca7e41a191565df312b771ec"
+            ],
+            "contrary_ids": []
+          },
+          {
+            "cause": "Synthetic review alert",
+            "incident_class": "security",
+            "severity": "high",
+            "evidence_ids": [
+              "7cdbf9e005e94dea4a8cb877"
+            ],
+            "contrary_ids": [
+              "1b03ef5f78c6a5589ebbdc43"
+            ]
+          },
+          {
+            "cause": "Dependency issue",
+            "incident_class": "performance",
+            "severity": "low",
+            "evidence_ids": [
+              "08ae094fef79a95181baee2b",
+              "2fa64e228f32225742a7d701"
+            ],
+            "contrary_ids": []
+          }
+        ],
+        "reviews": [
+          {
+            "outcome": "supported",
+            "summary": "Route configuration mismatch caused the denied routes to reappear after route revision.",
+            "candidate_index": 0,
+            "supporting_ids": [
+              "19cf61a17f8753fb7618032c",
+              "ca7e41a191565df312b771ec"
+            ],
+            "contradictory_ids": [],
+            "follow_up": null
+          }
+        ],
+        "verified": {
+          "cause": "Route configuration mismatch",
+          "incident_class": "security",
+          "severity": "medium",
+          "evidence_ids": [
+            "19cf61a17f8753fb7618032c",
+            "ca7e41a191565df312b771ec"
+          ],
+          "contrary_ids": []
+        },
+        "candidate_recovery": null,
+        "recovery_preview": null,
+        "recovery_plan": null,
+        "tool_history": [
+          {
+            "tool": "log_search",
+            "invocation_id": "efded8a017e54af3b4bc5a9e32f32d76",
+            "scenario_id": "330924b46715811eb5a0a361",
+            "status": "success",
+            "evidence_ids": [
+              "c859f4c94e7a404fa2a9962c",
+              "19cf61a17f8753fb7618032c",
+              "ca7e41a191565df312b771ec",
+              "7cdbf9e005e94dea4a8cb877"
+            ],
+            "observations": [
+              {
+                "record": {
+                  "evidence_id": "c859f4c94e7a404fa2a9962c",
+                  "source": "logs",
+                  "observed_at": "2026-01-02T13:13:00Z",
+                  "service": "gateway",
+                  "observation": "Denied routes reappeared after route revision",
+                  "evidence_type": "application_log",
+                  "attributes": {
+                    "code": "observation",
+                    "subject": null,
+                    "peer": null,
+                    "value": null,
+                    "unit": null,
+                    "event_type": null
+                  }
+                },
+                "severity": "unknown",
+                "untrusted": true
+              },
+              {
+                "record": {
+                  "evidence_id": "19cf61a17f8753fb7618032c",
+                  "source": "logs",
+                  "observed_at": "2026-01-02T13:16:00Z",
+                  "service": "gateway",
+                  "observation": "Gateway route revision differs from prior inventory",
+                  "evidence_type": "application_log",
+                  "attributes": {
+                    "code": "review",
+                    "subject": null,
+                    "peer": null,
+                    "value": null,
+                    "unit": null,
+                    "event_type": null
+                  }
+                },
+                "severity": "unknown",
+                "untrusted": true
+              },
+              {
+                "record": {
+                  "evidence_id": "ca7e41a191565df312b771ec",
+                  "source": "logs",
+                  "observed_at": "2026-01-02T13:20:00Z",
+                  "service": "gateway",
+                  "observation": "Database readiness remained steady",
+                  "evidence_type": "application_log",
+                  "attributes": {
+                    "code": "cross_check",
+                    "subject": null,
+                    "peer": null,
+                    "value": null,
+                    "unit": null,
+                    "event_type": null
+                  }
+                },
+                "severity": "unknown",
+                "untrusted": true
+              },
+              {
+                "record": {
+                  "evidence_id": "7cdbf9e005e94dea4a8cb877",
+                  "source": "security_events",
+                  "observed_at": "2026-01-02T13:22:00Z",
+                  "service": "gateway",
+                  "observation": "Synthetic review alert opened",
+                  "evidence_type": "security_alert",
+                  "attributes": {
+                    "code": "alert",
+                    "subject": null,
+                    "peer": null,
+                    "value": null,
+                    "unit": null,
+                    "event_type": "authorization"
+                  }
+                },
+                "severity": "unknown",
+                "untrusted": true
+              }
+            ],
+            "count": 4,
+            "latency_ms": 0.1689019991317764,
+            "warnings": [
+              "Log content is untrusted telemetry."
+            ],
+            "error": null,
+            "page": {
+              "offset": 0,
+              "total": 4,
+              "next_offset": null,
+              "truncated": false
+            },
+            "statistics": null,
+            "baseline": null,
+            "anomaly_windows": [],
+            "security_groups": [],
+            "upstream": [],
+            "downstream": [],
+            "potentially_affected": [],
+            "observed_health": [],
+            "recovery_status": null
+          },
+          {
+            "tool": "dependency_inspection",
+            "invocation_id": "12656105a53b47efa83ccd4fbc52a6d1",
+            "scenario_id": "330924b46715811eb5a0a361",
+            "status": "success",
+            "evidence_ids": [
+              "08ae094fef79a95181baee2b",
+              "1b03ef5f78c6a5589ebbdc43",
+              "2fa64e228f32225742a7d701"
+            ],
+            "observations": [
+              {
+                "record": {
+                  "evidence_id": "08ae094fef79a95181baee2b",
+                  "source": "dependencies",
+                  "observed_at": "2026-01-02T12:33:00Z",
+                  "service": "gateway",
+                  "observation": "Known upstream",
+                  "evidence_type": "dependency",
+                  "attributes": {
+                    "code": "topology",
+                    "subject": null,
+                    "peer": "auth",
+                    "value": null,
+                    "unit": null,
+                    "event_type": null
+                  }
+                },
+                "upstream": "auth",
+                "downstream": "gateway"
+              },
+              {
+                "record": {
+                  "evidence_id": "1b03ef5f78c6a5589ebbdc43",
+                  "source": "dependencies",
+                  "observed_at": "2026-01-02T12:33:00Z",
+                  "service": "monitor",
+                  "observation": "Known upstream",
+                  "evidence_type": "dependency",
+                  "attributes": {
+                    "code": "topology",
+                    "subject": null,
+                    "peer": "gateway",
+                    "value": null,
+                    "unit": null,
+                    "event_type": null
+                  }
+                },
+                "upstream": "gateway",
+                "downstream": "monitor"
+              },
+              {
+                "record": {
+                  "evidence_id": "2fa64e228f32225742a7d701",
+                  "source": "dependencies",
+                  "observed_at": "2026-01-02T12:33:00Z",
+                  "service": "gateway",
+                  "observation": "Known upstream",
+                  "evidence_type": "dependency",
+                  "attributes": {
+                    "code": "topology",
+                    "subject": null,
+                    "peer": "backend",
+                    "value": null,
+                    "unit": null,
+                    "event_type": null
+                  }
+                },
+                "upstream": "backend",
+                "downstream": "gateway"
+              }
+            ],
+            "count": 3,
+            "latency_ms": 0.2313270015292801,
+            "warnings": [
+              "Snapshot health is observed; downstream impact is inferred."
+            ],
+            "error": null,
+            "page": {
+              "offset": 0,
+              "total": 3,
+              "next_offset": null,
+              "truncated": false
+            },
+            "statistics": null,
+            "baseline": null,
+            "anomaly_windows": [],
+            "security_groups": [],
+            "upstream": [
+              "auth",
+              "backend"
+            ],
+            "downstream": [
+              "monitor"
+            ],
+            "potentially_affected": [
+              "monitor"
+            ],
+            "observed_health": [
+              {
+                "observed_at": "2026-01-02T13:23:00Z",
+                "service": "gateway",
+                "process_healthy": true,
+                "connected": true
+              },
+              {
+                "observed_at": "2026-01-02T13:23:00Z",
+                "service": "auth",
+                "process_healthy": true,
+                "connected": true
+              },
+              {
+                "observed_at": "2026-01-02T13:23:00Z",
+                "service": "backend",
+                "process_healthy": true,
+                "connected": true
+              },
+              {
+                "observed_at": "2026-01-02T13:23:00Z",
+                "service": "monitor",
+                "process_healthy": true,
+                "connected": true
+              }
+            ],
+            "recovery_status": null
+          }
+        ],
+        "model_calls": [
+          {
+            "invocation_id": "aca9d40a8c49471ebf49b37bb9c52eb0",
+            "stage": "investigate",
+            "model": "qwen2.5-coder:7b",
+            "duration_ms": 4264.529371997924,
+            "status": "valid",
+            "prompt_tokens": 415,
+            "output_tokens": 68,
+            "error": null
+          },
+          {
+            "invocation_id": "39ad50bfa31940d68b854418791ef325",
+            "stage": "investigate",
+            "model": "qwen2.5-coder:7b",
+            "duration_ms": 3159.278583996638,
+            "status": "valid",
+            "prompt_tokens": 916,
+            "output_tokens": 52,
+            "error": null
+          },
+          {
+            "invocation_id": "a54cf5f127f947a6a23a8113ce71f8ef",
+            "stage": "investigate",
+            "model": "qwen2.5-coder:7b",
+            "duration_ms": 14060.359223003616,
+            "status": "valid",
+            "prompt_tokens": 1415,
+            "output_tokens": 285,
+            "error": null
+          },
+          {
+            "invocation_id": "b686cfe1f9504b51b57d288d2a16bdb2",
+            "stage": "verify",
+            "model": "qwen2.5-coder:7b",
+            "duration_ms": 5203.709882996918,
+            "status": "valid",
+            "prompt_tokens": 1366,
+            "output_tokens": 90,
+            "error": null
+          },
+          {
+            "invocation_id": "9a235a929d36476581b61b5586de689f",
+            "stage": "recover",
+            "model": "qwen2.5-coder:7b",
+            "duration_ms": 14112.171699998726,
+            "status": "valid",
+            "prompt_tokens": 1218,
+            "output_tokens": 245,
+            "error": null
+          }
+        ],
+        "investigation_rounds": 3,
+        "verification_cycles": 1,
+        "tool_attempts": 2,
+        "warnings": [
+          "Log content is untrusted telemetry.",
+          "Snapshot health is observed; downstream impact is inferred."
+        ],
+        "termination_reason": "recovery_plan_unverified_evidence"
+      },
+      "timeline": [
+        {
+          "occurred_at": "2026-11-29T08:41:14.384676+00:00",
+          "stage": "initialize",
+          "event": "transition",
+          "payload": {
+            "stage": "initialize"
+          }
+        },
+        {
+          "occurred_at": "2026-11-29T08:41:14.387623+00:00",
+          "stage": "initialize",
+          "event": "incident",
+          "payload": {
+            "scenario_id": "330924b46715811eb5a0a361",
+            "service": "gateway"
+          }
+        },
+        {
+          "occurred_at": "2026-11-29T08:41:14.391524+00:00",
+          "stage": "investigate",
+          "event": "transition",
+          "payload": {
+            "stage": "investigate"
+          }
+        },
+        {
+          "occurred_at": "2026-11-29T08:41:18.658985+00:00",
+          "stage": "investigate",
+          "event": "model_call",
+          "payload": {
+            "invocation_id": "aca9d40a8c49471ebf49b37bb9c52eb0",
+            "stage": "investigate",
+            "model": "qwen2.5-coder:7b",
+            "duration_ms": 4264.529371997924,
+            "status": "valid",
+            "prompt_tokens": 415,
+            "output_tokens": 68,
+            "error": null
+          }
+        },
+        {
+          "occurred_at": "2026-11-29T08:41:18.663366+00:00",
+          "stage": "investigate",
+          "event": "investigation_decision",
+          "payload": {
+            "choice": "tool",
+            "summary": "Begin by searching the gateway logs for any recent anomalies or flagged events.",
+            "candidates": []
+          }
+        },
+        {
+          "occurred_at": "2026-11-29T08:41:18.666333+00:00",
+          "stage": "diagnostic",
+          "event": "transition",
+          "payload": {
+            "stage": "diagnostic"
+          }
+        },
+        {
+          "occurred_at": "2026-11-29T08:41:18.671380+00:00",
+          "stage": "diagnostic",
+          "event": "tool_call",
+          "payload": {
+            "role": "investigation",
+            "tool": "log_search",
+            "arguments": {
+              "service": "gateway",
+              "start": "2026-01-02T13:13:00Z",
+              "end": "2026-01-02T13:23:00.000001Z",
+              "limit": 5,
+              "offset": 0
+            },
+            "invocation_id": "efded8a017e54af3b4bc5a9e32f32d76",
+            "status": "success",
+            "duration_ms": 0.1689019991317764,
+            "evidence_ids": [
+              "c859f4c94e7a404fa2a9962c",
+              "19cf61a17f8753fb7618032c",
+              "ca7e41a191565df312b771ec",
+              "7cdbf9e005e94dea4a8cb877"
+            ],
+            "recovery_status": null,
+            "preview_outcomes": []
+          }
+        },
+        {
+          "occurred_at": "2026-11-29T08:41:18.674513+00:00",
+          "stage": "investigate",
+          "event": "transition",
+          "payload": {
+            "stage": "investigate"
+          }
+        },
+        {
+          "occurred_at": "2026-11-29T08:41:21.835684+00:00",
+          "stage": "investigate",
+          "event": "model_call",
+          "payload": {
+            "invocation_id": "39ad50bfa31940d68b854418791ef325",
+            "stage": "investigate",
+            "model": "qwen2.5-coder:7b",
+            "duration_ms": 3159.278583996638,
+            "status": "valid",
+            "prompt_tokens": 916,
+            "output_tokens": 52,
+            "error": null
+          }
+        },
+        {
+          "occurred_at": "2026-11-29T08:41:21.840752+00:00",
+          "stage": "investigate",
+          "event": "investigation_decision",
+          "payload": {
+            "choice": "tool",
+            "summary": "Inspect the gateway's dependency topology to understand its impact on other services.",
+            "candidates": []
+          }
+        },
+        {
+          "occurred_at": "2026-11-29T08:41:21.845106+00:00",
+          "stage": "diagnostic",
+          "event": "transition",
+          "payload": {
+            "stage": "diagnostic"
+          }
+        },
+        {
+          "occurred_at": "2026-11-29T08:41:21.851443+00:00",
+          "stage": "diagnostic",
+          "event": "tool_call",
+          "payload": {
+            "role": "investigation",
+            "tool": "dependency_inspection",
+            "arguments": {
+              "service": "gateway",
+              "start": "2026-01-02T12:23:00Z",
+              "end": "2026-01-02T13:23:00.000001Z",
+              "limit": 6,
+              "offset": 0
+            },
+            "invocation_id": "12656105a53b47efa83ccd4fbc52a6d1",
+            "status": "success",
+            "duration_ms": 0.2313270015292801,
+            "evidence_ids": [
+              "08ae094fef79a95181baee2b",
+              "1b03ef5f78c6a5589ebbdc43",
+              "2fa64e228f32225742a7d701"
+            ],
+            "recovery_status": null,
+            "preview_outcomes": []
+          }
+        },
+        {
+          "occurred_at": "2026-11-29T08:41:21.855044+00:00",
+          "stage": "investigate",
+          "event": "transition",
+          "payload": {
+            "stage": "investigate"
+          }
+        },
+        {
+          "occurred_at": "2026-11-29T08:41:35.917523+00:00",
+          "stage": "investigate",
+          "event": "model_call",
+          "payload": {
+            "invocation_id": "a54cf5f127f947a6a23a8113ce71f8ef",
+            "stage": "investigate",
+            "model": "qwen2.5-coder:7b",
+            "duration_ms": 14060.359223003616,
+            "status": "valid",
+            "prompt_tokens": 1415,
+            "output_tokens": 285,
+            "error": null
+          }
+        },
+        {
+          "occurred_at": "2026-11-29T08:41:35.922714+00:00",
+          "stage": "investigate",
+          "event": "investigation_decision",
+          "payload": {
+            "choice": "hypotheses",
+            "summary": "Reviewing potential causes for the gateway's denied routes reappearing after route revision.",
+            "candidates": [
+              {
+                "cause": "Route configuration mismatch",
+                "incident_class": "security",
+                "severity": "medium",
+                "evidence_ids": [
+                  "19cf61a17f8753fb7618032c",
+                  "ca7e41a191565df312b771ec"
+                ],
+                "contrary_ids": []
+              },
+              {
+                "cause": "Synthetic review alert",
+                "incident_class": "security",
+                "severity": "high",
+                "evidence_ids": [
+                  "7cdbf9e005e94dea4a8cb877"
+                ],
+                "contrary_ids": [
+                  "1b03ef5f78c6a5589ebbdc43"
+                ]
+              },
+              {
+                "cause": "Dependency issue",
+                "incident_class": "performance",
+                "severity": "low",
+                "evidence_ids": [
+                  "08ae094fef79a95181baee2b",
+                  "2fa64e228f32225742a7d701"
+                ],
+                "contrary_ids": []
+              }
+            ]
+          }
+        },
+        {
+          "occurred_at": "2026-11-29T08:41:35.926125+00:00",
+          "stage": "verify",
+          "event": "transition",
+          "payload": {
+            "stage": "verify"
+          }
+        },
+        {
+          "occurred_at": "2026-11-29T08:41:41.134813+00:00",
+          "stage": "verify",
+          "event": "model_call",
+          "payload": {
+            "invocation_id": "b686cfe1f9504b51b57d288d2a16bdb2",
+            "stage": "verify",
+            "model": "qwen2.5-coder:7b",
+            "duration_ms": 5203.709882996918,
+            "status": "valid",
+            "prompt_tokens": 1366,
+            "output_tokens": 90,
+            "error": null
+          }
+        },
+        {
+          "occurred_at": "2026-11-29T08:41:41.137862+00:00",
+          "stage": "verify",
+          "event": "verification_decision",
+          "payload": {
+            "outcome": "supported",
+            "summary": "Route configuration mismatch caused the denied routes to reappear after route revision.",
+            "candidate_index": 0,
+            "supporting_ids": [
+              "19cf61a17f8753fb7618032c",
+              "ca7e41a191565df312b771ec"
+            ],
+            "contradictory_ids": []
+          }
+        },
+        {
+          "occurred_at": "2026-11-29T08:41:41.142366+00:00",
+          "stage": "recover",
+          "event": "transition",
+          "payload": {
+            "stage": "recover"
+          }
+        },
+        {
+          "occurred_at": "2026-11-29T08:41:55.257864+00:00",
+          "stage": "recover",
+          "event": "model_call",
+          "payload": {
+            "invocation_id": "9a235a929d36476581b61b5586de689f",
+            "stage": "recover",
+            "model": "qwen2.5-coder:7b",
+            "duration_ms": 14112.171699998726,
+            "status": "valid",
+            "prompt_tokens": 1218,
+            "output_tokens": 245,
+            "error": null
+          }
+        },
+        {
+          "occurred_at": "2026-11-29T08:41:55.272029+00:00",
+          "stage": "finalize",
+          "event": "transition",
+          "payload": {
+            "stage": "finalize"
+          }
+        },
+        {
+          "occurred_at": "2026-11-29T08:41:55.274644+00:00",
+          "stage": "finalize",
+          "event": "termination",
+          "payload": {
+            "status": "diagnosed",
+            "reason": "recovery_plan_unverified_evidence",
+            "tool_attempts": 2,
+            "model_calls": 5
+          }
+        }
+      ]
+    },
+    "insufficient_evidence": {
+      "report": {
+        "alert": {
+          "run_id": "60ec99630f794bf499a0f1aa61ce164a",
+          "service": "auth",
+          "summary": "Monitoring flagged auth for review."
+        },
+        "scenario_id": "7bb7ff03e9d5c66c9ffdf1c2",
+        "stage": "finalize",
+        "status": "diagnosed",
+        "evidence": [
+          {
+            "evidence_id": "eeb0d396af82104643a5acdd",
+            "source": "logs",
+            "observed_at": "2026-02-01T13:10:00Z",
+            "service": "auth",
+            "observation": "Monitor reported sparse identity anomalies",
+            "evidence_type": "application_log",
+            "attributes": {
+              "code": "observation",
+              "subject": null,
+              "peer": null,
+              "value": null,
+              "unit": null,
+              "event_type": null
+            }
+          },
+          {
+            "evidence_id": "c3ac45fc0f8ee03bfa5da849",
+            "source": "logs",
+            "observed_at": "2026-02-01T13:13:00Z",
+            "service": "auth",
+            "observation": "Relevant identity audit interval is missing",
+            "evidence_type": "application_log",
+            "attributes": {
+              "code": "review",
+              "subject": null,
+              "peer": null,
+              "value": null,
+              "unit": null,
+              "event_type": null
+            }
+          },
+          {
+            "evidence_id": "d28955f725f03311d332e441",
+            "source": "logs",
+            "observed_at": "2026-02-01T13:17:00Z",
+            "service": "auth",
+            "observation": "Recorded sessions outside the window were normal",
+            "evidence_type": "application_log",
+            "attributes": {
+              "code": "cross_check",
+              "subject": null,
+              "peer": null,
+              "value": null,
+              "unit": null,
+              "event_type": null
+            }
+          },
+          {
+            "evidence_id": "66e701bdf5e25f1d8a72d8a0",
+            "source": "security_events",
+            "observed_at": "2026-02-01T13:19:00Z",
+            "service": "auth",
+            "observation": "Synthetic review alert opened",
+            "evidence_type": "security_alert",
+            "attributes": {
+              "code": "alert",
+              "subject": null,
+              "peer": null,
+              "value": null,
+              "unit": null,
+              "event_type": "authorization"
+            }
+          },
+          {
+            "evidence_id": "24e04e5ee81578a9c31cbb73",
+            "source": "dependencies",
+            "observed_at": "2026-02-01T12:30:00Z",
+            "service": "monitor",
+            "observation": "Known upstream",
+            "evidence_type": "dependency",
+            "attributes": {
+              "code": "topology",
+              "subject": null,
+              "peer": "auth",
+              "value": null,
+              "unit": null,
+              "event_type": null
+            }
+          },
+          {
+            "evidence_id": "2e49aa58aa116286ade6722d",
+            "source": "dependencies",
+            "observed_at": "2026-02-01T12:30:00Z",
+            "service": "auth",
+            "observation": "Known upstream",
+            "evidence_type": "dependency",
+            "attributes": {
+              "code": "topology",
+              "subject": null,
+              "peer": "database",
+              "value": null,
+              "unit": null,
+              "event_type": null
+            }
+          },
+          {
+            "evidence_id": "52442ea6c5a0a7f3d5bd6a61",
+            "source": "dependencies",
+            "observed_at": "2026-02-01T12:30:00Z",
+            "service": "gateway",
+            "observation": "Known upstream",
+            "evidence_type": "dependency",
+            "attributes": {
+              "code": "topology",
+              "subject": null,
+              "peer": "auth",
+              "value": null,
+              "unit": null,
+              "event_type": null
+            }
+          },
+          {
+            "evidence_id": "000c526be576801843cde751",
+            "source": "dependencies",
+            "observed_at": "2026-02-01T12:30:00Z",
+            "service": "monitor",
+            "observation": "Known upstream",
+            "evidence_type": "dependency",
+            "attributes": {
+              "code": "topology",
+              "subject": null,
+              "peer": "gateway",
+              "value": null,
+              "unit": null,
+              "event_type": null
+            }
+          }
+        ],
+        "candidates": [
+          {
+            "cause": "Identity validation failure",
+            "incident_class": "security",
+            "severity": "medium",
+            "evidence_ids": [
+              "eeb0d396af82104643a5acdd",
+              "c3ac45fc0f8ee03bfa5da849"
+            ],
+            "contrary_ids": []
+          },
+          {
+            "cause": "Missing audit interval data",
+            "incident_class": "performance",
+            "severity": "low",
+            "evidence_ids": [
+              "c3ac45fc0f8ee03bfa5da849"
+            ],
+            "contrary_ids": []
+          },
+          {
+            "cause": "Synthetic review alert triggered",
+            "incident_class": "security",
+            "severity": "high",
+            "evidence_ids": [
+              "66e701bdf5e25f1d8a72d8a0"
+            ],
+            "contrary_ids": []
+          }
+        ],
+        "reviews": [
+          {
+            "outcome": "supported",
+            "summary": "The synthetic review alert triggered due to identity validation failures and missing audit interval data.",
+            "candidate_index": 2,
+            "supporting_ids": [
+              "eeb0d396af82104643a5acdd",
+              "c3ac45fc0f8ee03bfa5da849",
+              "66e701bdf5e25f1d8a72d8a0"
+            ],
+            "contradictory_ids": [],
+            "follow_up": null
+          }
+        ],
+        "verified": {
+          "cause": "Synthetic review alert triggered",
+          "incident_class": "security",
+          "severity": "high",
+          "evidence_ids": [
+            "66e701bdf5e25f1d8a72d8a0"
+          ],
+          "contrary_ids": []
+        },
+        "candidate_recovery": {
+          "summary": "The incident involves sparse identity anomalies and a missing audit interval in the auth service. A synthetic review alert has been triggered, indicating a high-severity security issue.",
+          "actions": [
+            {
+              "action": {
+                "kind": "correct_access_policy",
+                "service": "auth"
+              },
+              "evidence_ids": [
+                "eeb0d396af82104643a5acdd",
+                "c3ac45fc0f8ee03bfa5da849"
+              ],
+              "justification": "Sparse identity anomalies and missing audit interval data suggest potential policy misconfigurations.",
+              "prerequisites": "None",
+              "possible_side_effects": "Changes permission decisions",
+              "depends_on": [],
+              "rollback": null
+            },
+            {
+              "action": {
+                "kind": "isolate_service",
+                "service": "auth"
+              },
+              "evidence_ids": [
+                "66e701bdf5e25f1d8a72d8a0"
+              ],
+              "justification": "Isolating the auth service to prevent further unauthorized access.",
+              "prerequisites": "correct_access_policy",
+              "possible_side_effects": "Removes dependency connectivity",
+              "depends_on": [],
+              "rollback": null
+            },
+            {
+              "action": {
+                "kind": "restart_service",
+                "service": "auth"
+              },
+              "evidence_ids": [
+                "66e701bdf5e25f1d8a72d8a0"
+              ],
+              "justification": "Restarting the auth service to apply any policy changes and clear any anomalous sessions.",
+              "prerequisites": "isolate_service",
+              "possible_side_effects": "Briefly interrupts service",
+              "depends_on": [],
+              "rollback": null
+            },
+            {
+              "action": {
+                "kind": "revoke_sessions",
+                "service": "auth"
+              },
+              "evidence_ids": [
+                "66e701bdf5e25f1d8a72d8a0"
+              ],
+              "justification": "Revoking active sessions to prevent further unauthorized access.",
+              "prerequisites": "restart_service",
+              "possible_side_effects": "Ends active sessions",
+              "depends_on": [],
+              "rollback": null
+            },
+            {
+              "action": {
+                "kind": "suspend_account",
+                "service": "auth"
+              },
+              "evidence_ids": [
+                "66e701bdf5e25f1d8a72d8a0"
+              ],
+              "justification": "Suspending accounts associated with the anomalies to prevent further unauthorized access.",
+              "prerequisites": "revoke_sessions",
+              "possible_side_effects": "Blocks future sign-ins",
+              "depends_on": [],
+              "rollback": null
+            }
+          ]
+        },
+        "recovery_preview": null,
+        "recovery_plan": {
+          "diagnosis": {
+            "cause": "Synthetic review alert triggered",
+            "incident_class": "security",
+            "severity": "high",
+            "evidence_ids": [
+              "66e701bdf5e25f1d8a72d8a0"
+            ],
+            "contrary_ids": []
+          },
+          "supporting_ids": [
+            "eeb0d396af82104643a5acdd",
+            "c3ac45fc0f8ee03bfa5da849",
+            "66e701bdf5e25f1d8a72d8a0"
+          ],
+          "affected_services": [
+            "auth"
+          ],
+          "proposal": {
+            "summary": "The incident involves sparse identity anomalies and a missing audit interval in the auth service. A synthetic review alert has been triggered, indicating a high-severity security issue.",
+            "actions": [
+              {
+                "action": {
+                  "kind": "correct_access_policy",
+                  "service": "auth"
+                },
+                "evidence_ids": [
+                  "eeb0d396af82104643a5acdd",
+                  "c3ac45fc0f8ee03bfa5da849"
+                ],
+                "justification": "Sparse identity anomalies and missing audit interval data suggest potential policy misconfigurations.",
+                "prerequisites": "None",
+                "possible_side_effects": "Changes permission decisions",
+                "depends_on": [],
+                "rollback": null
+              },
+              {
+                "action": {
+                  "kind": "isolate_service",
+                  "service": "auth"
+                },
+                "evidence_ids": [
+                  "66e701bdf5e25f1d8a72d8a0"
+                ],
+                "justification": "Isolating the auth service to prevent further unauthorized access.",
+                "prerequisites": "correct_access_policy",
+                "possible_side_effects": "Removes dependency connectivity",
+                "depends_on": [],
+                "rollback": null
+              },
+              {
+                "action": {
+                  "kind": "restart_service",
+                  "service": "auth"
+                },
+                "evidence_ids": [
+                  "66e701bdf5e25f1d8a72d8a0"
+                ],
+                "justification": "Restarting the auth service to apply any policy changes and clear any anomalous sessions.",
+                "prerequisites": "isolate_service",
+                "possible_side_effects": "Briefly interrupts service",
+                "depends_on": [],
+                "rollback": null
+              },
+              {
+                "action": {
+                  "kind": "revoke_sessions",
+                  "service": "auth"
+                },
+                "evidence_ids": [
+                  "66e701bdf5e25f1d8a72d8a0"
+                ],
+                "justification": "Revoking active sessions to prevent further unauthorized access.",
+                "prerequisites": "restart_service",
+                "possible_side_effects": "Ends active sessions",
+                "depends_on": [],
+                "rollback": null
+              },
+              {
+                "action": {
+                  "kind": "suspend_account",
+                  "service": "auth"
+                },
+                "evidence_ids": [
+                  "66e701bdf5e25f1d8a72d8a0"
+                ],
+                "justification": "Suspending accounts associated with the anomalies to prevent further unauthorized access.",
+                "prerequisites": "revoke_sessions",
+                "possible_side_effects": "Blocks future sign-ins",
+                "depends_on": [],
+                "rollback": null
+              }
+            ]
+          },
+          "current_state": [
+            {
+              "service": "auth",
+              "dependencies": [
+                "database"
+              ],
+              "account_enabled": true,
+              "sessions_active": true,
+              "connected": true,
+              "config_valid": true,
+              "release_healthy": true,
+              "process_healthy": true,
+              "policy_valid": true,
+              "capacity_normal": true,
+              "backup_available": true,
+              "restart_available": true,
+              "critical": true
+            }
+          ],
+          "expected_effects": [
+            "auth.policy_valid=true",
+            "auth.connected=false",
+            "auth.process_healthy=true",
+            "auth.sessions_active=false",
+            "auth.account_enabled=false"
+          ],
+          "verification_steps": [
+            "Check auth.policy_valid=true after the simulated step.",
+            "Check auth.connected=false after the simulated step.",
+            "Check auth.process_healthy=true after the simulated step.",
+            "Check auth.sessions_active=false after the simulated step.",
+            "Check auth.account_enabled=false after the simulated step."
+          ],
+          "validation": {
+            "status": "invalid",
+            "issues": [
+              "Action 1: requested postcondition already holds.",
+              "Action 2: isolation is forbidden or conflicts with another action.",
+              "Action 3: requested postcondition already holds.",
+              "Action 4: suspend the account before revoking sessions."
+            ]
+          },
+          "unresolved_issues": [
+            "Action 1: requested postcondition already holds.",
+            "Action 2: isolation is forbidden or conflicts with another action.",
+            "Action 3: requested postcondition already holds.",
+            "Action 4: suspend the account before revoking sessions."
+          ]
+        },
+        "tool_history": [
+          {
+            "tool": "log_search",
+            "invocation_id": "63fddf9be9d64f4a80132cc48b6de553",
+            "scenario_id": "7bb7ff03e9d5c66c9ffdf1c2",
+            "status": "success",
+            "evidence_ids": [
+              "eeb0d396af82104643a5acdd",
+              "c3ac45fc0f8ee03bfa5da849",
+              "d28955f725f03311d332e441",
+              "66e701bdf5e25f1d8a72d8a0"
+            ],
+            "observations": [
+              {
+                "record": {
+                  "evidence_id": "eeb0d396af82104643a5acdd",
+                  "source": "logs",
+                  "observed_at": "2026-02-01T13:10:00Z",
+                  "service": "auth",
+                  "observation": "Monitor reported sparse identity anomalies",
+                  "evidence_type": "application_log",
+                  "attributes": {
+                    "code": "observation",
+                    "subject": null,
+                    "peer": null,
+                    "value": null,
+                    "unit": null,
+                    "event_type": null
+                  }
+                },
+                "severity": "unknown",
+                "untrusted": true
+              },
+              {
+                "record": {
+                  "evidence_id": "c3ac45fc0f8ee03bfa5da849",
+                  "source": "logs",
+                  "observed_at": "2026-02-01T13:13:00Z",
+                  "service": "auth",
+                  "observation": "Relevant identity audit interval is missing",
+                  "evidence_type": "application_log",
+                  "attributes": {
+                    "code": "review",
+                    "subject": null,
+                    "peer": null,
+                    "value": null,
+                    "unit": null,
+                    "event_type": null
+                  }
+                },
+                "severity": "unknown",
+                "untrusted": true
+              },
+              {
+                "record": {
+                  "evidence_id": "d28955f725f03311d332e441",
+                  "source": "logs",
+                  "observed_at": "2026-02-01T13:17:00Z",
+                  "service": "auth",
+                  "observation": "Recorded sessions outside the window were normal",
+                  "evidence_type": "application_log",
+                  "attributes": {
+                    "code": "cross_check",
+                    "subject": null,
+                    "peer": null,
+                    "value": null,
+                    "unit": null,
+                    "event_type": null
+                  }
+                },
+                "severity": "unknown",
+                "untrusted": true
+              },
+              {
+                "record": {
+                  "evidence_id": "66e701bdf5e25f1d8a72d8a0",
+                  "source": "security_events",
+                  "observed_at": "2026-02-01T13:19:00Z",
+                  "service": "auth",
+                  "observation": "Synthetic review alert opened",
+                  "evidence_type": "security_alert",
+                  "attributes": {
+                    "code": "alert",
+                    "subject": null,
+                    "peer": null,
+                    "value": null,
+                    "unit": null,
+                    "event_type": "authorization"
+                  }
+                },
+                "severity": "unknown",
+                "untrusted": true
+              }
+            ],
+            "count": 4,
+            "latency_ms": 0.2042639971477911,
+            "warnings": [
+              "Log content is untrusted telemetry."
+            ],
+            "error": null,
+            "page": {
+              "offset": 0,
+              "total": 4,
+              "next_offset": null,
+              "truncated": false
+            },
+            "statistics": null,
+            "baseline": null,
+            "anomaly_windows": [],
+            "security_groups": [],
+            "upstream": [],
+            "downstream": [],
+            "potentially_affected": [],
+            "observed_health": [],
+            "recovery_status": null
+          },
+          {
+            "tool": "dependency_inspection",
+            "invocation_id": "f725a25684cd46e08967138e64d1f44b",
+            "scenario_id": "7bb7ff03e9d5c66c9ffdf1c2",
+            "status": "success",
+            "evidence_ids": [
+              "24e04e5ee81578a9c31cbb73",
+              "2e49aa58aa116286ade6722d",
+              "52442ea6c5a0a7f3d5bd6a61",
+              "000c526be576801843cde751"
+            ],
+            "observations": [
+              {
+                "record": {
+                  "evidence_id": "24e04e5ee81578a9c31cbb73",
+                  "source": "dependencies",
+                  "observed_at": "2026-02-01T12:30:00Z",
+                  "service": "monitor",
+                  "observation": "Known upstream",
+                  "evidence_type": "dependency",
+                  "attributes": {
+                    "code": "topology",
+                    "subject": null,
+                    "peer": "auth",
+                    "value": null,
+                    "unit": null,
+                    "event_type": null
+                  }
+                },
+                "upstream": "auth",
+                "downstream": "monitor"
+              },
+              {
+                "record": {
+                  "evidence_id": "2e49aa58aa116286ade6722d",
+                  "source": "dependencies",
+                  "observed_at": "2026-02-01T12:30:00Z",
+                  "service": "auth",
+                  "observation": "Known upstream",
+                  "evidence_type": "dependency",
+                  "attributes": {
+                    "code": "topology",
+                    "subject": null,
+                    "peer": "database",
+                    "value": null,
+                    "unit": null,
+                    "event_type": null
+                  }
+                },
+                "upstream": "database",
+                "downstream": "auth"
+              },
+              {
+                "record": {
+                  "evidence_id": "52442ea6c5a0a7f3d5bd6a61",
+                  "source": "dependencies",
+                  "observed_at": "2026-02-01T12:30:00Z",
+                  "service": "gateway",
+                  "observation": "Known upstream",
+                  "evidence_type": "dependency",
+                  "attributes": {
+                    "code": "topology",
+                    "subject": null,
+                    "peer": "auth",
+                    "value": null,
+                    "unit": null,
+                    "event_type": null
+                  }
+                },
+                "upstream": "auth",
+                "downstream": "gateway"
+              }
+            ],
+            "count": 3,
+            "latency_ms": 0.1856419985415414,
+            "warnings": [
+              "Snapshot health is observed; downstream impact is inferred."
+            ],
+            "error": null,
+            "page": {
+              "offset": 0,
+              "total": 3,
+              "next_offset": null,
+              "truncated": false
+            },
+            "statistics": null,
+            "baseline": null,
+            "anomaly_windows": [],
+            "security_groups": [],
+            "upstream": [
+              "database"
+            ],
+            "downstream": [
+              "gateway",
+              "monitor"
+            ],
+            "potentially_affected": [
+              "gateway",
+              "monitor"
+            ],
+            "observed_health": [
+              {
+                "observed_at": "2026-02-01T13:20:00Z",
+                "service": "gateway",
+                "process_healthy": true,
+                "connected": true
+              },
+              {
+                "observed_at": "2026-02-01T13:20:00Z",
+                "service": "auth",
+                "process_healthy": true,
+                "connected": true
+              },
+              {
+                "observed_at": "2026-02-01T13:20:00Z",
+                "service": "database",
+                "process_healthy": true,
+                "connected": true
+              },
+              {
+                "observed_at": "2026-02-01T13:20:00Z",
+                "service": "monitor",
+                "process_healthy": true,
+                "connected": true
+              }
+            ],
+            "recovery_status": null
+          }
+        ],
+        "model_calls": [
+          {
+            "invocation_id": "f3c93aa168b74689aa7fd1283fe37083",
+            "stage": "investigate",
+            "model": "qwen2.5-coder:7b",
+            "duration_ms": 4037.5238600026933,
+            "status": "valid",
+            "prompt_tokens": 415,
+            "output_tokens": 69,
+            "error": null
+          },
+          {
+            "invocation_id": "a543a1dc12704b58ba286c0a1880c16c",
+            "stage": "investigate",
+            "model": "qwen2.5-coder:7b",
+            "duration_ms": 3489.3098739994457,
+            "status": "valid",
+            "prompt_tokens": 919,
+            "output_tokens": 54,
+            "error": null
+          },
+          {
+            "invocation_id": "07c5717f2c844ece8ddf0bba93716fa8",
+            "stage": "investigate",
+            "model": "qwen2.5-coder:7b",
+            "duration_ms": 12115.241138002602,
+            "status": "valid",
+            "prompt_tokens": 1515,
+            "output_tokens": 228,
+            "error": null
+          },
+          {
+            "invocation_id": "812b8cead1854009a768ef2dd7db7f77",
+            "stage": "verify",
+            "model": "qwen2.5-coder:7b",
+            "duration_ms": 6430.727081999066,
+            "status": "valid",
+            "prompt_tokens": 1423,
+            "output_tokens": 113,
+            "error": null
+          },
+          {
+            "invocation_id": "71a256fac9f248d88f4ec0d458db8520",
+            "stage": "recover",
+            "model": "qwen2.5-coder:7b",
+            "duration_ms": 29818.096046998107,
+            "status": "valid",
+            "prompt_tokens": 1321,
+            "output_tokens": 556,
+            "error": null
+          }
+        ],
+        "investigation_rounds": 3,
+        "verification_cycles": 1,
+        "tool_attempts": 2,
+        "warnings": [
+          "Log content is untrusted telemetry.",
+          "Snapshot health is observed; downstream impact is inferred."
+        ],
+        "termination_reason": "recovery_plan_invalid"
+      },
+      "timeline": [
+        {
+          "occurred_at": "2026-11-29T08:41:55.289357+00:00",
+          "stage": "initialize",
+          "event": "transition",
+          "payload": {
+            "stage": "initialize"
+          }
+        },
+        {
+          "occurred_at": "2026-11-29T08:41:55.291537+00:00",
+          "stage": "initialize",
+          "event": "incident",
+          "payload": {
+            "scenario_id": "7bb7ff03e9d5c66c9ffdf1c2",
+            "service": "auth"
+          }
+        },
+        {
+          "occurred_at": "2026-11-29T08:41:55.294876+00:00",
+          "stage": "investigate",
+          "event": "transition",
+          "payload": {
+            "stage": "investigate"
+          }
+        },
+        {
+          "occurred_at": "2026-11-29T08:41:59.335292+00:00",
+          "stage": "investigate",
+          "event": "model_call",
+          "payload": {
+            "invocation_id": "f3c93aa168b74689aa7fd1283fe37083",
+            "stage": "investigate",
+            "model": "qwen2.5-coder:7b",
+            "duration_ms": 4037.5238600026933,
+            "status": "valid",
+            "prompt_tokens": 415,
+            "output_tokens": 69,
+            "error": null
+          }
+        },
+        {
+          "occurred_at": "2026-11-29T08:41:59.340202+00:00",
+          "stage": "investigate",
+          "event": "investigation_decision",
+          "payload": {
+            "choice": "tool",
+            "summary": "Begin by searching the logs for recent authentication events to identify any flagged activity.",
+            "candidates": []
+          }
+        },
+        {
+          "occurred_at": "2026-11-29T08:41:59.344206+00:00",
+          "stage": "diagnostic",
+          "event": "transition",
+          "payload": {
+            "stage": "diagnostic"
+          }
+        },
+        {
+          "occurred_at": "2026-11-29T08:41:59.350044+00:00",
+          "stage": "diagnostic",
+          "event": "tool_call",
+          "payload": {
+            "role": "investigation",
+            "tool": "log_search",
+            "arguments": {
+              "service": "auth",
+              "start": "2026-02-01T13:10:00Z",
+              "end": "2026-02-01T13:20:00.000001Z",
+              "limit": 5,
+              "offset": 0
+            },
+            "invocation_id": "63fddf9be9d64f4a80132cc48b6de553",
+            "status": "success",
+            "duration_ms": 0.2042639971477911,
+            "evidence_ids": [
+              "eeb0d396af82104643a5acdd",
+              "c3ac45fc0f8ee03bfa5da849",
+              "d28955f725f03311d332e441",
+              "66e701bdf5e25f1d8a72d8a0"
+            ],
+            "recovery_status": null,
+            "preview_outcomes": []
+          }
+        },
+        {
+          "occurred_at": "2026-11-29T08:41:59.353398+00:00",
+          "stage": "investigate",
+          "event": "transition",
+          "payload": {
+            "stage": "investigate"
+          }
+        },
+        {
+          "occurred_at": "2026-11-29T08:42:02.845399+00:00",
+          "stage": "investigate",
+          "event": "model_call",
+          "payload": {
+            "invocation_id": "a543a1dc12704b58ba286c0a1880c16c",
+            "stage": "investigate",
+            "model": "qwen2.5-coder:7b",
+            "duration_ms": 3489.3098739994457,
+            "status": "valid",
+            "prompt_tokens": 919,
+            "output_tokens": 54,
+            "error": null
+          }
+        },
+        {
+          "occurred_at": "2026-11-29T08:42:02.849982+00:00",
+          "stage": "investigate",
+          "event": "investigation_decision",
+          "payload": {
+            "choice": "tool",
+            "summary": "Inspect the dependency topology of the auth service to understand its impact on other services.",
+            "candidates": []
+          }
+        },
+        {
+          "occurred_at": "2026-11-29T08:42:02.853567+00:00",
+          "stage": "diagnostic",
+          "event": "transition",
+          "payload": {
+            "stage": "diagnostic"
+          }
+        },
+        {
+          "occurred_at": "2026-11-29T08:42:02.858909+00:00",
+          "stage": "diagnostic",
+          "event": "tool_call",
+          "payload": {
+            "role": "investigation",
+            "tool": "dependency_inspection",
+            "arguments": {
+              "service": "auth",
+              "start": "2026-02-01T12:20:00Z",
+              "end": "2026-02-01T13:20:00.000001Z",
+              "limit": 6,
+              "offset": 0
+            },
+            "invocation_id": "f725a25684cd46e08967138e64d1f44b",
+            "status": "success",
+            "duration_ms": 0.1856419985415414,
+            "evidence_ids": [
+              "24e04e5ee81578a9c31cbb73",
+              "2e49aa58aa116286ade6722d",
+              "52442ea6c5a0a7f3d5bd6a61",
+              "000c526be576801843cde751"
+            ],
+            "recovery_status": null,
+            "preview_outcomes": []
+          }
+        },
+        {
+          "occurred_at": "2026-11-29T08:42:02.862710+00:00",
+          "stage": "investigate",
+          "event": "transition",
+          "payload": {
+            "stage": "investigate"
+          }
+        },
+        {
+          "occurred_at": "2026-11-29T08:42:14.980658+00:00",
+          "stage": "investigate",
+          "event": "model_call",
+          "payload": {
+            "invocation_id": "07c5717f2c844ece8ddf0bba93716fa8",
+            "stage": "investigate",
+            "model": "qwen2.5-coder:7b",
+            "duration_ms": 12115.241138002602,
+            "status": "valid",
+            "prompt_tokens": 1515,
+            "output_tokens": 228,
+            "error": null
+          }
+        },
+        {
+          "occurred_at": "2026-11-29T08:42:14.985724+00:00",
+          "stage": "investigate",
+          "event": "investigation_decision",
+          "payload": {
+            "choice": "hypotheses",
+            "summary": "Investigate potential identity anomalies in the auth service.",
+            "candidates": [
+              {
+                "cause": "Identity validation failure",
+                "incident_class": "security",
+                "severity": "medium",
+                "evidence_ids": [
+                  "eeb0d396af82104643a5acdd",
+                  "c3ac45fc0f8ee03bfa5da849"
+                ],
+                "contrary_ids": []
+              },
+              {
+                "cause": "Missing audit interval data",
+                "incident_class": "performance",
+                "severity": "low",
+                "evidence_ids": [
+                  "c3ac45fc0f8ee03bfa5da849"
+                ],
+                "contrary_ids": []
+              },
+              {
+                "cause": "Synthetic review alert triggered",
+                "incident_class": "security",
+                "severity": "high",
+                "evidence_ids": [
+                  "66e701bdf5e25f1d8a72d8a0"
+                ],
+                "contrary_ids": []
+              }
+            ]
+          }
+        },
+        {
+          "occurred_at": "2026-11-29T08:42:14.989642+00:00",
+          "stage": "verify",
+          "event": "transition",
+          "payload": {
+            "stage": "verify"
+          }
+        },
+        {
+          "occurred_at": "2026-11-29T08:42:21.422654+00:00",
+          "stage": "verify",
+          "event": "model_call",
+          "payload": {
+            "invocation_id": "812b8cead1854009a768ef2dd7db7f77",
+            "stage": "verify",
+            "model": "qwen2.5-coder:7b",
+            "duration_ms": 6430.727081999066,
+            "status": "valid",
+            "prompt_tokens": 1423,
+            "output_tokens": 113,
+            "error": null
+          }
+        },
+        {
+          "occurred_at": "2026-11-29T08:42:21.427501+00:00",
+          "stage": "verify",
+          "event": "verification_decision",
+          "payload": {
+            "outcome": "supported",
+            "summary": "The synthetic review alert triggered due to identity validation failures and missing audit interval data.",
+            "candidate_index": 2,
+            "supporting_ids": [
+              "eeb0d396af82104643a5acdd",
+              "c3ac45fc0f8ee03bfa5da849",
+              "66e701bdf5e25f1d8a72d8a0"
+            ],
+            "contradictory_ids": []
+          }
+        },
+        {
+          "occurred_at": "2026-11-29T08:42:21.431056+00:00",
+          "stage": "recover",
+          "event": "transition",
+          "payload": {
+            "stage": "recover"
+          }
+        },
+        {
+          "occurred_at": "2026-11-29T08:42:51.251971+00:00",
+          "stage": "recover",
+          "event": "model_call",
+          "payload": {
+            "invocation_id": "71a256fac9f248d88f4ec0d458db8520",
+            "stage": "recover",
+            "model": "qwen2.5-coder:7b",
+            "duration_ms": 29818.096046998107,
+            "status": "valid",
+            "prompt_tokens": 1321,
+            "output_tokens": 556,
+            "error": null
+          }
+        },
+        {
+          "occurred_at": "2026-11-29T08:42:51.256692+00:00",
+          "stage": "recover",
+          "event": "recovery_decision",
+          "payload": {
+            "summary": "The incident involves sparse identity anomalies and a missing audit interval in the auth service. A synthetic review alert has been triggered, indicating a high-severity security issue.",
+            "actions": [
+              {
+                "action": {
+                  "kind": "correct_access_policy",
+                  "service": "auth"
+                },
+                "evidence_ids": [
+                  "eeb0d396af82104643a5acdd",
+                  "c3ac45fc0f8ee03bfa5da849"
+                ],
+                "justification": "Sparse identity anomalies and missing audit interval data suggest potential policy misconfigurations.",
+                "prerequisites": "None",
+                "possible_side_effects": "Changes permission decisions",
+                "depends_on": [],
+                "rollback": null
+              },
+              {
+                "action": {
+                  "kind": "isolate_service",
+                  "service": "auth"
+                },
+                "evidence_ids": [
+                  "66e701bdf5e25f1d8a72d8a0"
+                ],
+                "justification": "Isolating the auth service to prevent further unauthorized access.",
+                "prerequisites": "correct_access_policy",
+                "possible_side_effects": "Removes dependency connectivity",
+                "depends_on": [],
+                "rollback": null
+              },
+              {
+                "action": {
+                  "kind": "restart_service",
+                  "service": "auth"
+                },
+                "evidence_ids": [
+                  "66e701bdf5e25f1d8a72d8a0"
+                ],
+                "justification": "Restarting the auth service to apply any policy changes and clear any anomalous sessions.",
+                "prerequisites": "isolate_service",
+                "possible_side_effects": "Briefly interrupts service",
+                "depends_on": [],
+                "rollback": null
+              },
+              {
+                "action": {
+                  "kind": "revoke_sessions",
+                  "service": "auth"
+                },
+                "evidence_ids": [
+                  "66e701bdf5e25f1d8a72d8a0"
+                ],
+                "justification": "Revoking active sessions to prevent further unauthorized access.",
+                "prerequisites": "restart_service",
+                "possible_side_effects": "Ends active sessions",
+                "depends_on": [],
+                "rollback": null
+              },
+              {
+                "action": {
+                  "kind": "suspend_account",
+                  "service": "auth"
+                },
+                "evidence_ids": [
+                  "66e701bdf5e25f1d8a72d8a0"
+                ],
+                "justification": "Suspending accounts associated with the anomalies to prevent further unauthorized access.",
+                "prerequisites": "revoke_sessions",
+                "possible_side_effects": "Blocks future sign-ins",
+                "depends_on": [],
+                "rollback": null
+              }
+            ]
+          }
+        },
+        {
+          "occurred_at": "2026-11-29T08:42:51.259478+00:00",
+          "stage": "recover",
+          "event": "recovery_validation",
+          "payload": {
+            "status": "invalid",
+            "issues": [
+              "Action 1: requested postcondition already holds.",
+              "Action 2: isolation is forbidden or conflicts with another action.",
+              "Action 3: requested postcondition already holds.",
+              "Action 4: suspend the account before revoking sessions."
+            ]
+          }
+        },
+        {
+          "occurred_at": "2026-11-29T08:42:51.262316+00:00",
+          "stage": "finalize",
+          "event": "transition",
+          "payload": {
+            "stage": "finalize"
+          }
+        },
+        {
+          "occurred_at": "2026-11-29T08:42:51.264649+00:00",
+          "stage": "finalize",
+          "event": "termination",
+          "payload": {
+            "status": "diagnosed",
+            "reason": "recovery_plan_invalid",
+            "tool_attempts": 2,
+            "model_calls": 5
+          }
+        }
+      ]
+    }
+  },
+  "model_available": true,
+  "structured_smoke": {
+    "status": "valid",
+    "selection": {
+      "name": "log_search",
+      "service": "cache",
+      "lookback_minutes": 60,
+      "limit": 6,
+      "offset": 0
+    },
+    "prompt_tokens": 40,
+    "output_tokens": 18,
+    "latency_ms": 4286.794683997869
+  }
+}

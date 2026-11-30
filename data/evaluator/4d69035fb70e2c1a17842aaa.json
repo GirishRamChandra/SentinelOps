@@ -1,0 +1,42 @@
+{
+  "abstain": false,
+  "category": "deployment_security",
+  "complexity": "multi_stage",
+  "contradictory_ids": [
+    "c1313f79eab8d1e0141e441d"
+  ],
+  "expected_recovery": [
+    {
+      "kind": "rollback_release",
+      "service": "worker"
+    }
+  ],
+  "family": "deployment",
+  "invalid_recovery": [
+    {
+      "kind": "isolate_service",
+      "service": "database"
+    }
+  ],
+  "relevant_ids": [
+    "71c9774528e3fa6f875523d4",
+    "b9375dd88d39bd350a9c1b5c",
+    "c1313f79eab8d1e0141e441d"
+  ],
+  "root_cause": "Worker release policy compatibility defect",
+  "severity": "high",
+  "snapshot_id": "4d69035fb70e2c1a17842aaa",
+  "split": "held_out",
+  "success_conditions": [
+    {
+      "flag": "release_healthy",
+      "service": "worker",
+      "value": true
+    }
+  ],
+  "supporting_ids": [
+    "71c9774528e3fa6f875523d4",
+    "b9375dd88d39bd350a9c1b5c"
+  ],
+  "template": "f441fcdd6f2e4a23bbf74d45"
+}

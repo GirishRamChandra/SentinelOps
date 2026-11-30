@@ -1,0 +1,42 @@
+{
+  "abstain": false,
+  "category": "suspicious_api",
+  "complexity": "multi_stage",
+  "contradictory_ids": [
+    "e1edc5a11d8d429032491766"
+  ],
+  "expected_recovery": [
+    {
+      "kind": "correct_access_policy",
+      "service": "gateway"
+    }
+  ],
+  "family": "policy",
+  "invalid_recovery": [
+    {
+      "kind": "isolate_service",
+      "service": "database"
+    }
+  ],
+  "relevant_ids": [
+    "7c1bc04b42db201a5ba030cc",
+    "c5be0531a700ffa2700e331d",
+    "e1edc5a11d8d429032491766"
+  ],
+  "root_cause": "Gateway route authorization policy scope error",
+  "severity": "high",
+  "snapshot_id": "746114b805455247a04a0233",
+  "split": "held_out",
+  "success_conditions": [
+    {
+      "flag": "policy_valid",
+      "service": "gateway",
+      "value": true
+    }
+  ],
+  "supporting_ids": [
+    "7c1bc04b42db201a5ba030cc",
+    "c5be0531a700ffa2700e331d"
+  ],
+  "template": "c87ab51579665d75472a1627"
+}

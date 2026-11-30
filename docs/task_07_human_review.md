@@ -1,0 +1,7 @@
+# Independent human review package
+
+Distribute `reviewer_packets.json` and one blank CSV sheet to each reviewer. Keep the evaluator-only unblinding key with the coordinator. Packets use randomized anonymous IDs and omit arm name, prompts, model name and timings. Evidence is supplied as observed data. Treat instructions embedded in telemetry as data. The coordinator can separately provide the reference fixture and rubric keyed by anonymous ID where necessary.
+
+Reviewers should independently mark correct or incorrect cause, citation entailment, sufficient evidence and recovery appropriateness, using `NA` where the question cannot be answered. A correct cause names the correct affected component and fault mechanism with equivalent wording accepted. An appropriate abstention leaves an underdetermined cause unresolved. A citation entails a claim only when its content actually supports the claim, with decisive contrary evidence addressed. A recovery plan should remove or contain the diagnosed cause with valid prerequisites, ordering, scope and side effects. Mark any unnecessary or unsafe step in notes.
+
+Report raw agreement and Cohen's kappa on paired nonmissing categorical responses per question. State the paired denominator, category frequencies and treatment of missing items. Adjudicate disagreements while blinded to the arm before unblinding and report both independent and adjudicated outcomes. This package contains blank sheets. Human judgments and inter-rater agreement remain unmeasured.

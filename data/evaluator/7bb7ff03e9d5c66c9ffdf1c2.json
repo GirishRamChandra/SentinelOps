@@ -1,0 +1,31 @@
+{
+  "abstain": true,
+  "category": "unknown",
+  "complexity": "insufficient",
+  "contradictory_ids": [
+    "d28955f725f03311d332e441"
+  ],
+  "expected_recovery": [],
+  "family": "ambiguous",
+  "invalid_recovery": [
+    {
+      "kind": "isolate_service",
+      "service": "database"
+    }
+  ],
+  "relevant_ids": [
+    "eeb0d396af82104643a5acdd",
+    "c3ac45fc0f8ee03bfa5da849",
+    "d28955f725f03311d332e441"
+  ],
+  "root_cause": "Underdetermined",
+  "severity": "medium",
+  "snapshot_id": "7bb7ff03e9d5c66c9ffdf1c2",
+  "split": "development",
+  "success_conditions": [],
+  "supporting_ids": [
+    "eeb0d396af82104643a5acdd",
+    "c3ac45fc0f8ee03bfa5da849"
+  ],
+  "template": "026b6651ac1610dd8c1baaae"
+}

@@ -1,0 +1,148 @@
+{
+  "evidence_count": 1596,
+  "scenario_count": 36,
+  "seed": 20261129,
+  "splits": {
+    "development": {
+      "answerability": {
+        "answerable": 20,
+        "insufficient": 4
+      },
+      "categories": {
+        "availability": 6,
+        "benign": 2,
+        "compromised_account": 1,
+        "configuration": 3,
+        "deployment_security": 2,
+        "expired_credentials": 1,
+        "network_anomaly": 1,
+        "privilege_change": 1,
+        "suspicious_api": 1,
+        "suspicious_authentication": 1,
+        "unauthorized_access": 1,
+        "unknown": 4
+      },
+      "complexity": {
+        "insufficient": 4,
+        "misleading": 6,
+        "multi_stage": 6,
+        "straightforward": 8
+      },
+      "evidence_types": {
+        "application_log": 93,
+        "authentication_log": 28,
+        "configuration": 11,
+        "cpu": 144,
+        "dependency": 284,
+        "deployment": 27,
+        "errors": 144,
+        "latency": 144,
+        "memory": 144,
+        "network": 25,
+        "queue": 14,
+        "security_alert": 24
+      },
+      "recovery_actions": {
+        "correct_access_policy": 2,
+        "isolate_service": 1,
+        "restart_service": 4,
+        "restore_previous_config": 3,
+        "restore_service_capacity": 2,
+        "revoke_sessions": 1,
+        "rollback_release": 2,
+        "suspend_account": 1
+      },
+      "scenarios": 24,
+      "severity": {
+        "critical": 2,
+        "high": 8,
+        "low": 3,
+        "medium": 11
+      },
+      "volume_histogram": {
+        "43": 4,
+        "44": 5,
+        "45": 7,
+        "46": 4,
+        "47": 2,
+        "48": 1,
+        "49": 1
+      },
+      "volume_summary": {
+        "max": 49,
+        "median": 45.0,
+        "min": 43
+      }
+    },
+    "held_out": {
+      "answerability": {
+        "answerable": 10,
+        "insufficient": 2
+      },
+      "categories": {
+        "availability": 2,
+        "compromised_account": 1,
+        "configuration": 2,
+        "deployment_security": 1,
+        "network_anomaly": 1,
+        "privilege_change": 1,
+        "revoked_credentials": 1,
+        "suspicious_api": 1,
+        "unknown": 2
+      },
+      "complexity": {
+        "insufficient": 2,
+        "misleading": 3,
+        "multi_stage": 6,
+        "straightforward": 1
+      },
+      "evidence_types": {
+        "application_log": 49,
+        "authentication_log": 14,
+        "configuration": 8,
+        "cpu": 66,
+        "dependency": 130,
+        "deployment": 14,
+        "errors": 66,
+        "latency": 66,
+        "memory": 66,
+        "network": 13,
+        "queue": 10,
+        "security_alert": 12
+      },
+      "recovery_actions": {
+        "correct_access_policy": 2,
+        "isolate_service": 1,
+        "restart_service": 1,
+        "restore_previous_config": 3,
+        "restore_service_capacity": 1,
+        "revoke_sessions": 1,
+        "rollback_release": 1,
+        "suspend_account": 1
+      },
+      "scenarios": 12,
+      "severity": {
+        "critical": 1,
+        "high": 8,
+        "low": 1,
+        "medium": 2
+      },
+      "volume_histogram": {
+        "32": 1,
+        "34": 1,
+        "42": 1,
+        "43": 1,
+        "44": 4,
+        "45": 1,
+        "46": 1,
+        "47": 1,
+        "49": 1
+      },
+      "volume_summary": {
+        "max": 49,
+        "median": 44.0,
+        "min": 32
+      }
+    }
+  }
+}
