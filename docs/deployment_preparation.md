@@ -8,6 +8,8 @@ Use Streamlit Community Cloud for a recorded-only dashboard. Select Python 3.12 
 uv run --locked python scripts/stage_public_bundle.py results/public-demo
 ```
 
+Community Cloud selects `deploy/requirements.txt` beside the entry point before checking the repository root. This file includes the root `requirements.txt`, which pins the dashboard extra and its dependencies. Without the entry point requirements file, Community Cloud selects the root `uv.lock` first. A default lockfile sync omits the dashboard extra, including Plotly.
+
 The minimum staged bundle contains the read-only entry point, package source, pinned runtime dependencies, configuration and licenses, and 13 hashed assets. Those assets are three development runtime fixtures, captured synthetic investigation and safety traces, the dashboard check summary, frozen model/configuration metadata and aggregate metrics, paired comparisons and failures for both splits. The staging step omits evaluator labels, raw per-run predictions, unpublished review packets, SQLite databases, model weights and operator configuration. Use a new destination directory. The staging configuration leaves network binding to the hosting platform. For local testing, set `--server.address 127.0.0.1`.
 
 The public entry point sets recorded-only mode in its own process. Backend guards refuse live inference, operator configuration and recovery decisions in this profile. It creates no shared mutable recovery state and needs no secrets. Read-only public operation avoids sending synthetic prompts and evidence to an inference vendor.

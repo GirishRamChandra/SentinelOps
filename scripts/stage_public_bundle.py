@@ -13,6 +13,7 @@ BASE = (
     "pyproject.toml",
     "uv.lock",
     "requirements.txt",
+    "deploy/requirements.txt",
     "deploy/streamlit_public.py",
     MANIFEST,
 )
